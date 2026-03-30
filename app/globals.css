@@ -2,35 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #000000;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+  }
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  background-color: black;
+  color: white;
   font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
+/* Swiss Grid Lines */
+.technical-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+}
+
+.border-technical {
+  border-color: rgba(255,255,255,0.1);
+}
+
+h1, h2, h3, .heading-bold {
   font-family: var(--font-geist-mono), monospace;
-  font-weight: 700;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
 }
 
-.glass {
-  @apply backdrop-blur-md bg-white/10 border border-white/20;
-}
-
-.light-border {
-  @apply border border-black/10;
+.text-meta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
 }
