@@ -2,35 +2,114 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #000000;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --grid-size: 8px;
+  }
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  background-color: black;
+  color: white;
   font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
+/* Swiss Baseline Grid - 8px system */
+* {
+  box-sizing: border-box;
+}
+
+/* Enhanced Swiss Grid with baseline */
+.technical-grid {
+  background-size: 8px 8px, 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-position: 0 0, 0 0, 0 0, 0 0;
+}
+
+.border-technical {
+  border-color: rgba(255,255,255,0.1);
+}
+
+/* Typography with Swiss precision */
+h1, h2, h3, .heading-bold {
   font-family: var(--font-geist-mono), monospace;
-  font-weight: 700;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
 }
 
-.glass {
-  @apply backdrop-blur-md bg-white/10 border border-white/20;
+h1 {
+  line-height: 0.85;
 }
 
-.light-border {
-  @apply border border-black/10;
+h2 {
+  line-height: 1.1;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.text-meta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+/* Enhanced focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(255,255,255,0.5);
+  outline-offset: 4px;
+}
+
+/* Consistent spacing scale based on 8px grid */
+.space-scale-1 { margin: 8px; }
+.space-scale-2 { margin: 16px; }
+.space-scale-3 { margin: 24px; }
+.space-scale-4 { margin: 32px; }
+.space-scale-6 { margin: 48px; }
+.space-scale-8 { margin: 64px; }
+.space-scale-12 { margin: 96px; }
+
+/* Selection refinement */
+::selection {
+  background-color: white;
+  color: black;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
 }
