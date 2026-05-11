@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "next build",
+    "serve:out": "npx serve out",
     "start": "next start",
     "lint": "next lint"
   },
