@@ -1,39 +1,86 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-
-const PROJECTS = [
-  {
-    id: "PROJECT_01",
-    title: "SHELFIE",
-    subtitle: "3D GENERATIVE RECONSTRUCTION",
-    tags: ["ZBRUSH", "REACT", "AWS"],
-    description: "Custom 3D-printed figurines generated from multi-photo analysis. Modular packaging and high-fidelity rendering pipeline."
-  },
-  {
-    id: "PROJECT_02",
-    title: "AI ADOPTION",
-    subtitle: "UNIT-WIDE AGENTIC SYSTEMS",
-    tags: ["LLM", "RAG", "PYTHON"],
-    description: "Leading AI implementation across IDF units. Scaling coding assistance and automated code review agentic systems."
-  }
-];
+import { useState, useMemo } from "react";
+import { PROJECTS, CATEGORIES, ProjectCategory, Project } from "./data/projects";
+import { SchematicGraphic } from "./components/SchematicGraphic";
+import { ProjectModal } from "./components/ProjectModal";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  // Category counts computation
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { ALL: PROJECTS.length };
+    PROJECTS.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    return counts;
+  }, []);
+
+  // Filtered projects computation
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((project) => {
+      const matchesCategory =
+        selectedCategory === "ALL" || project.category === selectedCategory;
+
+      if (!matchesCategory) return false;
+
+      if (!query) return true;
+
+      const titleMatch = project.title.toLowerCase().includes(query);
+      const subtitleMatch = project.subtitle.toLowerCase().includes(query);
+      const shortDescMatch = project.shortDescription.toLowerCase().includes(query);
+      const detailedDescMatch = project.detailedDescription.toLowerCase().includes(query);
+      const tagsMatch = project.tags.some((tag) => tag.toLowerCase().includes(query));
+      const specsMatch = project.technicalSpecs.some(
+        (s) =>
+          s.label.toLowerCase().includes(query) ||
+          s.value.toLowerCase().includes(query)
+      );
+
+      return (
+        titleMatch ||
+        subtitleMatch ||
+        shortDescMatch ||
+        detailedDescMatch ||
+        tagsMatch ||
+        specsMatch
+      );
+    });
+  }, [selectedCategory, searchQuery]);
+
+  // Spotlight projects: 4 primary anchor systems
+  const spotlightProjects = useMemo(() => {
+    return PROJECTS.filter((p) => p.featured);
+  }, []);
+
   return (
     <div className="flex min-h-screen bg-black text-white selection:bg-white selection:text-black">
       {/* Mobile Menu Button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="fixed top-6 left-6 z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group"
-        aria-label="Toggle menu"
+        className="fixed top-6 left-6 z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group bg-black/90 border border-white/20 p-2"
+        aria-label="Toggle navigation menu"
       >
-        <span className={`w-6 h-[2px] bg-white transition-all duration-300 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-        <span className={`w-6 h-[2px] bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
-        <span className={`w-6 h-[2px] bg-white transition-all duration-300 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+        <span
+          className={`w-5 h-[2px] bg-white transition-all duration-300 ${
+            mobileMenuOpen ? "rotate-45 translate-y-2" : ""
+          }`}
+        ></span>
+        <span
+          className={`w-5 h-[2px] bg-white transition-all duration-300 ${
+            mobileMenuOpen ? "opacity-0" : ""
+          }`}
+        ></span>
+        <span
+          className={`w-5 h-[2px] bg-white transition-all duration-300 ${
+            mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+          }`}
+        ></span>
       </button>
 
       {/* Sidebar Nav */}
@@ -44,50 +91,99 @@ export default function Home() {
             animate={{ x: mobileMenuOpen ? 0 : 0 }}
             exit={{ x: -280 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className={`w-64 border-r border-white/10 p-8 flex flex-col justify-between fixed h-full bg-black z-40 
-              ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+            className={`w-64 border-r border-white/10 p-6 md:p-8 flex flex-col justify-between fixed h-full bg-black z-40 
+              ${mobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"}
               transition-transform duration-300 ease-out lg:translate-x-0`}
           >
-            <div className="space-y-12">
-              <div className="text-xl heading-bold tracking-tighter">LIDOR SHIMONI</div>
-              <div className="flex flex-col space-y-4 text-meta">
-                <a 
-                  href="#home" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-white transition-colors cursor-pointer py-2 flex items-center gap-3"
-                >
-                  <span className="w-1 h-1 rounded-full bg-white/40"></span>
-                  / HOME
+            <div className="space-y-8">
+              <div>
+                <a href="#home" className="text-xl heading-bold tracking-tighter block hover:opacity-80 transition-opacity">
+                  LIDOR SHIMONI
                 </a>
-                <a 
-                  href="#projects" 
+                <div className="text-[9px] text-meta tracking-widest text-white/50 mt-1">
+                  SYSTEMS ARCHITECT & R&D
+                </div>
+              </div>
+
+              {/* Main Nav Links */}
+              <div className="flex flex-col space-y-3 text-meta">
+                <a
+                  href="#home"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-white transition-colors cursor-pointer py-2 flex items-center gap-3"
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
                 >
-                  <span className="w-1 h-1 rounded-full bg-white/40"></span>
-                  / PROJECTS
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 01_HOME</span>
                 </a>
-                <a 
-                  href="#capabilities" 
+                <a
+                  href="#spotlight"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-white transition-colors cursor-pointer py-2 flex items-center gap-3"
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
                 >
-                  <span className="w-1 h-1 rounded-full bg-white/40"></span>
-                  / CAPABILITIES
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 02_SPOTLIGHT</span>
+                </a>
+                <a
+                  href="#archive"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
+                >
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 03_REGISTRY ({PROJECTS.length})</span>
+                </a>
+                <a
+                  href="#capabilities"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
+                >
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 04_CAPABILITIES</span>
                 </a>
               </div>
+
+              {/* Quick Filter Jump */}
+              <div className="pt-4 border-t border-white/10 space-y-2">
+                <div className="text-[8px] text-white/40 uppercase tracking-widest font-mono">
+                  QUICK_DOMAINS
+                </div>
+                <div className="flex flex-col space-y-1 text-[9px] font-mono">
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => {
+                        setSelectedCategory(cat);
+                        setMobileMenuOpen(false);
+                        const el = document.getElementById("archive");
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className={`text-left py-1 px-2 border transition-all ${
+                        selectedCategory === cat
+                          ? "border-white bg-white text-black font-semibold"
+                          : "border-transparent text-white/50 hover:text-white hover:border-white/20"
+                      }`}
+                    >
+                      {cat === "ALL" ? "ALL SYSTEMS" : cat} ({categoryCounts[cat] || 0})
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            
-            <div className="text-meta space-y-1">
+
+            {/* Sidebar Telemetry Footer */}
+            <div className="text-meta space-y-1.5 pt-6 border-t border-white/10 text-[9px]">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SYS_OPERATIONAL</span>
+              </div>
               <div>LOC: KIRYAT_GAT_IL</div>
               <div>TZ: IST_UTC+2</div>
-              <div>STATUS: SYS_OPERATIONAL</div>
+              <div>REGISTRY: {PROJECTS.length}_REPOS</div>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Backdrop */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -95,132 +191,237 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-black/80 z-30 lg:hidden"
+            className="fixed inset-0 bg-black/80 z-30 lg:hidden backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
 
-      {/* Main Content */}
-      <main className="flex-1 lg:ml-64 technical-grid relative">
-        
-        {/* Inverted Funnel Depth Indicator */}
-        <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-4">
-          <div className="flex items-center gap-3 group">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">01_HOME</span>
-            <div className="w-12 h-[1px] bg-white/20"></div>
-          </div>
-          <div className="flex items-center gap-3 group">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">02_PROJECTS</span>
-            <div className="w-8 h-[1px] bg-white/30"></div>
-          </div>
-          <div className="flex items-center gap-3 group">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">03_CAPABILITIES</span>
-            <div className="w-4 h-[1px] bg-white/40"></div>
-          </div>
+      {/* Main Content Area */}
+      <main className="flex-1 lg:ml-64 technical-grid relative min-w-0">
+        {/* Depth Scroll Indicator (Desktop) */}
+        <div className="fixed right-6 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col gap-5 font-mono">
+          <a href="#home" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              01_HERO
+            </span>
+            <div className="w-10 h-[1px] bg-white/20 group-hover:bg-white transition-colors"></div>
+          </a>
+          <a href="#spotlight" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              02_SPOTLIGHT
+            </span>
+            <div className="w-7 h-[1px] bg-white/30 group-hover:bg-white transition-colors"></div>
+          </a>
+          <a href="#archive" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              03_REGISTRY
+            </span>
+            <div className="w-5 h-[1px] bg-white/40 group-hover:bg-white transition-colors"></div>
+          </a>
+          <a href="#capabilities" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              04_CAPABILITIES
+            </span>
+            <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
+          </a>
         </div>
-        {/* Hero Section */}
-        <section id="home" className="min-h-screen border-b border-white/10 p-6 md:p-12 flex flex-col justify-center relative overflow-hidden">
-          {/* Depth Indicator - Widest */}
+
+        {/* SECTION 1: Hero */}
+        <section
+          id="home"
+          className="min-h-screen border-b border-white/10 p-6 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden"
+        >
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-5xl"
           >
-            <motion.div 
-              className="text-meta mb-4"
+            <motion.div
+              className="text-meta mb-4 flex items-center gap-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              SYSTEMS_ARCHITECT // R&D_LEAD
+              <span className="px-2 py-0.5 border border-white/30 text-[9px] tracking-widest bg-white/[0.03]">
+                SYSTEMS ARCHITECT & RESEARCHER
+              </span>
+              <span className="text-white/30">//</span>
+              <span className="text-white/60">HARDWARE • RF • ROBOTICS • SOFTWARE</span>
             </motion.div>
-            <h1 className="text-[clamp(3rem,15vw,14rem)] leading-[0.85] mb-8 md:mb-12 tracking-tighter">
-              BEYOND<br/>CODE
+
+            <h1 className="text-[clamp(3.2rem,14vw,12.5rem)] leading-[0.85] mb-8 md:mb-12 tracking-tighter">
+              BEYOND<br />CODE
             </h1>
-            <motion.p 
-              className="max-w-md text-sm md:text-base opacity-60 uppercase font-mono leading-relaxed"
+
+            <motion.p
+              className="max-w-2xl text-sm md:text-base opacity-75 uppercase font-mono leading-relaxed"
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.6, y: 0 }}
+              animate={{ opacity: 0.75, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Engineering high-fidelity agentic systems and R&D pipelines with a focus on autonomous execution and scalable architecture.
+              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 16-DOF micro-robotics and 35kV X-ray computed tomography scanners to subatomic cloud chambers, 1200A magnetics, reverse engineering agents, and scalable 3D production factories.
             </motion.p>
-            
-            {/* Scroll indicator */}
-            <motion.div 
-              className="mt-12 md:mt-16 flex items-center gap-4 text-meta"
+
+            {/* Quick Metrics Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl border-t border-b border-white/10 py-4 font-mono"
+            >
+              <div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">{PROJECTS.length}</div>
+                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                  SYSTEMS ENGINEERED
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">95mm</div>
+                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                  16-DOF HUMANOID ROBOT
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">35kV+</div>
+                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                  CT SCANNER X-RAY TUBE
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">1200A</div>
+                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                  REWOUND MOT CURRENT
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Quick Action Buttons */}
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1, duration: 0.8 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="mt-10 flex flex-wrap gap-4"
             >
-              <div className="w-8 h-[1px] bg-white/40"></div>
-              <span className="text-[8px]">SCROLL_TO_EXPLORE</span>
+              <a
+                href="#spotlight"
+                className="px-6 py-3 border border-white bg-white text-black font-mono text-xs tracking-widest uppercase hover:bg-neutral-200 transition-colors flex items-center gap-2"
+              >
+                <span>EXPLORE_SPOTLIGHT_SYSTEMS</span>
+                <span>↓</span>
+              </a>
+              <a
+                href="#archive"
+                className="px-6 py-3 border border-white/20 hover:border-white font-mono text-xs tracking-widest uppercase transition-colors flex items-center gap-2"
+              >
+                <span>VIEW_COMPLETE_REGISTRY ({PROJECTS.length})</span>
+                <span>→</span>
+              </a>
             </motion.div>
           </motion.div>
         </section>
 
-        {/* Projects Grid */}
-        <section id="projects" className="p-6 md:p-12 space-y-16 md:space-y-24 relative">
-          {/* Depth Indicator - Medium */}
-          <div className="absolute top-0 left-[5%] right-[5%] h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
-          
+        {/* SECTION 2: Spotlight Showcase */}
+        <section
+          id="spotlight"
+          className="p-6 md:p-12 lg:p-16 space-y-12 md:space-y-16 relative border-b border-white/10"
+        >
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-2">
             <div className="flex items-center gap-4">
-              <h2 className="text-3xl md:text-4xl italic">SELECTED_WORKS</h2>
-              <span className="text-meta text-[8px] opacity-40">// FOCUS_LAYER</span>
+              <h2 className="text-3xl md:text-4xl italic">SPOTLIGHT_SYSTEMS</h2>
+              <span className="text-meta text-[8px] opacity-40">// PRIMARY_DEEP_RESEARCH</span>
             </div>
-            <span className="text-meta">INDEX/02</span>
+            <span className="text-meta">INDEX/01</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-16 md:gap-32">
-            {PROJECTS.map((project, index) => (
-              <motion.div 
+          <div className="grid grid-cols-1 gap-12 md:gap-20">
+            {spotlightProjects.map((project, index) => (
+              <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative border border-white/5 bg-white/[0.01] p-1 border-technical hover:bg-white/[0.03] hover:border-white/20 transition-all duration-500"
+                className="group border border-white/15 bg-neutral-950/40 p-1 border-technical hover:border-white/40 transition-all duration-300"
               >
-                <div className="aspect-[21/9] md:aspect-[21/9] bg-neutral-950 border-b border-white/10 overflow-hidden relative">
-                   {/* Technical Overlay */}
-                   <div className="absolute inset-0 opacity-10">
-                      <div className="absolute inset-0 technical-grid"></div>
-                      <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white"></div>
-                      <div className="absolute top-0 left-1/2 w-[1px] h-full bg-white"></div>
-                   </div>
-                   <div className="absolute bottom-4 right-4 text-[8px] font-mono opacity-30">
-                      IMG_ASSET_{project.id} // RESOLUTION: 4K_RAW
-                   </div>
-                </div>
-                <div className="p-6 md:p-12 space-y-6 md:space-y-8">
-                  <div className="flex flex-col md:flex-row justify-between md:items-start gap-6">
-                    <div>
-                      <div className="text-meta mb-4">{project.id}</div>
-                      <h3 className="text-4xl md:text-6xl lg:text-8xl mb-2 tracking-tighter italic">{project.title}</h3>
-                      <div className="text-xs md:text-sm opacity-40 font-mono tracking-widest">{project.subtitle}</div>
-                    </div>
-                    <div className="text-left md:text-right">
-                       <button className="px-6 md:px-8 py-3 md:py-4 border border-white/10 hover:border-white hover:bg-white hover:text-black transition-all duration-300 text-meta text-xs md:text-[10px] min-h-[44px] group/btn">
-                         <span className="inline-block group-hover/btn:translate-x-1 transition-transform duration-300">
-                           ENTER_CASE_STUDY →
-                         </span>
-                       </button>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
+                  {/* Schematic Blueprint Canvas */}
+                  <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[360px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
+                    <SchematicGraphic type={project.schematicType} />
+                    <div className="absolute bottom-3 left-3 text-[8px] font-mono text-white/40 bg-black/70 px-2 py-0.5 border border-white/10">
+                      SYS_IDENT: {project.id} // {project.category}
                     </div>
                   </div>
-                  
-                  <div className="flex flex-wrap gap-2 md:gap-3">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-[9px] md:text-[10px] border border-white/20 px-2 md:px-3 py-1 font-mono uppercase">
+
+                  {/* Specification Quick-Read Sidebar */}
+                  <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between space-y-6 bg-black/60 font-mono">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between text-[9px] text-white/50">
+                        <span>YEAR: {project.year}</span>
+                        <span className="px-2 py-0.5 border border-emerald-500/40 text-emerald-400">
+                          {project.status}
+                        </span>
+                      </div>
+
+                      <div className="text-meta text-[9px] tracking-widest">{project.category}</div>
+                      <h3 className="text-2xl md:text-3xl heading-bold italic tracking-tighter">
+                        {project.title}
+                      </h3>
+                      <div className="text-xs text-white/50 tracking-wider">
+                        {project.subtitle}
+                      </div>
+
+                      {/* Top 3 Technical Specs */}
+                      <div className="space-y-2 pt-2 border-t border-white/10">
+                        {project.technicalSpecs.slice(0, 3).map((spec, i) => (
+                          <div key={i} className="text-xs flex flex-col">
+                            <span className="text-[8px] text-white/40 uppercase tracking-widest">
+                              {spec.label}
+                            </span>
+                            <span className="text-[11px] text-white/90">{spec.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                      <button
+                        onClick={() => setSelectedProject(project)}
+                        className="flex-1 px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-[10px] tracking-widest uppercase font-bold text-center"
+                      >
+                        FULL_SPECIFICATION →
+                      </button>
+                      {project.links.length > 0 && (
+                        <a
+                          href={project.links[0].url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-3 border border-white/20 hover:border-white transition-colors text-[10px] tracking-widest uppercase text-white/80 text-center flex items-center justify-center gap-1"
+                        >
+                          <span>{project.links[0].label}</span>
+                          <span>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Lower Detail Band */}
+                <div className="p-6 md:p-8 space-y-4 bg-black/40">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[9px] border border-white/15 px-2 py-0.5 font-mono uppercase text-white/70"
+                      >
                         {tag}
                       </span>
                     ))}
                   </div>
-
-                  <p className="max-w-2xl text-base md:text-lg opacity-80 leading-relaxed font-light">
-                    {project.description}
+                  <p className="max-w-4xl text-sm md:text-base opacity-80 leading-relaxed font-light">
+                    {project.shortDescription}
                   </p>
                 </div>
               </motion.div>
@@ -228,57 +429,287 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience / Telemetry */}
-        <section id="capabilities" className="p-6 md:p-12 border-t border-white/10 bg-black relative">
-           {/* Depth Indicator - Narrowest (most focused) */}
-           <div className="absolute top-0 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
-           
-           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
+        {/* SECTION 3: Systems Registry Archive (All Canonical Systems) */}
+        <section
+          id="archive"
+          className="p-6 md:p-12 lg:p-16 space-y-8 md:space-y-12 relative border-b border-white/10"
+        >
+          {/* Header & Counters */}
+          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-4">
+            <div>
+              <div className="flex items-center gap-4">
+                <h2 className="text-3xl md:text-4xl italic">SYSTEMS_REGISTRY</h2>
+                <span className="text-meta text-[8px] opacity-40">// ARCHIVAL_INVENTORY</span>
+              </div>
+              <div className="text-meta text-[9px] text-white/50 mt-1">
+                ALL {PROJECTS.length} CANONICAL ENGINEERING & RESEARCH PROJECTS
+              </div>
+            </div>
+            <div className="text-meta text-xs">
+              SHOWING: <span className="text-white font-bold">{filteredProjects.length}</span> OF {PROJECTS.length}
+            </div>
+          </div>
+
+          {/* Controls Bar: Category Filters & Search */}
+          <div className="space-y-4 font-mono">
+            {/* Category Tabs */}
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((category) => {
+                const count = categoryCounts[category] || 0;
+                const isSelected = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`px-3.5 py-2 text-[10px] tracking-wider uppercase border transition-all duration-200 flex items-center gap-2 ${
+                      isSelected
+                        ? "border-white bg-white text-black font-bold shadow-sm"
+                        : "border-white/15 text-white/60 hover:text-white hover:border-white/40 bg-white/[0.02]"
+                    }`}
+                  >
+                    <span>{category}</span>
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded-xs ${
+                        isSelected ? "bg-black text-white" : "bg-white/10 text-white/50"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Search Input Filter */}
+            <div className="flex items-center gap-3 border border-white/20 bg-neutral-950/60 px-4 py-2.5">
+              <span className="text-[10px] text-white/40 tracking-widest select-none">
+                SEARCH_TELEMETRY:
+              </span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter by keyword (e.g. MOT, X-ray, BLE, 35kV, SolidWorks, PyPI, ROS)..."
+                className="bg-transparent text-xs text-white placeholder-white/30 focus:outline-none flex-1 font-mono"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="text-[9px] text-white/50 hover:text-white px-2 py-0.5 border border-white/20 uppercase"
+                >
+                  CLEAR [✕]
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Project Cards Grid */}
+          {filteredProjects.length === 0 ? (
+            <div className="p-12 border border-white/10 text-center font-mono space-y-3">
+              <div className="text-white/40 text-xs tracking-widest">
+                NO_MATCHING_SYSTEMS_FOUND
+              </div>
+              <p className="text-xs text-white/30">
+                No telemetry matches query &quot;{searchQuery}&quot; in category {selectedCategory}.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedCategory("ALL");
+                  setSearchQuery("");
+                }}
+                className="px-4 py-2 border border-white/30 text-xs hover:border-white uppercase"
+              >
+                RESET_ALL_FILTERS
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {filteredProjects.map((project) => (
+                <div
+                  key={project.id}
+                  className="group border border-white/10 bg-neutral-950/50 hover:border-white/30 transition-all duration-300 flex flex-col justify-between font-mono relative"
+                >
+                  <div>
+                    {/* Card Top Metadata Bar */}
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-[9px] text-white/50 bg-black/60">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-white/80">{project.id}</span>
+                        <span className="text-white/20">|</span>
+                        <span>{project.year}</span>
+                      </div>
+                      <span className="text-[8px] border border-white/15 px-1.5 py-0.5 uppercase tracking-wider text-white/70">
+                        {project.status.replace(/_/g, " ")}
+                      </span>
+                    </div>
+
+                    {/* Schematic Mini-Viewport */}
+                    <div className="h-44 bg-neutral-950 border-b border-white/10 relative overflow-hidden group-hover:bg-neutral-900/60 transition-colors">
+                      <SchematicGraphic type={project.schematicType} />
+                      <div className="absolute top-2 left-2 text-[7px] text-white/30 uppercase tracking-widest">
+                        {project.category}
+                      </div>
+                    </div>
+
+                    {/* Content Section */}
+                    <div className="p-5 space-y-4">
+                      <div>
+                        <h3 className="text-xl heading-bold italic tracking-tighter text-white group-hover:text-white transition-colors">
+                          {project.title}
+                        </h3>
+                        <div className="text-[10px] text-white/50 tracking-wider uppercase mt-0.5 line-clamp-1">
+                          {project.subtitle}
+                        </div>
+                      </div>
+
+                      {/* Tags */}
+                      <div className="flex flex-wrap gap-1">
+                        {project.tags.slice(0, 4).map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[8px] border border-white/10 px-1.5 py-0.5 uppercase text-white/60"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {project.tags.length > 4 && (
+                          <span className="text-[8px] text-white/30 py-0.5">
+                            +{project.tags.length - 4}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Short Description */}
+                      <p className="text-xs text-white/70 leading-relaxed font-sans font-light line-clamp-3">
+                        {project.shortDescription}
+                      </p>
+
+                      {/* Quick Specs Snippet */}
+                      <div className="pt-2 border-t border-white/5 space-y-1 text-[10px]">
+                        {project.technicalSpecs.slice(0, 2).map((spec, i) => (
+                          <div key={i} className="flex justify-between items-baseline gap-2">
+                            <span className="text-white/40 uppercase text-[8px] truncate">
+                              {spec.label}:
+                            </span>
+                            <span className="text-white/80 truncate text-right text-[9px]">
+                              {spec.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Action Footer */}
+                  <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2">
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="px-3.5 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[9px] tracking-widest uppercase flex items-center gap-1.5 font-semibold"
+                    >
+                      <span>SYSTEM_SPEC</span>
+                      <span>→</span>
+                    </button>
+
+                    {project.links.length > 0 && (
+                      <a
+                        href={project.links[0].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[9px] text-white/50 hover:text-white border-b border-transparent hover:border-white transition-colors uppercase tracking-wider flex items-center gap-1"
+                        title={project.links[0].label}
+                      >
+                        <span>{project.links[0].type || "LINK"}</span>
+                        <span className="text-[8px]">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* SECTION 4: Capabilities & Experience */}
+        <section
+          id="capabilities"
+          className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
+        >
+          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">CAPABILITIES</h2>
               <span className="text-meta text-[8px] opacity-40">// DETAIL_LAYER</span>
             </div>
             <span className="text-meta">CORE_STACK</span>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-16 md:mb-24">
             <div className="space-y-4">
               <div className="text-meta">ARCH // 01</div>
-              <h4 className="text-lg md:text-xl">AGENTIC_SYSTEMS</h4>
-              <p className="text-xs opacity-50 uppercase leading-relaxed">Autonomous workflows, RAG, tool-use agents, multi-model orchestration.</p>
+              <h4 className="text-lg md:text-xl font-mono font-bold italic">AGENTIC_SYSTEMS</h4>
+              <p className="text-xs opacity-60 uppercase leading-relaxed font-mono">
+                Autonomous workflows, LLM orchestration, Model Context Protocol (MCP), reverse engineering agents, code audit systems.
+              </p>
             </div>
             <div className="space-y-4">
               <div className="text-meta">DEV // 02</div>
-              <h4 className="text-lg md:text-xl">R&D_LEADERSHIP</h4>
-              <p className="text-xs opacity-50 uppercase leading-relaxed">Team scaling, CI/CD, architectural oversight, MVP strategy.</p>
+              <h4 className="text-lg md:text-xl font-mono font-bold italic">HARDWARE_&_FABRICATION</h4>
+              <p className="text-xs opacity-60 uppercase leading-relaxed font-mono">
+                High-voltage electronics, microwave transformer rewinding, FEA topology optimization in SolidWorks, vacuum/plasma systems, micro-servo robotics.
+              </p>
             </div>
             <div className="space-y-4">
-              <div className="text-meta">DESIGN // 03</div>
-              <h4 className="text-lg md:text-xl">PHYSICAL_DIGITAL</h4>
-              <p className="text-xs opacity-50 uppercase leading-relaxed">ZBrush rendering, 3D print pipelines, high-fidelity UI/UX.</p>
+              <div className="text-meta">SYSTEMS // 03</div>
+              <h4 className="text-lg md:text-xl font-mono font-bold italic">RF_&_EMBEDDED</h4>
+              <p className="text-xs opacity-60 uppercase leading-relaxed font-mono">
+                Software Defined Radio (HackRF One), satellite telemetry, BLE Nordic UART, ESP32 flight controllers, Ring-0 kernel drivers.
+              </p>
             </div>
           </div>
 
-          <div className="space-y-px bg-white/10 border border-white/10">
+          {/* Timeline */}
+          <div className="space-y-px bg-white/10 border border-white/10 font-mono">
             {[
-              { role: "AI ADOPTION LEAD", org: "IDF UNIT", period: "2024 - PRES" },
-              { role: "R&D TEAM LEADER", org: "TEAM SAKURA", period: "2022 - 2024" },
-              { role: "FOUNDER", org: "SHELFIE", period: "2024 - PRES" }
+              {
+                role: "AI ADOPTION LEAD",
+                org: "IDF UNIT",
+                period: "2024 - PRES",
+                desc: "Scaling unit-wide agentic coding systems and automated evaluation pipelines."
+              },
+              {
+                role: "FOUNDER & ARCHITECT",
+                org: "SHELFIE (SHELFIE.SPACE)",
+                period: "2024 - PRES",
+                desc: "Engineered full-stack photogrammetry-to-resin 3D printing commercial platform."
+              },
+              {
+                role: "R&D TEAM LEADER",
+                org: "TEAM SAKURA",
+                period: "2022 - 2024",
+                desc: "Directed engineering sprints, architectural standards, and high-velocity shipping."
+              }
             ].map((item, i) => (
-              <motion.div 
-                key={i} 
+              <motion.div
+                key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col md:flex-row justify-between p-6 md:p-8 bg-black hover:bg-neutral-900 transition-all duration-300 group cursor-default gap-4"
               >
-                <div className="flex items-start md:items-center space-x-6 md:space-x-12">
-                  <span className="text-meta opacity-20 group-hover:opacity-100 min-w-[20px]">0{i+1}</span>
-                  <span className="text-xl md:text-2xl heading-bold italic">{item.role}</span>
+                <div className="space-y-1">
+                  <div className="flex items-start md:items-center space-x-4 md:space-x-8">
+                    <span className="text-meta opacity-30 group-hover:opacity-100 min-w-[20px]">
+                      0{i + 1}
+                    </span>
+                    <span className="text-xl md:text-2xl heading-bold italic">{item.role}</span>
+                  </div>
+                  <div className="text-xs text-white/50 pl-9 md:pl-12 font-sans font-light">
+                    {item.desc}
+                  </div>
                 </div>
-                <div className="flex flex-col md:flex-row md:space-x-8 lg:space-x-16 md:items-center gap-2 md:gap-0">
-                  <span className="text-xs md:text-sm opacity-40 font-mono uppercase tracking-widest">{item.org}</span>
+                <div className="flex flex-col md:flex-row md:space-x-8 lg:space-x-12 md:items-center gap-2 md:gap-0 pl-9 md:pl-0">
+                  <span className="text-xs md:text-sm opacity-50 font-mono uppercase tracking-widest">
+                    {item.org}
+                  </span>
                   <span className="text-meta md:w-32">{item.period}</span>
                 </div>
               </motion.div>
@@ -286,18 +717,53 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="p-6 md:p-12 border-t border-white/10 flex flex-col md:flex-row justify-between md:items-center text-meta bg-black gap-6">
+        {/* SECTION 5: Footer */}
+        <footer
+          id="contact"
+          className="p-6 md:p-12 border-t border-white/10 flex flex-col md:flex-row justify-between md:items-center text-meta bg-black gap-6 font-mono"
+        >
           <div className="flex items-center space-x-4">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <span className="text-[9px] md:text-[10px]">LAST_UPDATE: {new Date().toISOString().split('T')[0]}</span>
+            <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span className="text-[9px] md:text-[10px]">
+              REGISTRY_STATUS: ACTIVE // LAST_VERIFIED: {new Date().toISOString().split("T")[0]}
+            </span>
           </div>
-          <div className="flex flex-wrap gap-6 md:gap-12">
-             <a className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center">LINKEDIN</a>
-             <a className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center">GITHUB</a>
-             <a className="hover:text-white transition-colors cursor-pointer font-bold min-h-[44px] flex items-center">CONTACT_INIT</a>
+
+          <div className="flex flex-wrap gap-6 md:gap-10">
+            <a
+              href="https://github.com/lidorshimoni"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>GITHUB</span>
+              <span className="text-xs">↗</span>
+            </a>
+            <a
+              href="https://shelfie.space"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>SHELFIE.SPACE</span>
+              <span className="text-xs">↗</span>
+            </a>
+            <a
+              href="mailto:lidor.shim@gmail.com"
+              className="hover:text-white transition-colors cursor-pointer font-bold min-h-[44px] flex items-center gap-1"
+            >
+              <span>CONTACT_INIT (lidor.shim@gmail.com)</span>
+              <span className="text-xs">✉</span>
+            </a>
           </div>
         </footer>
       </main>
+
+      {/* Detail Modal Component */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }
