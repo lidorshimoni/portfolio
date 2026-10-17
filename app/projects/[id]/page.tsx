@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PROJECTS, Project } from "../../data/projects";
 import { SITE } from "../../data/site";
 import { SchematicGraphic } from "../../components/SchematicGraphic";
+import { ProjectGallery } from "../../components/ProjectGallery";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id.toLowerCase() }));
@@ -67,6 +68,15 @@ export default async function ProjectPage({
         <div className="relative aspect-[21/9] bg-neutral-950/60 overflow-hidden border border-white/10">
           <SchematicGraphic type={project.schematicType} />
         </div>
+
+        {project.images && project.images.length > 0 && (
+          <section className="space-y-4">
+            <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
+              // FIELD_EVIDENCE & MEDIA
+            </div>
+            <ProjectGallery images={project.images} projectId={project.id} />
+          </section>
+        )}
 
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (

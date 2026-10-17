@@ -78,7 +78,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="flex-1 overflow-y-auto divide-y divide-white/10">
             {/* Visual Schematic Header */}
             <div className="relative aspect-[21/9] sm:aspect-[24/9] md:h-64 bg-neutral-950/60 overflow-hidden border-b border-white/10">
-              <SchematicGraphic type={project.schematicType} />
+              {project.images && project.images.length > 0 ? (
+                <img
+                  src={project.images[0].src}
+                  alt={project.images[0].caption}
+                  className="absolute inset-0 w-full h-full object-cover grayscale opacity-90"
+                />
+              ) : (
+                <SchematicGraphic type={project.schematicType} />
+              )}
               
               <div className="absolute top-3 right-3 text-[10px] text-white/40 border border-white/10 px-2 py-0.5 bg-black/60">
                 YEAR: {project.year}

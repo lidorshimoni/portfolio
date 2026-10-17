@@ -4,6 +4,11 @@ export interface ProjectLink {
   type?: "github" | "hackaday" | "hackster" | "pypi" | "live" | "docs";
 }
 
+export interface ProjectImage {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectSpec {
   label: string;
   value: string;
@@ -67,6 +72,7 @@ export interface Project {
   highlights: string[];
   schematicType: SchematicType;
   links: ProjectLink[];
+  images?: ProjectImage[];
 }
 
 export const CATEGORIES: ProjectCategory[] = [
@@ -114,6 +120,13 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/TinyTitan", type: "github" },
       { label: "PYPI_WITMOTION", url: "https://pypi.org/project/Witmotion16chServoDriverV2/", type: "pypi" },
       { label: "PYPI_NORDIC_UART", url: "https://pypi.org/project/NordicUARTSerialDriver/", type: "pypi" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_01/hero-handheld.jpg", caption: "95MM TINY TITAN, HAND-HELD FOR SCALE" },
+      { src: "/assets/projects/sys_01/marble-front.jpg", caption: "ASSEMBLED PROTOTYPE, FRONT PROFILE" },
+      { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "6-DOF POSE ARTICULATION TEST" },
+      { src: "/assets/projects/sys_01/witmotion-board.png", caption: "WITMOTION 16CH BLE SERVO DRIVER BOARD" },
+      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" }
     ]
   },
   {
@@ -209,6 +222,10 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "LIVE_PLATFORM", url: "https://shelfie.space", type: "live" },
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_04/figurines.jpg", caption: "SHELFIE OUTPUT: CUSTOM WEDDING FIGURINES FROM PHOTOS" },
+      { src: "/assets/projects/sys_04/logo.png", caption: "SHELFIE BRAND MARK" }
     ]
   },
   {
@@ -558,6 +575,11 @@ export const PROJECTS: Project[] = [
     schematicType: "face-dcgan",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Face-DCGAN---Keras", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_16/faces-female.jpg", caption: "DCGAN SYNTHESIS GRID, FEMALE LATENT SAMPLES" },
+      { src: "/assets/projects/sys_16/faces-male.jpg", caption: "DCGAN SYNTHESIS GRID, MALE LATENT SAMPLES" },
+      { src: "/assets/projects/sys_16/faces-anime.jpg", caption: "ANIME-DOMAIN TRANSFER SAMPLES" }
     ]
   },
   {
@@ -906,6 +928,11 @@ export const PROJECTS: Project[] = [
     schematicType: "fire-cnn",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Real-Time-Fire-Detection-CNN", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_28/model-architecture.png", caption: "CNN ARCHITECTURE (KERAS PLOT)" },
+      { src: "/assets/projects/sys_28/sample-fire.jpg", caption: "POSITIVE CLASS SAMPLE, FIRE" },
+      { src: "/assets/projects/sys_28/sample-negative.jpg", caption: "NEGATIVE CLASS SAMPLE, NO FIRE" }
     ]
   },
   {
@@ -935,6 +962,9 @@ export const PROJECTS: Project[] = [
     schematicType: "icy-tower-neat",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Icy-Tower_NEAT_AI", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_29/gameplay.png", caption: "NEAT AGENT POPULATION TRAINING RUN" }
     ]
   },
   {
