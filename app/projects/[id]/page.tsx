@@ -70,7 +70,7 @@ export default async function ProjectPage({
 
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
-            <span key={tag} className="text-[9px] border border-white/20 px-2 py-0.5 uppercase tracking-wider text-white/80 bg-white/[0.02]">
+            <span key={tag} className="text-[10px] border border-white/20 px-2 py-0.5 uppercase tracking-wider text-white/80 bg-white/[0.02]">
               {tag}
             </span>
           ))}
@@ -81,13 +81,13 @@ export default async function ProjectPage({
         </p>
 
         <section className="space-y-4">
-          <div className="text-meta text-[9px] tracking-widest text-white/70 border-b border-white/10 pb-2">
+          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
             // HARDWARE & ARCHITECTURE SPECIFICATIONS
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
             {project.technicalSpecs.map((spec, idx) => (
               <div key={idx} className="flex flex-col border-b border-white/5 pb-2">
-                <span className="text-[9px] tracking-wider uppercase text-white/40">{spec.label}</span>
+                <span className="text-[10px] tracking-wider uppercase text-white/40">{spec.label}</span>
                 <span className="text-xs text-white/90 mt-0.5">{spec.value}</span>
               </div>
             ))}
@@ -95,7 +95,7 @@ export default async function ProjectPage({
         </section>
 
         <section className="space-y-3">
-          <div className="text-meta text-[9px] tracking-widest text-white/70 border-b border-white/10 pb-2">
+          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
             // ENGINEERING_NOTES & IMPLEMENTATION
           </div>
           <div className="text-xs md:text-sm text-white/75 leading-relaxed font-sans font-light whitespace-pre-line">
@@ -104,7 +104,7 @@ export default async function ProjectPage({
         </section>
 
         <section className="space-y-3">
-          <div className="text-meta text-[9px] tracking-widest text-white/70 border-b border-white/10 pb-2">
+          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
             // KEY_INNOVATIONS & BENCHMARKS
           </div>
           <ul className="space-y-2.5">

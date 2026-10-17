@@ -1,9 +1,12 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useState, useMemo } from "react";
 import { PROJECTS, CATEGORIES, ProjectCategory, Project } from "./data/projects";
 import { SITE, BIO, TIMELINE, PRESS } from "./data/site";
 import { ContactForm } from "./components/ContactForm";
+
+const HeroScene = dynamic(() => import("./components/HeroScene"), { ssr: false });
 import { SchematicGraphic } from "./components/SchematicGraphic";
 import { ProjectModal } from "./components/ProjectModal";
 
@@ -61,6 +64,7 @@ export default function Home() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="flex min-h-screen bg-black text-white selection:bg-white selection:text-black">
       {/* Mobile Menu Button */}
       <button
@@ -102,7 +106,7 @@ export default function Home() {
                 <a href="#home" className="text-xl heading-bold tracking-tighter block hover:opacity-80 transition-opacity">
                   LIDOR SHIMONI
                 </a>
-                <div className="text-[9px] text-meta tracking-widest text-white/50 mt-1">
+                <div className="text-[10px] text-meta tracking-widest text-white/50 mt-1">
                   R&D // CYBERSECURITY & AI
                 </div>
               </div>
@@ -169,10 +173,10 @@ export default function Home() {
 
               {/* Quick Filter Jump */}
               <div className="pt-4 border-t border-white/10 space-y-2">
-                <div className="text-[8px] text-white/40 uppercase tracking-widest font-mono">
+                <div className="text-[10px] text-white/40 uppercase tracking-widest font-mono">
                   QUICK_DOMAINS
                 </div>
-                <div className="flex flex-col space-y-1 text-[9px] font-mono">
+                <div className="flex flex-col space-y-1 text-[10px] font-mono">
                   {CATEGORIES.map((cat) => (
                     <button
                       key={cat}
@@ -196,7 +200,7 @@ export default function Home() {
             </div>
 
             {/* Sidebar Telemetry Footer */}
-            <div className="text-meta space-y-1.5 pt-6 border-t border-white/10 text-[9px]">
+            <div className="text-meta space-y-1.5 pt-6 border-t border-white/10 text-[10px]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>SYS_OPERATIONAL</span>
@@ -227,43 +231,43 @@ export default function Home() {
         {/* Depth Scroll Indicator (Desktop) */}
         <div className="fixed right-6 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col gap-5 font-mono">
           <a href="#home" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               01_HERO
             </span>
             <div className="w-10 h-[1px] bg-white/20 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#spotlight" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               02_SPOTLIGHT
             </span>
             <div className="w-7 h-[1px] bg-white/30 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#archive" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               03_REGISTRY
             </span>
             <div className="w-5 h-[1px] bg-white/40 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#capabilities" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               04_CAPABILITIES
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#about" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               05_ABOUT
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#press" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               06_PRESS
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
           <a href="#contact" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
               07_CONTACT
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
@@ -277,11 +281,19 @@ export default function Home() {
         >
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
 
+          {/* Interactive wireframe robot-arm backdrop */}
+          <HeroScene className="absolute inset-y-0 right-0 w-full lg:w-[58%] opacity-30 lg:opacity-60 pointer-events-none select-none" />
+
+          {/* Slow scanline sweep */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <div className="scanline absolute left-0 right-0 h-24 bg-gradient-to-b from-transparent via-white/[0.04] to-transparent"></div>
+          </div>
+
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-5xl"
+            className="max-w-5xl relative z-10"
           >
             <motion.div
               className="text-meta mb-4 flex items-center gap-3"
@@ -289,7 +301,7 @@ export default function Home() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              <span className="px-2 py-0.5 border border-white/30 text-[9px] tracking-widest bg-white/[0.03]">
+              <span className="px-2 py-0.5 border border-white/30 text-[10px] tracking-widest bg-white/[0.03]">
                 {SITE.headline.toUpperCase()}
               </span>
               <span className="text-white/30">//</span>
@@ -318,25 +330,25 @@ export default function Home() {
             >
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">{PROJECTS.length}</div>
-                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
                   SYSTEMS ENGINEERED
                 </div>
               </div>
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">95mm</div>
-                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
                   6-DOF HUMANOID ROBOT
                 </div>
               </div>
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">35kV+</div>
-                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
                   CT SCANNER X-RAY TUBE
                 </div>
               </div>
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">1200A</div>
-                <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
+                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
                   REWOUND MOT CURRENT
                 </div>
               </div>
@@ -365,6 +377,17 @@ export default function Home() {
               </a>
             </motion.div>
           </motion.div>
+
+          {/* Telemetry marquee */}
+          <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black/60 backdrop-blur-sm overflow-hidden py-2 pointer-events-none" aria-hidden="true">
+            <div className="marquee flex whitespace-nowrap font-mono text-[10px] tracking-[0.2em] uppercase text-white/35">
+              {[0, 1].map((n) => (
+                <span key={n} className="shrink-0 pr-8">
+                  SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER 35KV /// 34 SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* SECTION 2: Spotlight Showcase */}
@@ -375,7 +398,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">SPOTLIGHT_SYSTEMS</h2>
-              <span className="text-meta text-[8px] opacity-40">// PRIMARY_DEEP_RESEARCH</span>
+              <span className="text-meta text-[10px] opacity-40">// PRIMARY_DEEP_RESEARCH</span>
             </div>
             <span className="text-meta">INDEX/01</span>
           </div>
@@ -388,13 +411,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="group border border-white/15 bg-neutral-950/40 p-1 border-technical hover:border-white/40 transition-all duration-300"
+                className="group border border-white/15 bg-neutral-950/40 p-1 border-technical hover:border-white/40 hover:shadow-[0_0_60px_rgba(255,255,255,0.07)] transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
                   {/* Schematic Blueprint Canvas */}
                   <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[360px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
                     <SchematicGraphic type={project.schematicType} />
-                    <div className="absolute bottom-3 left-3 text-[8px] font-mono text-white/40 bg-black/70 px-2 py-0.5 border border-white/10">
+                    <div className="absolute bottom-3 left-3 text-[10px] font-mono text-white/40 bg-black/70 px-2 py-0.5 border border-white/10">
                       SYS_IDENT: {project.id} // {project.category}
                     </div>
                   </div>
@@ -402,14 +425,14 @@ export default function Home() {
                   {/* Specification Quick-Read Sidebar */}
                   <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between space-y-6 bg-black/60 font-mono">
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between text-[9px] text-white/50">
+                      <div className="flex items-center justify-between text-[10px] text-white/50">
                         <span>YEAR: {project.year}</span>
                         <span className="px-2 py-0.5 border border-emerald-500/40 text-emerald-400">
                           {project.status}
                         </span>
                       </div>
 
-                      <div className="text-meta text-[9px] tracking-widest">{project.category}</div>
+                      <div className="text-meta text-[10px] tracking-widest">{project.category}</div>
                       <h3 className="text-2xl md:text-3xl heading-bold italic tracking-tighter">
                         {project.title}
                       </h3>
@@ -421,7 +444,7 @@ export default function Home() {
                       <div className="space-y-2 pt-2 border-t border-white/10">
                         {project.technicalSpecs.slice(0, 3).map((spec, i) => (
                           <div key={i} className="text-xs flex flex-col">
-                            <span className="text-[8px] text-white/40 uppercase tracking-widest">
+                            <span className="text-[10px] text-white/40 uppercase tracking-widest">
                               {spec.label}
                             </span>
                             <span className="text-[11px] text-white/90">{spec.value}</span>
@@ -458,7 +481,7 @@ export default function Home() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[9px] border border-white/15 px-2 py-0.5 font-mono uppercase text-white/70"
+                        className="text-[10px] border border-white/15 px-2 py-0.5 font-mono uppercase text-white/70"
                       >
                         {tag}
                       </span>
@@ -483,9 +506,9 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-4">
                 <h2 className="text-3xl md:text-4xl italic">SYSTEMS_REGISTRY</h2>
-                <span className="text-meta text-[8px] opacity-40">// ARCHIVAL_INVENTORY</span>
+                <span className="text-meta text-[10px] opacity-40">// ARCHIVAL_INVENTORY</span>
               </div>
-              <div className="text-meta text-[9px] text-white/50 mt-1">
+              <div className="text-meta text-[10px] text-white/50 mt-1">
                 ALL {PROJECTS.length} CANONICAL ENGINEERING & RESEARCH PROJECTS
               </div>
             </div>
@@ -513,7 +536,7 @@ export default function Home() {
                   >
                     <span>{category}</span>
                     <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-xs ${
+                      className={`text-[10px] px-1.5 py-0.2 rounded-xs ${
                         isSelected ? "bg-black text-white" : "bg-white/10 text-white/50"
                       }`}
                     >
@@ -539,7 +562,7 @@ export default function Home() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="text-[9px] text-white/50 hover:text-white px-2 py-0.5 border border-white/20 uppercase"
+                  className="text-[10px] text-white/50 hover:text-white px-2 py-0.5 border border-white/20 uppercase"
                 >
                   CLEAR [✕]
                 </button>
@@ -575,13 +598,13 @@ export default function Home() {
                 >
                   <div>
                     {/* Card Top Metadata Bar */}
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-[9px] text-white/50 bg-black/60">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-[10px] text-white/50 bg-black/60">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white/80">{project.id}</span>
                         <span className="text-white/20">|</span>
                         <span>{project.year}</span>
                       </div>
-                      <span className="text-[8px] border border-white/15 px-1.5 py-0.5 uppercase tracking-wider text-white/70">
+                      <span className="text-[10px] border border-white/15 px-1.5 py-0.5 uppercase tracking-wider text-white/70">
                         {project.status.replace(/_/g, " ")}
                       </span>
                     </div>
@@ -610,13 +633,13 @@ export default function Home() {
                         {project.tags.slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="text-[8px] border border-white/10 px-1.5 py-0.5 uppercase text-white/60"
+                            className="text-[10px] border border-white/10 px-1.5 py-0.5 uppercase text-white/60"
                           >
                             {tag}
                           </span>
                         ))}
                         {project.tags.length > 4 && (
-                          <span className="text-[8px] text-white/30 py-0.5">
+                          <span className="text-[10px] text-white/30 py-0.5">
                             +{project.tags.length - 4}
                           </span>
                         )}
@@ -631,10 +654,10 @@ export default function Home() {
                       <div className="pt-2 border-t border-white/5 space-y-1 text-[10px]">
                         {project.technicalSpecs.slice(0, 2).map((spec, i) => (
                           <div key={i} className="flex justify-between items-baseline gap-2">
-                            <span className="text-white/40 uppercase text-[8px] truncate">
+                            <span className="text-white/40 uppercase text-[10px] truncate">
                               {spec.label}:
                             </span>
-                            <span className="text-white/80 truncate text-right text-[9px]">
+                            <span className="text-white/80 truncate text-right text-[10px]">
                               {spec.value}
                             </span>
                           </div>
@@ -647,7 +670,7 @@ export default function Home() {
                   <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2">
                     <button
                       onClick={() => setSelectedProject(project)}
-                      className="px-3.5 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[9px] tracking-widest uppercase flex items-center gap-1.5 font-semibold"
+                      className="px-3.5 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[10px] tracking-widest uppercase flex items-center gap-1.5 font-semibold"
                     >
                       <span>SYSTEM_SPEC</span>
                       <span>→</span>
@@ -658,11 +681,11 @@ export default function Home() {
                         href={project.links[0].url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[9px] text-white/50 hover:text-white border-b border-transparent hover:border-white transition-colors uppercase tracking-wider flex items-center gap-1"
+                        className="text-[10px] text-white/50 hover:text-white border-b border-transparent hover:border-white transition-colors uppercase tracking-wider flex items-center gap-1"
                         title={project.links[0].label}
                       >
                         <span>{project.links[0].type || "LINK"}</span>
-                        <span className="text-[8px]">↗</span>
+                        <span className="text-[10px]">↗</span>
                       </a>
                     )}
                   </div>
@@ -680,7 +703,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">CAPABILITIES</h2>
-              <span className="text-meta text-[8px] opacity-40">// DETAIL_LAYER</span>
+              <span className="text-meta text-[10px] opacity-40">// DETAIL_LAYER</span>
             </div>
             <span className="text-meta">CORE_STACK</span>
           </div>
@@ -750,7 +773,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">ABOUT</h2>
-              <span className="text-meta text-[8px] opacity-40">// OPERATOR_PROFILE</span>
+              <span className="text-meta text-[10px] opacity-40">// OPERATOR_PROFILE</span>
             </div>
             <span className="text-meta">INDEX/05</span>
           </div>
@@ -767,7 +790,7 @@ export default function Home() {
                     className="w-full h-auto block"
                   />
                 </div>
-                <div className="flex items-center justify-between text-[9px] font-mono text-white/40 tracking-widest uppercase px-1 pb-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-white/40 tracking-widest uppercase px-1 pb-1">
                   <span>OPERATOR: LIDOR_SHIMONI</span>
                   <span>LOC: {SITE.location.toUpperCase()}</span>
                 </div>
@@ -821,7 +844,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">PRESS</h2>
-              <span className="text-meta text-[8px] opacity-40">// EXTERNAL_COVERAGE</span>
+              <span className="text-meta text-[10px] opacity-40">// EXTERNAL_COVERAGE</span>
             </div>
             <span className="text-meta">INDEX/06</span>
           </div>
@@ -867,7 +890,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
             <div className="flex items-center gap-4">
               <h2 className="text-3xl md:text-4xl italic">CONTACT</h2>
-              <span className="text-meta text-[8px] opacity-40">// OPEN_CHANNEL</span>
+              <span className="text-meta text-[10px] opacity-40">// OPEN_CHANNEL</span>
             </div>
             <span className="text-meta">INDEX/07</span>
           </div>
@@ -920,7 +943,7 @@ export default function Home() {
         >
           <div className="flex items-center space-x-4">
             <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-            <span className="text-[9px] md:text-[10px]">
+            <span className="text-[10px] md:text-[10px]">
               REGISTRY_STATUS: ACTIVE // LAST_VERIFIED: {new Date().toISOString().split("T")[0]}
             </span>
           </div>
@@ -986,5 +1009,6 @@ export default function Home() {
         onClose={() => setSelectedProject(null)}
       />
     </div>
+    </MotionConfig>
   );
 }

@@ -111,3 +111,20 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* HUD motion layer (paused automatically under prefers-reduced-motion above) */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee-x 36s linear infinite;
+}
+
+@keyframes scanline-y {
+  0% { top: -15%; }
+  100% { top: 110%; }
+}
+.scanline {
+  animation: scanline-y 9s linear infinite;
+}

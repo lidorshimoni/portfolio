@@ -21,7 +21,7 @@ function Block({ heading, tag, items }: { heading: string; tag: string; items: A
     <section className="border-t border-white/10 pt-8">
       <div className="flex items-center gap-4 mb-6">
         <h2 className="text-2xl md:text-3xl italic">{heading}</h2>
-        <span className="text-meta text-[9px] opacity-40">// {tag}</span>
+        <span className="text-meta text-[10px] opacity-40">// {tag}</span>
       </div>
       <div className="space-y-px bg-white/10 border border-white/10 font-mono">
         {items.map((item, i) => (

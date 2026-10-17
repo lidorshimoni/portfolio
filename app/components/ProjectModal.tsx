@@ -55,10 +55,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="flex items-center gap-3">
               <span className="text-[10px] text-white/50 tracking-widest">{project.id}</span>
               <span className="text-white/20">|</span>
-              <span className="text-[9px] uppercase tracking-wider text-white/60">
+              <span className="text-[10px] uppercase tracking-wider text-white/60">
                 {project.category}
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 border border-white/20 text-[8px] tracking-wider text-white/80">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 border border-white/20 text-[10px] tracking-wider text-white/80">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {project.status}
               </span>
@@ -80,7 +80,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="relative aspect-[21/9] sm:aspect-[24/9] md:h-64 bg-neutral-950/60 overflow-hidden border-b border-white/10">
               <SchematicGraphic type={project.schematicType} />
               
-              <div className="absolute top-3 right-3 text-[8px] text-white/40 border border-white/10 px-2 py-0.5 bg-black/60">
+              <div className="absolute top-3 right-3 text-[10px] text-white/40 border border-white/10 px-2 py-0.5 bg-black/60">
                 YEAR: {project.year}
               </div>
             </div>
@@ -101,7 +101,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[9px] border border-white/20 px-2 py-0.5 uppercase tracking-wider text-white/80 bg-white/[0.02]"
+                    className="text-[10px] border border-white/20 px-2 py-0.5 uppercase tracking-wider text-white/80 bg-white/[0.02]"
                   >
                     {tag}
                   </span>
@@ -117,8 +117,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Technical Specifications Matrix */}
             <div className="p-6 md:p-8 space-y-4 bg-neutral-950/30">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <span className="text-meta text-[9px] tracking-widest text-white/70">// HARDWARE & ARCHITECTURE SPECIFICATIONS</span>
-                <span className="text-[8px] text-white/30">TELEMETRY_REF_01</span>
+                <span className="text-meta text-[10px] tracking-widest text-white/70">// HARDWARE & ARCHITECTURE SPECIFICATIONS</span>
+                <span className="text-[10px] text-white/30">TELEMETRY_REF_01</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-2">
@@ -127,7 +127,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     key={idx}
                     className="flex flex-col border-b border-white/5 pb-2 text-xs"
                   >
-                    <span className="text-[9px] tracking-wider uppercase text-white/40 font-mono">
+                    <span className="text-[10px] tracking-wider uppercase text-white/40 font-mono">
                       {spec.label}
                     </span>
                     <span className="text-[11px] md:text-xs text-white/90 font-mono mt-0.5">
@@ -141,8 +141,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Deep Technical Rationale */}
             <div className="p-6 md:p-8 space-y-3">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <span className="text-meta text-[9px] tracking-widest text-white/70">// ENGINEERING_NOTES & IMPLEMENTATION</span>
-                <span className="text-[8px] text-white/30">CANONICAL_LOG</span>
+                <span className="text-meta text-[10px] tracking-widest text-white/70">// ENGINEERING_NOTES & IMPLEMENTATION</span>
+                <span className="text-[10px] text-white/30">CANONICAL_LOG</span>
               </div>
 
               <div className="text-xs md:text-sm text-white/75 leading-relaxed font-sans font-light whitespace-pre-line pt-2">
@@ -153,8 +153,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Highlights & Innovations */}
             <div className="p-6 md:p-8 space-y-3 bg-neutral-950/30">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <span className="text-meta text-[9px] tracking-widest text-white/70">// KEY_INNOVATIONS & BENCHMARKS</span>
-                <span className="text-[8px] text-white/30">VERIFIED_METRICS</span>
+                <span className="text-meta text-[10px] tracking-widest text-white/70">// KEY_INNOVATIONS & BENCHMARKS</span>
+                <span className="text-[10px] text-white/30">VERIFIED_METRICS</span>
               </div>
 
               <ul className="space-y-2.5 pt-2">
@@ -170,7 +170,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Footer Action Links Bar */}
           <div className="p-4 sm:p-5 border-t border-white/15 bg-neutral-950 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-[9px] text-white/40 uppercase tracking-widest">
+            <div className="text-[10px] text-white/40 uppercase tracking-widest">
               SYSTEM_STATUS: ARCHIVED_IN_REGISTRY
             </div>
 
