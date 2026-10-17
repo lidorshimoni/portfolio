@@ -81,7 +81,7 @@ function renderBlueprint(type: SchematicType) {
           <line x1="285" y1="30" x2="295" y2="30" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
           <line x1="285" y1="216" x2="295" y2="216" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
           <text x="302" y="125" fontSize="8" fill="currentColor" opacity="0.8" letterSpacing="0.1em">H = 95mm</text>
-          <text x="302" y="138" fontSize="6.5" fill="currentColor" opacity="0.4">16x 2.0g SERVOS</text>
+          <text x="302" y="138" fontSize="6.5" fill="currentColor" opacity="0.4">6x 2.0g SERVOS</text>
         </svg>
       );
 
@@ -1040,6 +1040,43 @@ function renderBlueprint(type: SchematicType) {
 
           <text x="200" y="195" textAnchor="middle" fontSize="6.5" fill="currentColor">TIR-ERP: SPECIALIZED AUTOMOTIVE REPAIR ENTERPRISE PLATFORM</text>
           <text x="200" y="210" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">MULTI-TIER ARCHITECTURE // END-TO-END TELEMETRY &amp; REPAIR LIFECYCLE</text>
+        </svg>
+      );
+
+    case "robot-arm":
+      return (
+        <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
+          {/* Base Plate */}
+          <rect x="120" y="190" width="120" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="180" y="216" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">BASE (EXCLUDED FROM MEASUREMENT)</text>
+          {/* Shoulder Servo */}
+          <rect x="152" y="166" width="56" height="24" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="180" y="181" textAnchor="middle" fontSize="6" fill="currentColor">SERVO_S1 2G</text>
+          {/* Upper Arm Link */}
+          <line x1="180" y1="166" x2="216" y2="110" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="186" y1="168" x2="222" y2="112" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          {/* Elbow Servo */}
+          <circle cx="219" cy="108" r="11" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="219" y="111" textAnchor="middle" fontSize="5" fill="currentColor">S2</text>
+          {/* Forearm Link */}
+          <line x1="226" y1="100" x2="268" y2="72" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="229" y1="105" x2="271" y2="77" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          {/* Wrist + Gripper */}
+          <circle cx="271" cy="70" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <line x1="276" y1="66" x2="296" y2="56" stroke="currentColor" strokeWidth="1.4" />
+          <line x1="296" y1="56" x2="306" y2="62" stroke="currentColor" strokeWidth="1.4" />
+          <line x1="296" y1="56" x2="303" y2="48" stroke="currentColor" strokeWidth="1.4" />
+          <text x="312" y="52" fontSize="5.5" fill="currentColor" opacity="0.6">GRIPPER</text>
+          {/* Dimension Lines */}
+          <line x1="100" y1="48" x2="100" y2="190" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 2" opacity="0.7" />
+          <line x1="94" y1="48" x2="106" y2="48" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+          <line x1="94" y1="190" x2="106" y2="190" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+          <text x="90" y="122" textAnchor="middle" fontSize="6" fill="currentColor" transform="rotate(-90 90 122)">MAX_DIM: 35MM TARGET</text>
+          {/* Joint Rotation Arcs */}
+          <path d="M 196 150 A 30 30 0 0 1 210 166" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.6" />
+          <path d="M 232 96 A 18 18 0 0 1 240 114" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.6" />
+          <text x="200" y="30" textAnchor="middle" fontSize="6.5" fill="currentColor">MICRO-ARTICULATED ROBOT ARM // RECORD-CLASS MINIATURIZATION</text>
+          <text x="200" y="42" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">2G SERVO DRIVE // RESIN PRINT // CURRENT RECORD 39.25MM</text>
         </svg>
       );
 
