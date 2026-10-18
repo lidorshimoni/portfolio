@@ -1159,7 +1159,7 @@ export const PROJECTS: Project[] = [
     subtitle: "PHOTO-TO-RELIEF 3D-PRINTED LITHOPHANES & BACKLIT LAMP",
     category: "HARDWARE & FABRICATION",
     tags: ["3D-PRINTING", "LITHOPHANE", "FDM", "PHOTO-RELIEF"],
-    year: "2023",
+    year: "2018",
     status: "COMPLETE",
     shortDescription: "Custom FDM-printed lithophanes that convert photographs into backlit relief images, including a spherical moon lamp with an embedded photo lithophane and flat gift panels.",
     detailedDescription: "A series of lithophane prints: photographs converted into variable-thickness relief surfaces that reveal the image only when backlit. Includes a spherical moon lamp combining a cratered lunar shell with an embedded photo lithophane, and flat portrait panels tuned for layer height, wall thickness and light diffusion on an FDM printer.",
@@ -1190,7 +1190,7 @@ export const PROJECTS: Project[] = [
     subtitle: "WD 2TB CONTROLLER BOARD SWAP WITH FLASH ROM TRANSFER",
     category: "HARDWARE & FABRICATION",
     tags: ["DATA-RECOVERY", "PCB-SWAP", "FIRMWARE-TRANSFER", "SOLDERING"],
-    year: "2022",
+    year: "2025",
     status: "DATA_RECOVERED",
     shortDescription: "Recovered data from a failed WD 2TB portable HDD by swapping the controller PCB and transferring the original flash ROM chip so the donor board kept the drive's unique adaptive parameters.",
     detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and transferred the original flash ROM chip - which stores drive-unique adaptive data - onto the donor PCB before imaging the volume. The teardown covered head-stack and platter inspection, corrosion found under the EMI shield, and the ROM transplant itself.",
@@ -1221,7 +1221,7 @@ export const PROJECTS: Project[] = [
     subtitle: "WEARABLE ARTICULATING WING COSTUME - PURIM BUILD",
     category: "HARDWARE & FABRICATION",
     tags: ["MECHANISM", "3D-PRINTING", "COSTUME", "LINKAGE"],
-    year: "2024",
+    year: "2015",
     status: "COMPLETE",
     shortDescription: "Wearable articulating costume wings built for Purim - mechanical wing sets in feather and bat styles mounted on a backpack harness.",
     detailedDescription: "Built for a Purim costume: two mechanical wing sets - white feather wings and black bat wings - carried on a backpack-style harness. The frames combine 3D-printed structure with layered feather and membrane surfaces, sized to spread and fold with the wearer.",
@@ -1238,7 +1238,8 @@ export const PROJECTS: Project[] = [
     schematicType: "wings",
     links: [],
     images: [
-      { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" }
+      { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" },
+      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" }
     ]
   },
   {
@@ -1247,7 +1248,7 @@ export const PROJECTS: Project[] = [
     subtitle: "AUTONOMOUS NAVIGATION & MAPPING MOBILE ROBOT",
     category: "ROBOTICS & AEROSPACE",
     tags: ["ARDUINO", "SLAM", "EMBEDDED", "MOTOR-CONTROL", "SENSORS"],
-    year: "2022",
+    year: "2019",
     status: "PROTOTYPE",
     shortDescription: "Arduino-based robot car built for autonomous navigation and SLAM experiments - a 4WD chassis with motor driver and distance sensing.",
     detailedDescription: "A mobile robot platform built around an Arduino: four-motor chassis with a driver board and sensor suite for autonomous navigation and SLAM mapping experiments. It served as a hands-on testbed for localization, obstacle avoidance and mapping logic on constrained embedded hardware.",
