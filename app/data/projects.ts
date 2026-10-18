@@ -4,6 +4,11 @@ export interface ProjectLink {
   type?: "github" | "hackaday" | "hackster" | "pypi" | "live" | "docs";
 }
 
+export interface ProjectImage {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectSpec {
   label: string;
   value: string;
@@ -50,7 +55,10 @@ export type SchematicType =
   | "kernel"
   | "tir-erp"
   | "ai-enterprise"
-  | "robot-arm";
+  | "robot-arm"
+  | "hdd"
+  | "wings"
+  | "rover";
 
 export interface Project {
   id: string;
@@ -67,6 +75,7 @@ export interface Project {
   highlights: string[];
   schematicType: SchematicType;
   links: ProjectLink[];
+  images?: ProjectImage[];
 }
 
 export const CATEGORIES: ProjectCategory[] = [
@@ -114,6 +123,13 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/TinyTitan", type: "github" },
       { label: "PYPI_WITMOTION", url: "https://pypi.org/project/Witmotion16chServoDriverV2/", type: "pypi" },
       { label: "PYPI_NORDIC_UART", url: "https://pypi.org/project/NordicUARTSerialDriver/", type: "pypi" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_01/hero-handheld.jpg", caption: "95MM TINY TITAN, HAND-HELD FOR SCALE" },
+      { src: "/assets/projects/sys_01/marble-front.jpg", caption: "ASSEMBLED PROTOTYPE, FRONT PROFILE" },
+      { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "6-DOF POSE ARTICULATION TEST" },
+      { src: "/assets/projects/sys_01/witmotion-board.png", caption: "WITMOTION 16CH BLE SERVO DRIVER BOARD" },
+      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" }
     ]
   },
   {
@@ -177,6 +193,10 @@ export const PROJECTS: Project[] = [
     schematicType: "cloud-chamber",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_03/img72.jpg", caption: "TEC1-12706 PELTIER STACK - COLD STAGE ASSEMBLY" },
+      { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" }
     ]
   },
   {
@@ -209,6 +229,10 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "LIVE_PLATFORM", url: "https://shelfie.space", type: "live" },
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_04/figurines.jpg", caption: "SHELFIE OUTPUT: CUSTOM WEDDING FIGURINES FROM PHOTOS" },
+      { src: "/assets/projects/sys_04/logo.png", caption: "SHELFIE BRAND MARK" }
     ]
   },
   {
@@ -239,6 +263,9 @@ export const PROJECTS: Project[] = [
     schematicType: "spot-welder",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_05/img74.jpg", caption: "DONOR MICROWAVE - MOT TRANSFORMER HARVEST" }
     ]
   },
   {
@@ -355,6 +382,11 @@ export const PROJECTS: Project[] = [
     schematicType: "lichtenberg",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_09/img73.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 01" },
+      { src: "/assets/projects/sys_09/img75.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 02" },
+      { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" }
     ]
   },
   {
@@ -471,6 +503,9 @@ export const PROJECTS: Project[] = [
     schematicType: "rc-3dprint",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_13/img95.jpg", caption: "LW-PLA 3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
     ]
   },
   {
@@ -558,6 +593,11 @@ export const PROJECTS: Project[] = [
     schematicType: "face-dcgan",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Face-DCGAN---Keras", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_16/faces-female.jpg", caption: "DCGAN SYNTHESIS GRID, FEMALE LATENT SAMPLES" },
+      { src: "/assets/projects/sys_16/faces-male.jpg", caption: "DCGAN SYNTHESIS GRID, MALE LATENT SAMPLES" },
+      { src: "/assets/projects/sys_16/faces-anime.jpg", caption: "ANIME-DOMAIN TRANSFER SAMPLES" }
     ]
   },
   {
@@ -587,6 +627,10 @@ export const PROJECTS: Project[] = [
     schematicType: "fpv",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM 5-INCH FPV FREESTYLE QUAD - CARBON FRAME" },
+      { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" }
     ]
   },
   {
@@ -616,6 +660,9 @@ export const PROJECTS: Project[] = [
     schematicType: "drone",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" }
     ]
   },
   {
@@ -645,6 +692,13 @@ export const PROJECTS: Project[] = [
     schematicType: "flysky",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_19/img18.jpg", caption: "FLYSKY FS-I6 - FIRMWARE-MODDED TRANSMITTER" },
+      { src: "/assets/projects/sys_19/img19.jpg", caption: "FS-I6 FACEPLATE & GIMBAL CONTROLS" },
+      { src: "/assets/projects/sys_19/img20.jpg", caption: "MODDED FS-I6 PAIR WITH TRAINER LINK" },
+      { src: "/assets/projects/sys_19/img21.jpg", caption: "DUAL MODDED TRANSMITTERS - FIELD SET" },
+      { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" }
     ]
   },
   {
@@ -761,6 +815,9 @@ export const PROJECTS: Project[] = [
     schematicType: "octoprint",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_23/img2.jpg", caption: "OCTOPRINT WEB INTERFACE - LIVE JOB TELEMETRY" }
     ]
   },
   {
@@ -819,6 +876,10 @@ export const PROJECTS: Project[] = [
     schematicType: "electrolysis",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_25/img103.jpg", caption: "NICKEL ELECTROPLATING BATH IN PROGRESS" },
+      { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" }
     ]
   },
   {
@@ -848,6 +909,12 @@ export const PROJECTS: Project[] = [
     schematicType: "psu",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_26/img77.jpg", caption: "FRONT PANEL LAYOUT - OUTPUT POSTS & METER CUTOUT" },
+      { src: "/assets/projects/sys_26/img79.jpg", caption: "ENCLOSURE ASSEMBLY - TOP CONTROLS" },
+      { src: "/assets/projects/sys_26/img80.jpg", caption: "ATX DONOR SUPPLY & WIRING HARNESS - BUILD BENCH" },
+      { src: "/assets/projects/sys_26/img81.jpg", caption: "COMPLETED FRONT PANEL - DUAL LED V/A DISPLAY" }
     ]
   },
   {
@@ -906,6 +973,11 @@ export const PROJECTS: Project[] = [
     schematicType: "fire-cnn",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Real-Time-Fire-Detection-CNN", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_28/model-architecture.png", caption: "CNN ARCHITECTURE (KERAS PLOT)" },
+      { src: "/assets/projects/sys_28/sample-fire.jpg", caption: "POSITIVE CLASS SAMPLE, FIRE" },
+      { src: "/assets/projects/sys_28/sample-negative.jpg", caption: "NEGATIVE CLASS SAMPLE, NO FIRE" }
     ]
   },
   {
@@ -935,6 +1007,9 @@ export const PROJECTS: Project[] = [
     schematicType: "icy-tower-neat",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Icy-Tower_NEAT_AI", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_29/gameplay.png", caption: "NEAT AGENT POPULATION TRAINING RUN" }
     ]
   },
   {
@@ -1077,6 +1152,120 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "robot-arm",
     links: []
+  },
+  {
+    id: "SYS_35",
+    title: "LITHOPHANE PRINTS & MOON LAMP",
+    subtitle: "PHOTO-TO-RELIEF 3D-PRINTED LITHOPHANES & BACKLIT LAMP",
+    category: "HARDWARE & FABRICATION",
+    tags: ["3D-PRINTING", "LITHOPHANE", "FDM", "PHOTO-RELIEF"],
+    year: "2018",
+    status: "COMPLETE",
+    shortDescription: "Custom FDM-printed lithophanes that convert photographs into backlit relief images, including a spherical moon lamp with an embedded photo lithophane and flat gift panels.",
+    detailedDescription: "A series of lithophane prints: photographs converted into variable-thickness relief surfaces that reveal the image only when backlit. Includes a spherical moon lamp combining a cratered lunar shell with an embedded photo lithophane, and flat portrait panels tuned for layer height, wall thickness and light diffusion on an FDM printer.",
+    technicalSpecs: [
+      { label: "Process", value: "Photo to height-map to FDM print" },
+      { label: "Material", value: "White PLA" },
+      { label: "Technique", value: "Variable-thickness relief (lithophane)" },
+      { label: "Formats", value: "Spherical lamp shell + flat panels" }
+    ],
+    highlights: [
+      "Photo-to-relief conversion pipeline producing backlit-reveal prints.",
+      "Spherical moon lamp with an embedded photo lithophane in a cratered lunar shell.",
+      "Flat portrait lithophane panels tuned for even light diffusion."
+    ],
+    schematicType: "3d-printer",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_35/img3.jpg", caption: "BACKLIT PHOTO-LITHOPHANE MOON LAMP - DARK ROOM" },
+      { src: "/assets/projects/sys_35/img4.jpg", caption: "MOON LAMP LIT FROM WITHIN" },
+      { src: "/assets/projects/sys_35/img96.jpg", caption: "BACKLIT LITHOPHANE PANEL - PHOTO RELIEF" },
+      { src: "/assets/projects/sys_35/img98.jpg", caption: "LITHOPHANE PANEL HELD TO LIGHT" },
+      { src: "/assets/projects/sys_35/img99.jpg", caption: "PHOTO LITHOPHANE PANEL - BACKLIT DETAIL" }
+    ]
+  },
+  {
+    id: "SYS_36",
+    title: "HDD DATA RECOVERY & PCB TRANSPLANT",
+    subtitle: "WD 2TB CONTROLLER BOARD SWAP WITH FLASH ROM TRANSFER",
+    category: "HARDWARE & FABRICATION",
+    tags: ["DATA-RECOVERY", "PCB-SWAP", "FIRMWARE-TRANSFER", "SOLDERING"],
+    year: "2025",
+    status: "DATA_RECOVERED",
+    shortDescription: "Recovered data from a failed WD 2TB portable HDD by swapping the controller PCB and transferring the original flash ROM chip so the donor board kept the drive's unique adaptive parameters.",
+    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and transferred the original flash ROM chip - which stores drive-unique adaptive data - onto the donor PCB before imaging the volume. The teardown covered head-stack and platter inspection, corrosion found under the EMI shield, and the ROM transplant itself.",
+    technicalSpecs: [
+      { label: "Drive", value: "WD 2TB 2.5\" USB Portable (WD20SMZW family)" },
+      { label: "Fault", value: "Dead controller PCB" },
+      { label: "Method", value: "Donor PCB swap + original flash ROM transfer" },
+      { label: "Interface", value: "Soldered USB 3.0 Micro-B (no native SATA)" }
+    ],
+    highlights: [
+      "Flash ROM transfer preserved drive-unique adaptive data across the board swap.",
+      "Worked around the soldered USB-only interface with no native SATA fallback.",
+      "Full teardown documented: head stack, platters, corrosion site, ROM transplant."
+    ],
+    schematicType: "hdd",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_36/img5.jpg", caption: "OPENED HDD - HEAD STACK & PLATTER INSPECTION" },
+      { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - DONOR PCB FIT CHECK" },
+      { src: "/assets/projects/sys_36/img63.jpg", caption: "PCB CORROSION UNDER EMI SHIELD - FAULT SITE" },
+      { src: "/assets/projects/sys_36/img64.jpg", caption: "SOLDERED USB MICRO-B INTERFACE ON CONTROLLER PCB" },
+      { src: "/assets/projects/sys_36/img65.jpg", caption: "CONTROLLER PCB - FLASH ROM TRANSFER" }
+    ]
+  },
+  {
+    id: "SYS_37",
+    title: "MECHANICAL FEATHER WINGS",
+    subtitle: "WEARABLE ARTICULATING WING COSTUME - PURIM BUILD",
+    category: "HARDWARE & FABRICATION",
+    tags: ["MECHANISM", "3D-PRINTING", "COSTUME", "LINKAGE"],
+    year: "2015",
+    status: "COMPLETE",
+    shortDescription: "Wearable articulating costume wings built for Purim - mechanical wing sets in feather and bat styles mounted on a backpack harness.",
+    detailedDescription: "Built for a Purim costume: two mechanical wing sets - white feather wings and black bat wings - carried on a backpack-style harness. The frames combine 3D-printed structure with layered feather and membrane surfaces, sized to spread and fold with the wearer.",
+    technicalSpecs: [
+      { label: "Occasion", value: "Purim costume" },
+      { label: "Structure", value: "3D-printed wing frames" },
+      { label: "Surfaces", value: "Feather + bat membrane styles" },
+      { label: "Mount", value: "Backpack harness" }
+    ],
+    highlights: [
+      "Two interchangeable wing styles on one wearable harness platform.",
+      "3D-printed frame structure with layered cosmetic surfaces."
+    ],
+    schematicType: "wings",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" },
+      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" }
+    ]
+  },
+  {
+    id: "SYS_38",
+    title: "ARDUINO SLAM ROBOT CAR",
+    subtitle: "AUTONOMOUS NAVIGATION & MAPPING MOBILE ROBOT",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["ARDUINO", "SLAM", "EMBEDDED", "MOTOR-CONTROL", "SENSORS"],
+    year: "2019",
+    status: "PROTOTYPE",
+    shortDescription: "Arduino-based robot car built for autonomous navigation and SLAM experiments - a 4WD chassis with motor driver and distance sensing.",
+    detailedDescription: "A mobile robot platform built around an Arduino: four-motor chassis with a driver board and sensor suite for autonomous navigation and SLAM mapping experiments. It served as a hands-on testbed for localization, obstacle avoidance and mapping logic on constrained embedded hardware.",
+    technicalSpecs: [
+      { label: "Controller", value: "Arduino" },
+      { label: "Chassis", value: "4WD robot car platform" },
+      { label: "Focus", value: "Navigation + SLAM" },
+      { label: "Sensors", value: "Distance sensing array" }
+    ],
+    highlights: [
+      "Embedded SLAM and obstacle-avoidance experiments on an Arduino-class controller.",
+      "Self-contained 4WD platform with motor driver and sensing suite."
+    ],
+    schematicType: "rover",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_38/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
+    ]
   }
 ];
-
