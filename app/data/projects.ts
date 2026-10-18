@@ -49,7 +49,8 @@ export type SchematicType =
   | "pneumonia-xray"
   | "kernel"
   | "tir-erp"
-  | "ai-enterprise";
+  | "ai-enterprise"
+  | "robot-arm";
 
 export interface Project {
   id: string;
@@ -80,26 +81,26 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_01",
     title: "TINY TITAN",
-    subtitle: "WORLD RECORD HUMANOID ROBOT ATTEMPT (95MM)",
+    subtitle: "GUINNESS WORLD RECORD ATTEMPT, 95MM HUMANOID (CONCLUDED)",
     category: "ROBOTICS & AEROSPACE",
     tags: ["BLE-NORDIC", "WITMOTION", "REVERSE-ENGINEERING", "PYTHON", "3D-PRINTING", "MICRO-SERVOS"],
     year: "2024",
     status: "PROTOTYPE_VERIFIED",
     featured: true,
-    shortDescription: "Ultra-miniature 95mm humanoid robot with 16 degrees of freedom. Reverse-engineered the proprietary WitMotion binary protocol over UART and BLE Nordic UART Service, creating custom Python drivers published to PyPI.",
-    detailedDescription: "Designed to challenge the Guinness World Record for the smallest humanoid robot (then 141mm, beating it by 32% at 95mm). Powered by 16 ultra-miniature 2g sub-micro servos and an all-in-one WitMotion 16-channel Bluetooth PWM driver board stepped up from dual 200mAh 1S LiPo cells. When vendor software proved inadequate and restricted, reverse-engineered the serial protocol by packet sniffing, identified the 5-byte motor command packet, and bypassed Android restrictions by reverse-engineering Nordic UART Service (NUS) over BLE on iOS. Authored and published two open-source Python drivers on PyPI enabling full wireless teleoperation.",
+    shortDescription: "Ultra-miniature 95mm humanoid robot with 6 degrees of freedom, built as a Guinness World Record attempt (concluded). Reverse-engineered the proprietary WitMotion binary protocol over UART and BLE Nordic UART Service, creating custom Python drivers published to PyPI.",
+    detailedDescription: "Designed and built to challenge the Guinness World Record for the smallest humanoid robot (then 141mm; at 95mm it was 32% smaller, but a 57.676mm robot claimed the record before verification concluded - attempt concluded, no record held). Powered by 6 ultra-miniature 2g sub-micro servos and an all-in-one WitMotion 16-channel Bluetooth PWM driver board stepped up from dual 200mAh 1S LiPo cells. When vendor software proved inadequate and restricted, reverse-engineered the serial protocol by packet sniffing, identified the 5-byte motor command packet, and bypassed Android restrictions by reverse-engineering Nordic UART Service (NUS) over BLE on iOS. Authored and published two open-source Python drivers on PyPI enabling full wireless teleoperation.",
     technicalSpecs: [
       { label: "Height", value: "95 mm" },
       { label: "Weight", value: "62 g (with batteries)" },
-      { label: "Degrees of Freedom", value: "16 DOF" },
-      { label: "Actuators", value: "16x 2.0g Sub-Micro Servos" },
+      { label: "Degrees of Freedom", value: "6 DOF" },
+      { label: "Actuators", value: "6x 2.0g Sub-Micro Servos" },
       { label: "Controller", value: "WitMotion 16CH BLE PWM Board" },
       { label: "Power Subsystem", value: "2x 200mAh 1S LiPo + Mini 5V Boost" },
       { label: "Protocol", value: "5-byte binary packet over Nordic UART BLE" },
       { label: "Libraries Published", value: "Witmotion16chServoDriverV2, NordicUARTSerialDriver" }
     ],
     highlights: [
-      "Targeted the Guinness World Record (141mm record beat by 32% down to 95mm).",
+      "Guinness World Record attempt for the smallest humanoid robot (then 141mm): 95mm, 32% smaller - concluded when the record moved to 57.676mm before verification completed.",
       "Reverse-engineered proprietary binary UART protocol via serial hex packet sniffing.",
       "Implemented a polymorphic Python communication module matching PySerial for serial and BLE transparency.",
       "Custom 3D-printed chassis with tight tolerances and wide footprint feet for balance stability.",
@@ -1025,22 +1026,22 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_33",
     title: "ENTERPRISE AI ADOPTION",
-    subtitle: "UNIT-WIDE AGENTIC SYSTEMS & SECURE RAG PIPELINES",
+    subtitle: "ORGANIZATION-WIDE AGENTIC SYSTEMS & SECURE RAG PIPELINES",
     category: "SOFTWARE & SYSTEMS",
     tags: ["AGENTIC-SYSTEMS", "RAG", "LLM-ORCHESTRATION", "AIR-GAPPED", "DEVEX"],
     year: "2024",
     status: "IN_PRODUCTION",
-    shortDescription: "Leading the architectural design and deployment of generative AI and autonomous agentic coding systems across defense engineering teams, scaling automated code review and RAG systems.",
-    detailedDescription: "Leading organizational AI transformation and adoption across IDF engineering units. Architected secure, air-gapped agentic infrastructure that powers automated multi-repository code reviews, contextual semantic codebase search via vector embeddings, and autonomous coding assistants. Established evaluation benchmarks, automated test generation agents, and privacy-preserving inference pipelines that boosted developer delivery velocity across diverse technical teams.",
+    shortDescription: "Leading the architectural design and deployment of generative AI and autonomous agentic coding systems across large engineering teams, scaling automated code review and RAG systems.",
+    detailedDescription: "Leading organizational AI transformation and adoption across a large, security-focused engineering organization. Architected secure, air-gapped agentic infrastructure that powers automated multi-repository code reviews, contextual semantic codebase search via vector embeddings, and autonomous coding assistants. Established evaluation benchmarks, automated test generation agents, and privacy-preserving inference pipelines that boosted developer delivery velocity across diverse technical teams.",
     technicalSpecs: [
-      { label: "Domain", value: "Enterprise Defense AI Engineering & Developer Productivity" },
+      { label: "Domain", value: "Enterprise AI Engineering & Developer Productivity" },
       { label: "Architecture", value: "Air-Gapped Multi-Agent Orchestration & Vector Semantic RAG" },
       { label: "Tooling", value: "Automated Code Review Agents, Test Synthesizers, Context Indexers" },
       { label: "Compliance", value: "Zero external egress, air-gapped inference clusters" },
       { label: "Impact", value: "Scaled developer adoption and velocity across multi-disciplinary teams" }
     ],
     highlights: [
-      "Directed unit-wide rollout of coding agent workflows and semantic documentation RAG.",
+      "Directed organization-wide rollout of coding agent workflows and semantic documentation RAG.",
       "Established strict benchmarking and security validation for on-premise model deployment.",
       "Built automated code review systems accelerating PR reviews and vulnerability scans.",
       "Bridged cutting-edge LLM agent research with mission-critical operational standards."
@@ -1049,5 +1050,33 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
+  },
+  {
+    id: "SYS_34",
+    title: "MICROARM-35",
+    subtitle: "GUINNESS WORLD RECORD APPLICATION - 35MM ROBOT ARM (2026)",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["MICRO-SERVOS", "3D-PRINTING", "ESP32", "PARAMETRIC-CAD", "MINIATURIZATION"],
+    year: "2026",
+    status: "APPLICATION_FILED",
+    featured: true,
+    shortDescription: "A 35mm robot arm designed to challenge the Guinness World Record for the world's smallest robot arm (current record: 39.25mm, as of October 2026). Application filed October 2026; build and verification in progress.",
+    detailedDescription: "MicroArm-35 is an active Guinness World Record attempt for the smallest robot arm. The parametric CAD design targets a 35mm maximum dimension - measured on the arm itself, independently of its controller and base - using 2g sub-micro servos carried over from the Tiny Titan build and resin 3D printing for sub-millimeter assembly tolerances. The Guinness application was filed in October 2026. This is an attempt in progress: no record is held or claimed.",
+    technicalSpecs: [
+      { label: "Target Max Dimension", value: "35 mm (current design: 34.3 mm)" },
+      { label: "Current Record", value: "39.25 mm (as of October 2026)" },
+      { label: "Actuators", value: "2g Sub-Micro Servos" },
+      { label: "Controller", value: "ESP32 (external to measured arm)" },
+      { label: "Fabrication", value: "Resin 3D printing, sub-mm tolerances" },
+      { label: "Status", value: "Guinness application filed Oct 2026; verification pending" }
+    ],
+    highlights: [
+      "Guinness World Record application filed October 2026 for smallest robot arm - an attempt, not a held record.",
+      "Parametric CAD designed around 2g micro servos proven in the Tiny Titan build.",
+      "Resin-printed structure with sub-millimeter assembly tolerances."
+    ],
+    schematicType: "robot-arm",
+    links: []
   }
 ];
+

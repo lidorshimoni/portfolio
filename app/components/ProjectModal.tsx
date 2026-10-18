@@ -175,6 +175,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`/projects/${project.id.toLowerCase()}/`}
+                className="px-4 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-all duration-200 text-[10px] tracking-widest uppercase inline-flex items-center gap-1.5"
+              >
+                <span>SHARE_PAGE</span>
+                <span className="text-xs">↗</span>
+              </a>
               {project.links.map((link, idx) => (
                 <a
                   key={idx}

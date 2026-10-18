@@ -2,6 +2,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { PROJECTS, CATEGORIES, ProjectCategory, Project } from "./data/projects";
+import { SITE, BIO, TIMELINE, PRESS } from "./data/site";
+import { ContactForm } from "./components/ContactForm";
 import { SchematicGraphic } from "./components/SchematicGraphic";
 import { ProjectModal } from "./components/ProjectModal";
 
@@ -101,7 +103,7 @@ export default function Home() {
                   LIDOR SHIMONI
                 </a>
                 <div className="text-[9px] text-meta tracking-widest text-white/50 mt-1">
-                  SYSTEMS ARCHITECT & R&D
+                  R&D // CYBERSECURITY & AI
                 </div>
               </div>
 
@@ -138,6 +140,30 @@ export default function Home() {
                 >
                   <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
                   <span>/ 04_CAPABILITIES</span>
+                </a>
+                <a
+                  href="#about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
+                >
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 05_ABOUT</span>
+                </a>
+                <a
+                  href="#press"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
+                >
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 06_PRESS</span>
+                </a>
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
+                >
+                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
+                  <span>/ 07_CONTACT</span>
                 </a>
               </div>
 
@@ -224,6 +250,24 @@ export default function Home() {
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
+          <a href="#about" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              05_ABOUT
+            </span>
+            <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
+          </a>
+          <a href="#press" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              06_PRESS
+            </span>
+            <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
+          </a>
+          <a href="#contact" className="flex items-center gap-3 group text-right">
+            <span className="text-meta text-[8px] opacity-0 group-hover:opacity-100 transition-opacity">
+              07_CONTACT
+            </span>
+            <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
+          </a>
         </div>
 
         {/* SECTION 1: Hero */}
@@ -246,10 +290,10 @@ export default function Home() {
               transition={{ delay: 0.2, duration: 0.6 }}
             >
               <span className="px-2 py-0.5 border border-white/30 text-[9px] tracking-widest bg-white/[0.03]">
-                SYSTEMS ARCHITECT & RESEARCHER
+                {SITE.headline.toUpperCase()}
               </span>
               <span className="text-white/30">//</span>
-              <span className="text-white/60">HARDWARE • RF • ROBOTICS • SOFTWARE</span>
+              <span className="text-white/60">PROJECT LEAD • AI ADOPTION LEAD</span>
             </motion.div>
 
             <h1 className="text-[clamp(3.2rem,14vw,12.5rem)] leading-[0.85] mb-8 md:mb-12 tracking-tighter">
@@ -262,7 +306,7 @@ export default function Home() {
               animate={{ opacity: 0.75, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 16-DOF micro-robotics and 35kV X-ray computed tomography scanners to subatomic cloud chambers, 1200A magnetics, reverse engineering agents, and scalable 3D production factories.
+              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 6-DOF micro-robotics and 35kV X-ray computed tomography scanners to subatomic cloud chambers, 1200A magnetics, reverse engineering agents, and scalable 3D production factories.
             </motion.p>
 
             {/* Quick Metrics Bar */}
@@ -281,7 +325,7 @@ export default function Home() {
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">95mm</div>
                 <div className="text-[8px] md:text-[9px] text-white/50 tracking-wider uppercase mt-0.5">
-                  16-DOF HUMANOID ROBOT
+                  6-DOF HUMANOID ROBOT
                 </div>
               </div>
               <div>
@@ -667,26 +711,7 @@ export default function Home() {
 
           {/* Timeline */}
           <div className="space-y-px bg-white/10 border border-white/10 font-mono">
-            {[
-              {
-                role: "AI ADOPTION LEAD",
-                org: "IDF UNIT",
-                period: "2024 - PRES",
-                desc: "Scaling unit-wide agentic coding systems and automated evaluation pipelines."
-              },
-              {
-                role: "FOUNDER & ARCHITECT",
-                org: "SHELFIE (SHELFIE.SPACE)",
-                period: "2024 - PRES",
-                desc: "Engineered full-stack photogrammetry-to-resin 3D printing commercial platform."
-              },
-              {
-                role: "R&D TEAM LEADER",
-                org: "TEAM SAKURA",
-                period: "2022 - 2024",
-                desc: "Directed engineering sprints, architectural standards, and high-velocity shipping."
-              }
-            ].map((item, i) => (
+            {TIMELINE.map((item, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
@@ -717,7 +742,178 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SECTION 5: Footer */}
+        {/* SECTION 5: About */}
+        <section
+          id="about"
+          className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
+        >
+          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
+            <div className="flex items-center gap-4">
+              <h2 className="text-3xl md:text-4xl italic">ABOUT</h2>
+              <span className="text-meta text-[8px] opacity-40">// OPERATOR_PROFILE</span>
+            </div>
+            <span className="text-meta">INDEX/05</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14">
+            {/* Portrait card */}
+            <div className="lg:col-span-4">
+              <div className="border border-white/15 bg-neutral-950/60 p-3 space-y-3">
+                <div className="bg-white p-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/headshot.jpg"
+                    alt="Portrait of Lidor Shimoni"
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[9px] font-mono text-white/40 tracking-widest uppercase px-1 pb-1">
+                  <span>OPERATOR: LIDOR_SHIMONI</span>
+                  <span>LOC: {SITE.location.toUpperCase()}</span>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2 font-mono">
+                <a
+                  href={SITE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center px-4 py-2.5 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[10px] tracking-widest uppercase"
+                >
+                  LINKEDIN ↗
+                </a>
+                <a
+                  href="/achievements/"
+                  className="flex-1 text-center px-4 py-2.5 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[10px] tracking-widest uppercase"
+                >
+                  ACHIEVEMENTS →
+                </a>
+              </div>
+            </div>
+
+            {/* Bio + skills */}
+            <div className="lg:col-span-8 space-y-6">
+              <div className="text-meta">{SITE.roles.join(" // ")}</div>
+              {BIO.long.map((para, i) => (
+                <p key={i} className="text-sm md:text-base text-white/75 leading-relaxed font-sans font-light">
+                  {para}
+                </p>
+              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 pt-4 border-t border-white/10 font-mono">
+                {BIO.skills.map((skill) => (
+                  <div key={skill} className="flex items-start gap-2 text-[11px] text-white/70 uppercase tracking-wide">
+                    <span className="text-white/40 select-none">›</span>
+                    <span>{skill}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="text-[10px] font-mono text-white/40 tracking-widest uppercase pt-2">
+                LANGUAGES: {SITE.languages.join(" / ").toUpperCase()}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 6: Press */}
+        <section
+          id="press"
+          className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
+        >
+          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
+            <div className="flex items-center gap-4">
+              <h2 className="text-3xl md:text-4xl italic">PRESS</h2>
+              <span className="text-meta text-[8px] opacity-40">// EXTERNAL_COVERAGE</span>
+            </div>
+            <span className="text-meta">INDEX/06</span>
+          </div>
+
+          <div className="space-y-px bg-white/10 border border-white/10 font-mono">
+            {PRESS.map((item, i) => (
+              <a
+                key={i}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col md:flex-row justify-between p-6 md:p-8 bg-black hover:bg-neutral-900 transition-all duration-300 group gap-3"
+              >
+                <div className="space-y-2 max-w-3xl">
+                  <div className="flex items-center gap-4">
+                    <span className="text-meta opacity-30 group-hover:opacity-100 min-w-[20px]">
+                      0{i + 1}
+                    </span>
+                    <span className="text-base md:text-lg heading-bold italic tracking-tight group-hover:text-white">
+                      {item.title}
+                    </span>
+                  </div>
+                  <div className="text-xs text-white/50 pl-9 font-sans font-light">
+                    {item.note}
+                  </div>
+                </div>
+                <div className="flex flex-row md:flex-col md:items-end justify-between gap-1 pl-9 md:pl-0 shrink-0">
+                  <span className="text-xs md:text-sm opacity-60 font-mono uppercase tracking-widest">
+                    {item.outlet}
+                  </span>
+                  <span className="text-meta">{item.date} ↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 7: Contact */}
+        <section
+          id="contact"
+          className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
+        >
+          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
+            <div className="flex items-center gap-4">
+              <h2 className="text-3xl md:text-4xl italic">CONTACT</h2>
+              <span className="text-meta text-[8px] opacity-40">// OPEN_CHANNEL</span>
+            </div>
+            <span className="text-meta">INDEX/07</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14">
+            <div className="space-y-3 font-mono">
+              <a
+                href={`mailto:${SITE.email}`}
+                className="flex items-center justify-between border border-white/15 hover:border-white px-5 py-4 transition-colors group"
+              >
+                <span className="text-[10px] tracking-widest text-white/60 group-hover:text-white">EMAIL</span>
+                <span className="text-xs text-white/90">{SITE.email} ✉</span>
+              </a>
+              <a
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border border-white/15 hover:border-white px-5 py-4 transition-colors group"
+              >
+                <span className="text-[10px] tracking-widest text-white/60 group-hover:text-white">WHATSAPP</span>
+                <span className="text-xs text-white/90">MESSAGE_ME ↗</span>
+              </a>
+              <a
+                href={SITE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border border-white/15 hover:border-white px-5 py-4 transition-colors group"
+              >
+                <span className="text-[10px] tracking-widest text-white/60 group-hover:text-white">LINKEDIN</span>
+                <span className="text-xs text-white/90">/in/lidorshimoni ↗</span>
+              </a>
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border border-white/15 hover:border-white px-5 py-4 transition-colors group"
+              >
+                <span className="text-[10px] tracking-widest text-white/60 group-hover:text-white">GITHUB</span>
+                <span className="text-xs text-white/90">@lidorshimoni ↗</span>
+              </a>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+
+        {/* SECTION 8: Footer */}
         <footer
           id="contact"
           className="p-6 md:p-12 border-t border-white/10 flex flex-col md:flex-row justify-between md:items-center text-meta bg-black gap-6 font-mono"
@@ -740,6 +936,31 @@ export default function Home() {
               <span className="text-xs">↗</span>
             </a>
             <a
+              href="https://www.linkedin.com/in/lidorshimoni/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>LINKEDIN</span>
+              <span className="text-xs">↗</span>
+            </a>
+            <a
+              href="https://wa.me/972556622076"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>WHATSAPP</span>
+              <span className="text-xs">↗</span>
+            </a>
+            <a
+              href="/achievements/"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>ACHIEVEMENTS</span>
+              <span className="text-xs">→</span>
+            </a>
+            <a
               href="https://shelfie.space"
               target="_blank"
               rel="noopener noreferrer"
@@ -749,10 +970,10 @@ export default function Home() {
               <span className="text-xs">↗</span>
             </a>
             <a
-              href="mailto:lidor.shim@gmail.com"
+              href={`mailto:${SITE.email}`}
               className="hover:text-white transition-colors cursor-pointer font-bold min-h-[44px] flex items-center gap-1"
             >
-              <span>CONTACT_INIT (lidor.shim@gmail.com)</span>
+              <span>CONTACT_INIT ({SITE.email})</span>
               <span className="text-xs">✉</span>
             </a>
           </div>

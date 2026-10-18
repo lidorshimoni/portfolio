@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import { SITE } from "./data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,8 +14,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lidor Shimoni | AI Adoption Lead & Founder",
-  description: "Systems Architecture, R&D Leadership, and Product Strategy.",
+  metadataBase: new URL(SITE.domain),
+  title: SITE.metaTitle,
+  description: SITE.metaDescription,
+  openGraph: {
+    type: "website",
+    url: SITE.domain,
+    siteName: SITE.name,
+    title: SITE.metaTitle,
+    description: SITE.metaDescription,
+    images: [{ url: "/assets/og-image.jpg", width: 1200, height: 630, alt: SITE.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.metaTitle,
+    description: SITE.metaDescription,
+    images: ["/assets/og-image.jpg"],
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.domain,
+  image: `${SITE.domain}/assets/headshot.jpg`,
+  jobTitle: "R&D Team Lead",
+  description: SITE.metaDescription,
+  email: `mailto:${SITE.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Kiryat Gat", addressCountry: "IL" },
+  sameAs: [SITE.github, SITE.linkedin, "https://hackaday.io/LidorShimoni"],
 };
 
 export default function RootLayout({
@@ -25,6 +54,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${geistMono.variable} antialiased bg-black text-white`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>
