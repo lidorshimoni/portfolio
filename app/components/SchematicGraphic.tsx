@@ -255,23 +255,26 @@ function renderBlueprint(type: SchematicType) {
     case "3d-printer":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
-          {/* CoreXY Frame */}
+          {/* Frame */}
           <rect x="70" y="45" width="260" height="140" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          {/* Motors A and B */}
-          <rect x="75" y="50" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="86" y="64" textAnchor="middle" fontSize="6" fill="currentColor">MOT_A</text>
-          <rect x="303" y="50" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="314" y="64" textAnchor="middle" fontSize="6" fill="currentColor">MOT_B</text>
-          {/* Belt crossover paths */}
-          <line x1="97" y1="61" x2="303" y2="61" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.6" />
-          <line x1="97" y1="70" x2="200" y2="115" stroke="currentColor" strokeWidth="1" opacity="0.8" />
-          <line x1="303" y1="70" x2="200" y2="115" stroke="currentColor" strokeWidth="1" opacity="0.8" />
+          {/* Z Leadscrews */}
+          <line x1="100" y1="55" x2="100" y2="175" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" opacity="0.7" />
+          <line x1="300" y1="55" x2="300" y2="175" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" opacity="0.7" />
+          <text x="100" y="50" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.7">LEADSCREW_Z</text>
+          <text x="300" y="50" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.7">LEADSCREW_Z</text>
+          {/* X Gantry */}
+          <line x1="92" y1="90" x2="308" y2="90" stroke="currentColor" strokeWidth="1.6" />
           {/* Toolhead */}
-          <rect x="185" y="105" width="30" height="25" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <polygon points="195,130 205,130 200,138" fill="currentColor" />
-          <text x="200" y="118" textAnchor="middle" fontSize="5.5" fill="currentColor">ADXL345</text>
-          <text x="200" y="125" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">HOTEND</text>
-          <text x="200" y="212" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">COREXY DUAL-BELT // KLIPPER INPUT SHAPING RESONANCE DAMPING</text>
+          <rect x="185" y="78" width="30" height="25" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <polygon points="195,103 205,103 200,111" fill="currentColor" />
+          <text x="200" y="91" textAnchor="middle" fontSize="5" fill="currentColor">HOTEND</text>
+          <text x="200" y="99" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">X BELT DRIVE</text>
+          {/* Print on Bed */}
+          <rect x="170" y="140" width="60" height="14" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.8" />
+          {/* Bed */}
+          <line x1="110" y1="160" x2="290" y2="160" stroke="currentColor" strokeWidth="2" />
+          <text x="200" y="172" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.7">HEATED BED</text>
+          <text x="200" y="212" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">SCRATCH-BUILT FDM PRINTER // X/Y GANTRY + LEADSCREW Z</text>
         </svg>
       );
 
@@ -454,7 +457,7 @@ function renderBlueprint(type: SchematicType) {
         </svg>
       );
 
-    case "rc-foamboard":
+    case "rc-wing":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
           {/* Delta Wing Planform */}
@@ -480,9 +483,9 @@ function renderBlueprint(type: SchematicType) {
           <line x1="185" y1="120" x2="215" y2="120" stroke="currentColor" strokeWidth="1.5" />
           <text x="200" y="105" textAnchor="middle" fontSize="5.5" fill="currentColor">2205 2300KV</text>
 
-          {/* Score & Fold Bevel Detail */}
-          <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">SCORE-AND-FOLD 5mm FOAM BOARD // FLITE TEST AEROBATIC DELTA</text>
-          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">45° BEVEL JOINT CUTS + PACKING TAPE HINGES</text>
+          {/* Wing Callouts */}
+          <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">SCRATCH-BUILT PUSHER DELTA WING // ELEVON CONTROL</text>
+          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">2x 9g ELEVON SERVOS + BRUSHLESS PUSHER</text>
         </svg>
       );
 

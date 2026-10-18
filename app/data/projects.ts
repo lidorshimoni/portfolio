@@ -36,7 +36,7 @@ export type SchematicType =
   | "rc-esp32"
   | "rc-3dprint"
   | "rc-hotwire"
-  | "rc-foamboard"
+  | "rc-wing"
   | "face-dcgan"
   | "fpv"
   | "drone"
@@ -396,26 +396,23 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_10",
-    title: "CUSTOM COREXY 3D PRINTERS",
-    subtitle: "SCRATCH-BUILT HIGH-SPEED ADDITIVE FABRICATION PLATFORMS",
+    title: "CUSTOM 3D PRINTERS",
+    subtitle: "SCRATCH-BUILT ADDITIVE FABRICATION PLATFORMS",
     category: "HARDWARE & FABRICATION",
-    tags: ["COREXY", "KLIPPER", "LINEAR-RAILS", "DIRECT-DRIVE", "HIGH-TEMP", "TMC2209"],
+    tags: ["FDM", "SCRATCH-BUILT", "CUSTOM-FRAME", "PROTOTYPING", "HEATED-BED"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Scratch-built CoreXY 3D printers with rigid aluminum extrusion frames, MGN12H linear rails, stationary dual-motor kinematics, Klipper input shaping, and 300°C+ all-metal hotends.",
-    detailedDescription: "Designed and built custom CoreXY 3D printers from raw materials. Built on 2020/2040 V-slot aluminum extrusions with precision CNC-machined corner plates, utilizing high-precision MGN12H linear guide rails on all axes. CoreXY kinematics keep both NEMA 17 stepper motors stationary on the frame, drastically reducing moving carriage mass. Equipped with a custom direct-drive BMG dual-gear extruder, an all-metal bi-metallic heatbreak capable of continuous 300°C+ extrusion for engineering polymers (ABS, ASA, PC, Nylon), a 230V AC silicone heated bed on cast tooling plate, and a Raspberry Pi running Klipper firmware with accelerometer-tuned input shaping and pressure advance.",
+    shortDescription: "Scratch-built 3D printers designed and assembled from raw parts and off-the-shelf components, tuned for reliable printing of prototype and engineering parts.",
+    detailedDescription: "Designed and built custom 3D printers from the ground up - frames, motion systems, extruders, electronics, and heated beds sourced, assembled, and tuned by hand rather than from kits. Iterated through several builds, each one improving rigidity, print quality, and reliability. These printers serve as the rapid manufacturing engine behind the robotics, drone, and RC projects across this site.",
     technicalSpecs: [
-      { label: "Kinematic Architecture", value: "CoreXY Stationary-Motor Geometry" },
-      { label: "Motion Components", value: "MGN12H Linear Rails + Gates GT2 Belts + 0.9° Steppers" },
-      { label: "Firmware", value: "Klipper on Raspberry Pi + ADXL345 Input Shaping Resonance Tuning" },
-      { label: "Hotend Assembly", value: "All-Metal Bi-metal Heatbreak (up to 350°C)" },
-      { label: "Bed Subsystem", value: "8mm Cast Aluminum Tooling Plate + 600W AC Silicone Heater" },
-      { label: "Stepper Drivers", value: "TMC2209 in UART mode with sensorless homing" }
+      { label: "Architecture", value: "Scratch-Built Cartesian Gantry Frames" },
+      { label: "Motion", value: "Leadscrew Z + Belted X/Y" },
+      { label: "Extrusion", value: "Custom Extruder + Heated Bed" },
+      { label: "Role", value: "Rapid Prototyping for Robotics & Drone Parts" }
     ],
     highlights: [
-      "Built custom printers from frame up with zero pre-packaged kits.",
-      "Tuned input shaping resonance compensation reaching 250mm/s print speeds with zero ghosting.",
-      "Enclosed heated chamber enables warp-free printing of structural Nylon and polycarbonate.",
+      "Built custom printers from the frame up with zero pre-packaged kits.",
+      "Iterated across multiple builds, improving rigidity, print quality, and reliability each time.",
       "Serves as the rapid manufacturing engine for all physical robotics and drone prototypes."
     ],
     schematicType: "3d-printer",
@@ -560,36 +557,34 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_15",
-    title: "FOLDED FOAM-BOARD RC AIRFRAME",
-    subtitle: "DURABLE SCORE-AND-FOLD AEROBATIC DELTA WING",
+    title: "SCRATCH-BUILT RC FLYING WINGS",
+    subtitle: "PUSHER DELTA WINGS - DESIGN, BUILD & FLIGHT",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["FOAM-BOARD", "SCORE-AND-FOLD", "FLITETEST-METHOD", "BRUSHLESS", "AGILE"],
+    tags: ["FOAM", "DELTA-WING", "PUSHER", "BRUSHLESS", "AGILE"],
     year: "2022",
     status: "FLIGHT_TESTED",
-    shortDescription: "Aerobatic RC delta wing built using paper-faced foam board score-and-fold techniques, featuring a mid-mounted pusher motor, reinforced bevel hinges, and extreme impact durability.",
-    detailedDescription: "Engineered and piloted high-agility RC aircraft utilizing paper-faced foam board and the score-and-fold technique (popularized by FliteTest). Utilized precision 50-percent score cuts through the outer paper and foam to fold monocoque fuselage boxes and curved high-camber leading edges. Beveled 45-degree hinge cuts with hot-melt glue and fiber packing tape form durable, flutter-free control surface hinges for elevons. Equipped with an 1806 2300KV motor in a protected pusher configuration, enabling rapid combat flight, tight loops, and high survivability.",
+    shortDescription: "Scratch-built RC flying wings with elevon control and a protected pusher motor, designed and flown for high-agility aerobatics and rapid iteration.",
+    detailedDescription: "Designed, built, and piloted high-agility RC flying wings. The flying-wing layout keeps the airframe simple and light, with dual elevons handling pitch and roll. A pusher motor configuration protects the motor and propeller during rough landings. Tuned for tight loops, fast rolls, and high-alpha slow flight, with airframes durable enough to survive repeated crash-and-repair cycles between iterations.",
     technicalSpecs: [
       { label: "Airframe Configuration", value: "Delta Wing Pusher Configuration" },
-      { label: "Material", value: "5mm Paper-Faced Polyurethane/Polystyrene Foam Board" },
-      { label: "Joint Construction", value: "Precision 50% Score Cuts + High-Temp Hot Melt Glue" },
-      { label: "Hinges", value: "Beveled 45° Foam Hinge with Bi-Directional Filament Reinforcement" },
+      { label: "Control Surfaces", value: "Dual Elevons, 2x 9g Micro Servos" },
       { label: "Motor & ESC", value: "1806 2300KV Motor + 12A SimonK ESC + 5030 Prop" },
       { label: "Flight Characteristics", value: "High-G aerobatics, high stall angle, extreme crash resilience" }
     ],
     highlights: [
-      "Rapid fabrication from raw sheet foam board to flight-ready in under 3 hours.",
+      "Rapid fabrication from raw materials to flight-ready in a single day.",
       "Pusher motor configuration protects motor shaft and propeller during rough landings.",
       "Excellent high-alpha slow flight capabilities and tight roll response.",
       "Cost-effective platform for aggressive low-altitude maneuvers and pilot training."
     ],
-    schematicType: "rc-foamboard",
+    schematicType: "rc-wing",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_15/img7.jpg", caption: "FOAM-BOARD DELTA WING - TOP PROFILE" },
-      { src: "/assets/projects/sys_15/img9.jpg", caption: "WING UNDERSIDE - SERVOS, SPARS & MOTOR MOUNT" },
-      { src: "/assets/projects/sys_15/img10.jpg", caption: "FOAM-BOARD WING - FULL TOP VIEW" },
+      { src: "/assets/projects/sys_15/img7.jpg", caption: "DELTA WING - TOP PROFILE" },
+      { src: "/assets/projects/sys_15/img9.jpg", caption: "WING UNDERSIDE - SERVOS & MOTOR MOUNT" },
+      { src: "/assets/projects/sys_15/img10.jpg", caption: "FLYING WING - FULL TOP VIEW" },
       { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" }
     ]
   },
