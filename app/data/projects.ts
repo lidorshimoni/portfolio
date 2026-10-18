@@ -353,6 +353,11 @@ export const PROJECTS: Project[] = [
     schematicType: "furnace",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_08/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
+      { src: "/assets/projects/sys_08/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
+      { src: "/assets/projects/sys_08/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
     ]
   },
   {
@@ -416,6 +421,12 @@ export const PROJECTS: Project[] = [
     schematicType: "3d-printer",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_10/img66.jpg", caption: "SCRATCH-BUILT PRINTER - GANTRY & HEATED BED" },
+      { src: "/assets/projects/sys_10/img84.jpg", caption: "SCRATCH-BUILT PRINTER - FULL FRAME, MID-PRINT" },
+      { src: "/assets/projects/sys_10/img83.jpg", caption: "PRINT IN PROGRESS - GEAR SET ON THE BED" },
+      { src: "/assets/projects/sys_10/img67.jpg", caption: "SCRATCH-BUILT PRINTER - FRAME & ELECTRONICS ASSEMBLY" }
     ]
   },
   {
@@ -505,6 +516,10 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
+      { src: "/assets/projects/sys_13/img14.jpg", caption: "TWIN-MOTOR LW-PLA WING - TOP PROFILE" },
+      { src: "/assets/projects/sys_13/img15.jpg", caption: "WING UNDERSIDE - TWIN MOTOR PODS & HATCH" },
+      { src: "/assets/projects/sys_13/img23.jpg", caption: "REAR VIEW - TWIN PUSHER MOTORS & WINGLETS" },
+      { src: "/assets/projects/sys_13/img25.jpg", caption: "LOW ANGLE - TWO-TONE PRINT FINISH" },
       { src: "/assets/projects/sys_13/img95.jpg", caption: "LW-PLA 3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
     ]
   },
@@ -535,6 +550,12 @@ export const PROJECTS: Project[] = [
     schematicType: "rc-hotwire",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_14/img53.jpg", caption: "HOT-WIRE CUT GLIDER - COMPLETE AIRFRAME, TOP" },
+      { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & CARBON LANDING GEAR - FRONT DETAIL" },
+      { src: "/assets/projects/sys_14/img56.jpg", caption: "GLIDER OVERHEAD - WING & TAIL PLANFORM" },
+      { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" }
     ]
   },
   {
@@ -564,6 +585,12 @@ export const PROJECTS: Project[] = [
     schematicType: "rc-foamboard",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_15/img7.jpg", caption: "FOAM-BOARD DELTA WING - TOP PROFILE" },
+      { src: "/assets/projects/sys_15/img9.jpg", caption: "WING UNDERSIDE - SERVOS, SPARS & MOTOR MOUNT" },
+      { src: "/assets/projects/sys_15/img10.jpg", caption: "FOAM-BOARD WING - FULL TOP VIEW" },
+      { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" }
     ]
   },
   {
@@ -630,6 +657,8 @@ export const PROJECTS: Project[] = [
     ],
     images: [
       { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM 5-INCH FPV FREESTYLE QUAD - CARBON FRAME" },
+      { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED 3-INCH FPV, TOP VIEW" },
+      { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
       { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" }
     ]
   },
