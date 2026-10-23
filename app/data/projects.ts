@@ -201,42 +201,6 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: "SYS_04",
-    title: "SHELFIE (SHELFIE.SPACE)",
-    subtitle: "GENERATIVE 3D FIGURINE RECONSTRUCTION & MANUFACTURING",
-    category: "SOFTWARE & SYSTEMS",
-    tags: ["PHOTOGRAMMETRY", "ZBRUSH", "REACT", "MSLA-PRINTING", "FASTAPI", "AWS"],
-    year: "2024",
-    status: "PRODUCTION_LIVE",
-    featured: true,
-    shortDescription: "Commercial platform transforming casual multi-angle smartphone photos into high-fidelity custom physical 3D figurines, complete with automated photogrammetry, ZBrush sculpting, and 8K resin printing pipelines.",
-    detailedDescription: "Founder and Lead Architect of shelfie.space, an end-to-end platform bridging computer vision, automated 3D mesh reconstruction, and physical additive manufacturing. Ingests smartphone photos from multiple angles, applies neural depth priors and photogrammetric bundle adjustment to generate watertight textured 3D meshes, and feeds them into automated digital sculpting macros in ZBrush to enforce minimum wall thicknesses, internal hollowing, and drainage channels. Integrates an e-commerce order management backend that dispatches print-ready STL slices directly to industrial MSLA 8K resin 3D printers.",
-    technicalSpecs: [
-      { label: "Frontend Stack", value: "Next.js, TypeScript, Tailwind CSS, Three.js" },
-      { label: "Backend Architecture", value: "FastAPI, Docker, Redis Task Queue, PostgreSQL" },
-      { label: "Reconstruction Engine", value: "Neural Depth Estimation + Multi-View Stereo (MVS)" },
-      { label: "Sculpting Pipeline", value: "Headless ZBrush automated macros" },
-      { label: "Additive Hardware", value: "Industrial MSLA 8K Monolithic Resin Printers" },
-      { label: "Post-Processing", value: "Automated ultrasonic IPA wash + 405nm UV curing chamber" }
-    ],
-    highlights: [
-      "Built complete automated pipeline from 2D photos to physical packaged resin statues.",
-      "Engineered automated mesh validation and hollowing algorithms to minimize resin consumption.",
-      "Implemented Three.js interactive 3D web preview for real-time model inspection.",
-      "Scaled distributed background worker queue for GPU-accelerated mesh generation.",
-      "Commercialized live product at https://shelfie.space."
-    ],
-    schematicType: "shelfie",
-    links: [
-      { label: "LIVE_PLATFORM", url: "https://shelfie.space", type: "live" },
-      { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
-    ],
-    images: [
-      { src: "/assets/projects/sys_04/figurines.jpg", caption: "SHELFIE OUTPUT: CUSTOM WEDDING FIGURINES FROM PHOTOS" },
-      { src: "/assets/projects/sys_04/logo.png", caption: "SHELFIE BRAND MARK" }
-    ]
-  },
-  {
     id: "SYS_05",
     title: "REWOUND MOT SPOT WELDER",
     subtitle: "1200A DUAL MICROWAVE TRANSFORMER BATTERY TAB WELDER",
@@ -1335,3 +1299,4 @@ export const PROJECTS: Project[] = [
     ]
   }
 ];
+
