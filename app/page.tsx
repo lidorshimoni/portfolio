@@ -984,15 +984,6 @@ export default function Home() {
               <span className="text-xs">→</span>
             </a>
             <a
-              href="https://shelfie.space"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
-            >
-              <span>SHELFIE.SPACE</span>
-              <span className="text-xs">↗</span>
-            </a>
-            <a
               href={`mailto:${SITE.email}`}
               className="hover:text-white transition-colors cursor-pointer font-bold min-h-[44px] flex items-center gap-1"
             >
@@ -1012,3 +1003,4 @@ export default function Home() {
     </MotionConfig>
   );
 }
+

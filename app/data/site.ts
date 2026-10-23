@@ -27,7 +27,6 @@ export const SITE = {
   github: "https://github.com/lidorshimoni",
   linkedin: "https://www.linkedin.com/in/lidorshimoni/",
   whatsapp: "https://wa.me/972556622076",
-  shelfie: "https://shelfie.space",
 } as const;
 
 export const BIO = {
@@ -41,8 +40,7 @@ export const BIO = {
       "Alongside that, I build: 30+ documented systems spanning micro-robotics, high-voltage " +
       "electronics, RF, and applied machine learning.",
     "Previously a robotics developer at RoboTiCan (real-time robotic control and perception, " +
-      "CV/ML, ROS), and founder/builder of a stealth cybersecurity startup — ideation, customer " +
-      "discovery, and multiple MVPs in the Israeli and international startup ecosystem.",
+      "CV/ML, ROS).",
     "In 2024 I built Tiny Titan, a 95mm humanoid robot, as a Guinness World Record attempt. " +
       "In 2026 I filed a new application with MicroArm-35, a 35mm robot arm targeting the " +
       "record for the world's smallest robot arm.",
@@ -70,18 +68,6 @@ export const TIMELINE: TimelineItem[] = [
     org: "ENTERPRISE R&D ORGANIZATION",
     period: "2024 - PRES",
     desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
-  },
-  {
-    role: "FOUNDER & BUILDER",
-    org: "STEALTH CYBERSECURITY STARTUP",
-    period: "2024 - PRES",
-    desc: "Ideation, customer discovery, and multiple MVPs in the Israeli and international startup ecosystem.",
-  },
-  {
-    role: "FOUNDER & ARCHITECT",
-    org: "SHELFIE (SHELFIE.SPACE)",
-    period: "2024 - PRES",
-    desc: "Engineered full-stack photogrammetry-to-resin 3D printing commercial platform.",
   },
   {
     role: "ROBOTICS DEVELOPER",
@@ -146,14 +132,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     desc: "Summited Mount Kilimanjaro (Uhuru Peak, 5,895m); certified by Tanzania National Parks.",
   },
   {
-    title: "FIVE WUNDERKINDS (HAMISHA MUFLAIM)",
+    title: "TAU PERIPHERY EXCELLENCE (MITZTAYENEI PERIFERIA) — CANDIDACY INVITATION",
     date: "DEC 2021",
-    desc: "Selected among Israel's top-5 outstanding students by the Ministry of Education and Tel Aviv University; scholarship nomination.",
+    desc: "Ranked among the top 5 students of his high-school year cohort, earning an invitation to apply to Tel Aviv University's Periphery Excellence admission track with conditional scholarship eligibility (Ministry of Education + Tel Aviv University).",
   },
   {
     title: "MAFAT URBAN DRONE CHALLENGE",
     date: "OCT 2020",
-    desc: "Participated in the national urban drone challenge.",
+    desc: "Competed in the national urban drone challenge as part of the Robotican team, which won a ₪20,000 award.",
   },
   {
     title: "FLL ROBOTICS — 1ST PLACE ROBOT AWARD",
@@ -175,12 +161,12 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const VOLUNTEERING: Achievement[] = [
   {
     title: "VOLUNTEER FIRST RESPONDER — MAGEN DAVID ADOM (MDA)",
-    date: "ONGOING",
+    date: "PAST",
     desc: "Emergency response with Israel's national EMS.",
   },
   {
     title: "SENIOR BROTHER / MENTOR — MAGSHIMIM CYBER PROGRAM",
-    date: "ONGOING",
+    date: "PAST",
     desc: "Mentoring younger students in the national cyber excellence program.",
   },
 ];
@@ -220,9 +206,9 @@ export const CERTIFICATES: Achievement[] = [
     desc: "Youth mechanical engineering excellence track (studies 2017-2020).",
   },
   {
-    title: '"YOUNG KEY" PROGRAM',
+    title: "YOUNG SCIENTISTS & DEVELOPERS COMPETITION — PARTICIPATION",
     date: "2020",
-    desc: "Program completion.",
+    desc: "Appreciation certificate for participating in the Jerusalem Science Museum's young scientists and developers competition, via ORT Arye Meir high school.",
   },
 ];
 
@@ -240,3 +226,4 @@ export const RECOMMENDATION = {
     "Original signed letter in Hebrew, viewable below.",
   scanUrl: "/assets/robotican-recommendation-letter-2021-03-21.pdf",
 } as const;
+
