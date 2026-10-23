@@ -69,7 +69,7 @@ export default function Home() {
       {/* Mobile Menu Button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="fixed top-6 left-6 z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group bg-black/90 border border-white/20 p-2"
+        className={`fixed top-6 ${mobileMenuOpen ? "left-[16.75rem]" : "left-6"} z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group bg-black/90 border border-white/20 p-2`}
         aria-label="Toggle navigation menu"
       >
         <span
@@ -504,8 +504,8 @@ export default function Home() {
           {/* Header & Counters */}
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-4">
             <div>
-              <div className="flex items-center gap-4">
-                <h2 className="text-3xl md:text-4xl italic">SYSTEMS_REGISTRY</h2>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl italic">SYSTEMS_REGISTRY</h2>
                 <span className="text-meta text-[10px] opacity-40">// ARCHIVAL_INVENTORY</span>
               </div>
               <div className="text-meta text-[10px] text-white/50 mt-1">
@@ -549,15 +549,16 @@ export default function Home() {
 
             {/* Search Input Filter */}
             <div className="flex items-center gap-3 border border-white/20 bg-neutral-950/60 px-4 py-2.5">
-              <span className="text-[10px] text-white/40 tracking-widest select-none">
+              <span className="hidden sm:inline text-[10px] text-white/40 tracking-widest select-none">
                 SEARCH_TELEMETRY:
               </span>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter by keyword (e.g. MOT, X-ray, BLE, 35kV, SolidWorks, PyPI, ROS)..."
-                className="bg-transparent text-xs text-white placeholder-white/30 focus:outline-none flex-1 font-mono"
+                placeholder="Filter by keyword (e.g. BLE, ROS)"
+                aria-label="Filter projects by keyword"
+                className="min-w-0 bg-transparent text-xs text-white placeholder-white/30 focus:outline-none flex-1 font-mono"
               />
               {searchQuery && (
                 <button
@@ -653,11 +654,11 @@ export default function Home() {
                       {/* Quick Specs Snippet */}
                       <div className="pt-2 border-t border-white/5 space-y-1 text-[10px]">
                         {project.technicalSpecs.slice(0, 2).map((spec, i) => (
-                          <div key={i} className="flex justify-between items-baseline gap-2">
-                            <span className="text-white/40 uppercase text-[10px] truncate">
+                          <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 sm:gap-2">
+                            <span className="text-white/40 uppercase text-[10px] break-words">
                               {spec.label}:
                             </span>
-                            <span className="text-white/80 truncate text-right text-[10px]">
+                            <span className="text-white/80 break-words sm:text-right text-[10px]">
                               {spec.value}
                             </span>
                           </div>
