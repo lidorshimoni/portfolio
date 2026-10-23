@@ -85,6 +85,69 @@ function renderBlueprint(type: SchematicType) {
         </svg>
       );
 
+    case "so101-arm":
+      return (
+        <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
+          {/* Spec legend */}
+          <text x="36" y="44" fontSize="6" fill="currentColor" opacity="0.75">S1-S5: STS3215 BUS SERVOS X6</text>
+          <text x="36" y="54" fontSize="6" fill="currentColor" opacity="0.5">5 DOF + PARALLEL GRIPPER</text>
+          <text x="36" y="64" fontSize="6" fill="currentColor" opacity="0.5">3D PRINTED // ACT POLICY</text>
+
+          {/* Base plate + S1 shoulder_pan */}
+          <rect x="150" y="198" width="120" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="210" cy="186" r="13" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="210" y="189" textAnchor="middle" fontSize="6" fill="currentColor">S1</text>
+
+          {/* Base link to S2 shoulder_lift */}
+          <line x1="205" y1="174" x2="205" y2="149" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="215" y1="174" x2="215" y2="149" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          <circle cx="210" cy="138" r="11" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="210" y="141" textAnchor="middle" fontSize="6" fill="currentColor">S2</text>
+
+          {/* Upper arm link */}
+          <line x1="217" y1="130" x2="263" y2="84" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="211" y1="125" x2="257" y2="79" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          {/* S3 elbow_flex */}
+          <circle cx="268" cy="80" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="268" y="83" textAnchor="middle" fontSize="5.5" fill="currentColor">S3</text>
+
+          {/* Forearm link */}
+          <line x1="276" y1="74" x2="314" y2="52" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="279" y1="80" x2="317" y2="58" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          {/* S4 wrist_flex */}
+          <circle cx="320" cy="49" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="320" y="52" textAnchor="middle" fontSize="5" fill="currentColor">S4</text>
+          {/* S5 wrist_roll */}
+          <circle cx="331" cy="43" r="4" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+          <text x="331" y="45" textAnchor="middle" fontSize="4" fill="currentColor">S5</text>
+
+          {/* Parallel gripper */}
+          <line x1="335" y1="41" x2="356" y2="31" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="335" y1="47" x2="354" y2="42" stroke="currentColor" strokeWidth="1.6" />
+          <text x="360" y="28" fontSize="5.5" fill="currentColor" opacity="0.7">GRIPPER</text>
+
+          {/* Wrist camera */}
+          <rect x="284" y="22" width="18" height="11" rx="1" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.8" />
+          <text x="293" y="30" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.8">CAM</text>
+
+          {/* Leader arm ghost inset */}
+          <rect x="36" y="140" width="86" height="58" rx="3" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.7" />
+          <text x="79" y="150" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">LEADER_ARM</text>
+          <text x="79" y="158" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.5">TELEOP DEMOS X52</text>
+          <line x1="52" y1="192" x2="74" y2="192" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          <circle cx="63" cy="186" r="4" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+          <line x1="63" y1="182" x2="78" y2="172" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+          <circle cx="80" cy="170" r="3.5" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+          <line x1="83" y1="168" x2="95" y2="162" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+          <line x1="97" y1="160" x2="106" y2="155" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+          <line x1="97" y1="163" x2="105" y2="160" stroke="currentColor" strokeWidth="0.8" opacity="0.6" />
+
+          {/* Footer annotation */}
+          <text x="200" y="224" textAnchor="middle" fontSize="6.5" fill="currentColor">SO-101 FOLLOWER ARM // SCHEMATIC, NOT DIMENSIONED</text>
+          <text x="200" y="235" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">TELEOP -&gt; TRAINED POLICY -&gt; AUTONOMOUS ROLLOUT</text>
+        </svg>
+      );
+
     case "ct-scanner":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
