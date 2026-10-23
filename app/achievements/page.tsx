@@ -62,21 +62,11 @@ export default function AchievementsPage() {
 
         {/* Recommendation letter */}
         <section className="border border-white/15 bg-neutral-950/40">
-          <div className="p-6 md:p-8 space-y-4 border-b border-white/10">
+          <div className="p-6 md:p-8 space-y-4">
             <div className="text-meta">RECOMMENDATION // 01</div>
-            <blockquote className="text-base md:text-lg font-light leading-relaxed border-l-2 border-white/40 pl-4 italic text-white/90">
-              &ldquo;{RECOMMENDATION.quote}&rdquo;
-            </blockquote>
-            <div className="font-mono text-xs text-white/60 space-y-1">
-              <div className="text-white font-bold tracking-widest uppercase">
-                {RECOMMENDATION.author}
-              </div>
-              <div>{RECOMMENDATION.role}</div>
-              <div className="text-white/40">{RECOMMENDATION.date}</div>
+            <div className="font-mono text-xs text-white/60 tracking-widest uppercase">
+              Signed recommendation letter - RoboTiCan Ltd. (PDF, Hebrew)
             </div>
-            <p className="text-xs text-white/50 font-sans font-light leading-relaxed">
-              {RECOMMENDATION.context}
-            </p>
             <a
               href={RECOMMENDATION.scanUrl}
               download
