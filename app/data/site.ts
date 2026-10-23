@@ -27,7 +27,6 @@ export const SITE = {
   github: "https://github.com/lidorshimoni",
   linkedin: "https://www.linkedin.com/in/lidorshimoni/",
   whatsapp: "https://wa.me/972556622076",
-  shelfie: "https://shelfie.space",
 } as const;
 
 export const BIO = {
@@ -41,8 +40,7 @@ export const BIO = {
       "Alongside that, I build: 30+ documented systems spanning micro-robotics, high-voltage " +
       "electronics, RF, and applied machine learning.",
     "Previously a robotics developer at RoboTiCan (real-time robotic control and perception, " +
-      "CV/ML, ROS), and founder/builder of a stealth cybersecurity startup — ideation, customer " +
-      "discovery, and multiple MVPs in the Israeli and international startup ecosystem.",
+      "CV/ML, ROS).",
     "In 2024 I built Tiny Titan, a 95mm humanoid robot, as a Guinness World Record attempt. " +
       "In 2026 I filed a new application with MicroArm-35, a 35mm robot arm targeting the " +
       "record for the world's smallest robot arm.",
@@ -70,18 +68,6 @@ export const TIMELINE: TimelineItem[] = [
     org: "ENTERPRISE R&D ORGANIZATION",
     period: "2024 - PRES",
     desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
-  },
-  {
-    role: "FOUNDER & BUILDER",
-    org: "STEALTH CYBERSECURITY STARTUP",
-    period: "2024 - PRES",
-    desc: "Ideation, customer discovery, and multiple MVPs in the Israeli and international startup ecosystem.",
-  },
-  {
-    role: "FOUNDER & ARCHITECT",
-    org: "SHELFIE (SHELFIE.SPACE)",
-    period: "2024 - PRES",
-    desc: "Engineered full-stack photogrammetry-to-resin 3D printing commercial platform.",
   },
   {
     role: "ROBOTICS DEVELOPER",
