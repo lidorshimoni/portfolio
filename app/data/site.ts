@@ -153,7 +153,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     title: "MAFAT URBAN DRONE CHALLENGE",
     date: "OCT 2020",
-    desc: "Participated in the national urban drone challenge.",
+    desc: "Competed in the national urban drone challenge as part of the Robotican team, which won a ₪20,000 award.",
   },
   {
     title: "FLL ROBOTICS — 1ST PLACE ROBOT AWARD",
@@ -175,12 +175,12 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const VOLUNTEERING: Achievement[] = [
   {
     title: "VOLUNTEER FIRST RESPONDER — MAGEN DAVID ADOM (MDA)",
-    date: "ONGOING",
+    date: "PAST",
     desc: "Emergency response with Israel's national EMS.",
   },
   {
     title: "SENIOR BROTHER / MENTOR — MAGSHIMIM CYBER PROGRAM",
-    date: "ONGOING",
+    date: "PAST",
     desc: "Mentoring younger students in the national cyber excellence program.",
   },
 ];
@@ -240,3 +240,4 @@ export const RECOMMENDATION = {
     "Original signed letter in Hebrew, viewable below.",
   scanUrl: "/assets/robotican-recommendation-letter-2021-03-21.pdf",
 } as const;
+
