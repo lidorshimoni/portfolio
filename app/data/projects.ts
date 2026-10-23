@@ -59,7 +59,8 @@ export type SchematicType =
   | "so101-arm"
   | "hdd"
   | "wings"
-  | "rover";
+  | "rover"
+  | "generic";
 
 export interface Project {
   id: string;
@@ -496,7 +497,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Store-bought plane, not a hot-wire build."
     ],
-    schematicType: "rc-wing",
+    schematicType: "generic",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
@@ -523,7 +524,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "One store-bought wing platform shown across all photos."
     ],
-    schematicType: "rc-wing",
+    schematicType: "generic",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
@@ -1300,7 +1301,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Photos of the work coil, driver board, heatsinks, capacitor bank and toroid chokes."
     ],
-    schematicType: "furnace",
+    schematicType: "generic",
     links: [],
     images: [
       { src: "/assets/projects/sys_40/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
@@ -1324,7 +1325,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Camo-painted and unpainted views of the same twin-motor plane."
     ],
-    schematicType: "rc-wing",
+    schematicType: "generic",
     links: [],
     images: [
       { src: "/assets/projects/sys_41/img14.jpg", caption: "TWIN-MOTOR PLANE - TOP PROFILE" },
@@ -1350,7 +1351,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Mapping and navigation from a single ultrasonic TOF sensor."
     ],
-    schematicType: "rover",
+    schematicType: "generic",
     links: [],
     images: [
       { src: "/assets/projects/sys_42/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }

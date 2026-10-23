@@ -37,6 +37,13 @@ export function SchematicGraphic({ type, className = "" }: Props) {
 
 function renderBlueprint(type: SchematicType) {
   switch (type) {
+    case "generic":
+      return (
+        <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
+          <rect x="120" y="70" width="160" height="100" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.6" />
+          <text x="200" y="125" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.7">PHOTO ARCHIVE</text>
+        </svg>
+      );
     case "robot-titan":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
