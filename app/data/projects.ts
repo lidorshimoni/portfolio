@@ -130,7 +130,10 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_01/marble-front.jpg", caption: "ASSEMBLED PROTOTYPE, FRONT PROFILE" },
       { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "6-DOF POSE ARTICULATION TEST" },
       { src: "/assets/projects/sys_01/witmotion-board.png", caption: "WITMOTION 16CH BLE SERVO DRIVER BOARD" },
-      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" }
+      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" },
+      { src: "/assets/projects/sys_01/tt-hand-2.jpg", caption: "TINY TITAN, HAND-HELD - ALTERNATE VIEW" },
+      { src: "/assets/projects/sys_01/tt-hand-3.jpg", caption: "TINY TITAN, REAR VIEW ON PALM" },
+      { src: "/assets/projects/sys_01/tt-hand-4.jpg", caption: "TINY TITAN, SIDE VIEW ON PALM" }
     ]
   },
   {
@@ -319,11 +322,7 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
-      { src: "/assets/projects/sys_08/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
-      { src: "/assets/projects/sys_08/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
-      { src: "/assets/projects/sys_08/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
-    ]
+    images: []
   },
   {
     id: "SYS_09",
@@ -478,69 +477,51 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_13/img14.jpg", caption: "TWIN-MOTOR LW-PLA WING - TOP PROFILE" },
-      { src: "/assets/projects/sys_13/img15.jpg", caption: "WING UNDERSIDE - TWIN MOTOR PODS & HATCH" },
-      { src: "/assets/projects/sys_13/img23.jpg", caption: "REAR VIEW - TWIN PUSHER MOTORS & WINGLETS" },
-      { src: "/assets/projects/sys_13/img25.jpg", caption: "LOW ANGLE - TWO-TONE PRINT FINISH" },
       { src: "/assets/projects/sys_13/img95.jpg", caption: "LW-PLA 3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
     ]
   },
   {
     id: "SYS_14",
-    title: "HOT-WIRE CUT FOAM RC GLIDER",
-    subtitle: "AERODYNAMIC XPS WING CARVED WITH NICHROME BOW CUTTER",
+    title: "STORE-BOUGHT RC GLIDER PLANE",
+    subtitle: "GREY RC PLANE",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["HOT-WIRE", "NICHROME", "XPS-FOAM", "GLIDER", "AERODYNAMICS"],
+    tags: ["RC-PLANE", "GLIDER"],
     year: "2022",
     status: "FLIGHT_TESTED",
-    shortDescription: "Long-endurance RC thermal glider built with custom nichrome hot-wire bow cutter, high-density extruded polystyrene (XPS) foam airfoils, and fiberglass strapping reinforcement.",
-    detailedDescription: "Fabricated an efficient, high-aspect-ratio RC soaring glider utilizing custom thermal cutting tools. Constructed an adjustable tension wooden bow strung with 0.5mm nichrome resistance wire, powered by a variable DC bench power supply calibrated to the precise sublimation temperature of extruded polystyrene (XPS). Guided the wire along laser-cut aluminum airfoil templates (Clark-Y and Selig profiles) with tapered root-to-tip chord progression. Reinforced the foam wings with embedded carbon fiber strip spars and bi-directional fiberglass tape, producing an ultra-light, smooth wing with exceptional lift-to-drag ratio.",
+    shortDescription: "Store-bought grey RC plane.",
+    detailedDescription: "A store-bought grey RC plane. It is not a hot-wire foam build; the hot-wire foam flying wing is a separate project.",
     technicalSpecs: [
-      { label: "Wingspan", value: "1400 mm" },
-      { label: "Wing Loading", value: "18 g/dm² (ultra-low thermal soaring)" },
-      { label: "Core Material", value: "High-Density Extruded Polystyrene (XPS Insulation Foam)" },
-      { label: "Cutting Rig", value: "Custom Spring-Tensioned Nichrome Wire Bow (12V / 3.5A DC)" },
-      { label: "Airfoil Profile", value: "Clark-Y Root transitioning to Selig 3021 Tip" },
-      { label: "Reinforcement", value: "Unidirectional Carbon Strip + 3M Bi-directional Glass Tape" }
+      { label: "Source", value: "Store-bought" }
     ],
     highlights: [
-      "Engineered hand-crafted nichrome wire hot cutter with variable heat regulation.",
-      "Hand-shaped aerodynamic wing cores with smooth, clean skin surfaces.",
-      "Achieved 25+ minute unpowered thermal glide times in ridge soaring tests.",
-      "High crash resilience with flexible foam memory and easy CA/epoxy field repair."
+      "Store-bought plane, not a hot-wire build."
     ],
-    schematicType: "rc-hotwire",
+    schematicType: "rc-wing",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_14/img53.jpg", caption: "HOT-WIRE CUT GLIDER - COMPLETE AIRFRAME, TOP" },
-      { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & CARBON LANDING GEAR - FRONT DETAIL" },
-      { src: "/assets/projects/sys_14/img56.jpg", caption: "GLIDER OVERHEAD - WING & TAIL PLANFORM" },
+      { src: "/assets/projects/sys_14/img53.jpg", caption: "GREY RC PLANE - COMPLETE AIRFRAME, TOP" },
+      { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & LANDING GEAR - FRONT DETAIL" },
+      { src: "/assets/projects/sys_14/img56.jpg", caption: "OVERHEAD - WING & TAIL PLANFORM" },
       { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" }
     ]
   },
   {
     id: "SYS_15",
-    title: "SCRATCH-BUILT RC FLYING WINGS",
-    subtitle: "PUSHER DELTA WINGS - DESIGN, BUILD & FLIGHT",
+    title: "STORE-BOUGHT RC FLYING WING",
+    subtitle: "BOUGHT WING PLATFORM",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["FOAM", "DELTA-WING", "PUSHER", "BRUSHLESS", "AGILE"],
+    tags: ["RC-WING", "PUSHER"],
     year: "2022",
     status: "FLIGHT_TESTED",
-    shortDescription: "Scratch-built RC flying wings with elevon control and a protected pusher motor, designed and flown for high-agility aerobatics and rapid iteration.",
-    detailedDescription: "Designed, built, and piloted high-agility RC flying wings. The flying-wing layout keeps the airframe simple and light, with dual elevons handling pitch and roll. A pusher motor configuration protects the motor and propeller during rough landings. Tuned for tight loops, fast rolls, and high-alpha slow flight, with airframes durable enough to survive repeated crash-and-repair cycles between iterations.",
+    shortDescription: "Store-bought RC flying wing.",
+    detailedDescription: "A store-bought RC flying wing, shown in several photos. It is not a hot-wire foam build; that is a separate project.",
     technicalSpecs: [
-      { label: "Airframe Configuration", value: "Delta Wing Pusher Configuration" },
-      { label: "Control Surfaces", value: "Dual Elevons, 2x 9g Micro Servos" },
-      { label: "Motor & ESC", value: "1806 2300KV Motor + 12A SimonK ESC + 5030 Prop" },
-      { label: "Flight Characteristics", value: "High-G aerobatics, high stall angle, extreme crash resilience" }
+      { label: "Source", value: "Store-bought" }
     ],
     highlights: [
-      "Rapid fabrication from raw materials to flight-ready in a single day.",
-      "Pusher motor configuration protects motor shaft and propeller during rough landings.",
-      "Excellent high-alpha slow flight capabilities and tight roll response.",
-      "Cost-effective platform for aggressive low-altitude maneuvers and pilot training."
+      "One store-bought wing platform shown across all photos."
     ],
     schematicType: "rc-wing",
     links: [
@@ -550,7 +531,12 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/img7.jpg", caption: "DELTA WING - TOP PROFILE" },
       { src: "/assets/projects/sys_15/img9.jpg", caption: "WING UNDERSIDE - SERVOS & MOTOR MOUNT" },
       { src: "/assets/projects/sys_15/img10.jpg", caption: "FLYING WING - FULL TOP VIEW" },
-      { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" }
+      { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" },
+      { src: "/assets/projects/sys_15/orig-13.jpg", caption: "ORANGE FLYING WING - VIEW 1" },
+      { src: "/assets/projects/sys_15/orig-14.jpg", caption: "ORANGE FLYING WING - VIEW 2" },
+      { src: "/assets/projects/sys_15/orig-15.jpg", caption: "ORANGE FLYING WING - VIEW 3" },
+      { src: "/assets/projects/sys_15/orig-16.jpg", caption: "ORANGE FLYING WING - VIEW 4" },
+      { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" }
     ]
   },
   {
@@ -619,7 +605,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM 5-INCH FPV FREESTYLE QUAD - CARBON FRAME" },
       { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED 3-INCH FPV, TOP VIEW" },
       { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
-      { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" }
+      { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" },
+      { src: "/assets/projects/sys_17/quad-5in-grass.jpg", caption: "5-INCH FPV QUAD ON GRASS" }
     ]
   },
   {
@@ -687,7 +674,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_19/img19.jpg", caption: "FS-I6 FACEPLATE & GIMBAL CONTROLS" },
       { src: "/assets/projects/sys_19/img20.jpg", caption: "MODDED FS-I6 PAIR WITH TRAINER LINK" },
       { src: "/assets/projects/sys_19/img21.jpg", caption: "DUAL MODDED TRANSMITTERS - FIELD SET" },
-      { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" }
+      { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" },
+      { src: "/assets/projects/sys_19/fsi6-grass-2.jpg", caption: "FS-I6 TRANSMITTER, TOP VIEW ON GRASS" }
     ]
   },
   {
@@ -1253,9 +1241,7 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "rover",
     links: [],
-    images: [
-      { src: "/assets/projects/sys_38/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
-    ]
+    images: []
   },
   {
     id: "SYS_39",
@@ -1296,6 +1282,78 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_39/img4.jpg", caption: "MUJOCO DIGITAL TWIN - CALIBRATED TABLE SCENE" },
       { src: "/assets/projects/sys_39/img5.jpg", caption: "SIM RENDER - SO-101 ARM WITH KIFKEF (CUBE) AND MUG (CYLINDER)" },
       { src: "/assets/projects/sys_39/img6.jpg", caption: "CAMERA VIEW - THE KIFKEF AND THE GINGERBREAD-MAN MUG" }
+    ]
+  },
+  {
+    id: "SYS_40",
+    title: "ZVS DRIVER INDUCTION HEATER",
+    subtitle: "ZVS-DRIVER INDUCTION HEATING BUILD",
+    category: "HARDWARE & FABRICATION",
+    tags: ["ZVS-DRIVER", "INDUCTION-HEATER"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Induction heater built around a ZVS driver.",
+    detailedDescription: "Induction heater built around a ZVS driver. This is a separate project from the electric foundry (SYS_08).",
+    technicalSpecs: [
+      { label: "Driver", value: "ZVS driver" }
+    ],
+    highlights: [
+      "Photos of the work coil, driver board, heatsinks, capacitor bank and toroid chokes."
+    ],
+    schematicType: "furnace",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_40/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
+      { src: "/assets/projects/sys_40/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
+      { src: "/assets/projects/sys_40/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
+    ]
+  },
+  {
+    id: "SYS_41",
+    title: "STORE-BOUGHT TWIN-MOTOR RC PLANE",
+    subtitle: "TWO-MOTOR WING-STYLE PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC-PLANE", "TWIN-MOTOR"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Store-bought twin-motor RC plane.",
+    detailedDescription: "Store-bought twin-motor RC plane. It is not the 3D-printed plane on the 3D-printed RC plane page (SYS_13).",
+    technicalSpecs: [
+      { label: "Source", value: "Store-bought" }
+    ],
+    highlights: [
+      "Camo-painted and unpainted views of the same twin-motor plane."
+    ],
+    schematicType: "rc-wing",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_41/img14.jpg", caption: "TWIN-MOTOR PLANE - TOP PROFILE" },
+      { src: "/assets/projects/sys_41/img15.jpg", caption: "UNDERSIDE - TWIN MOTOR PODS & HATCH" },
+      { src: "/assets/projects/sys_41/img23.jpg", caption: "REAR VIEW - TWIN MOTORS & WINGLETS" },
+      { src: "/assets/projects/sys_41/img25.jpg", caption: "LOW ANGLE - CAMO FINISH" },
+      { src: "/assets/projects/sys_41/orig-22.jpg", caption: "TWIN-MOTOR PLANE - UNPAINTED, TAPED" }
+    ]
+  },
+  {
+    id: "SYS_42",
+    title: "ULTRASONIC TOF MAPPING & NAVIGATION",
+    subtitle: "MAPPING AND NAVIGATION USING AN ULTRASONIC TOF SENSOR ONLY",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["ULTRASONIC", "TOF", "MAPPING", "NAVIGATION"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Mapping and navigation based on an ultrasonic TOF sensor only.",
+    detailedDescription: "Mapping and navigation based on an ultrasonic TOF sensor only. This is not SLAM and is separate from the 2019 Arduino SLAM robot car (SYS_38).",
+    technicalSpecs: [
+      { label: "Sensing", value: "Ultrasonic TOF sensor only" }
+    ],
+    highlights: [
+      "Mapping and navigation from a single ultrasonic TOF sensor."
+    ],
+    schematicType: "rover",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_42/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
     ]
   }
 ];
