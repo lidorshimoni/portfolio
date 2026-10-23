@@ -56,6 +56,7 @@ export type SchematicType =
   | "tir-erp"
   | "ai-enterprise"
   | "robot-arm"
+  | "so101-arm"
   | "hdd"
   | "wings"
   | "rover";
@@ -1290,6 +1291,47 @@ export const PROJECTS: Project[] = [
     links: [],
     images: [
       { src: "/assets/projects/sys_38/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
+    ]
+  },
+  {
+    id: "SYS_39",
+    title: "SO-101 AUTONOMOUS ARM",
+    subtitle: "IMITATION LEARNING ON AN OPEN-SOURCE ROBOTIC ARM",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["LEROBOT", "ACT", "IMITATION-LEARNING", "MUJOCO", "RUNPOD", "WSL2", "3D-PRINTING", "FEETECH-STS3215"],
+    year: "2026",
+    status: "AUTONOMOUS_ROLLOUT_VERIFIED",
+    featured: true,
+    shortDescription: "Home learning project: a 3D-printed SO-101 arm trained with an ACT imitation-learning policy to pick a chocolate bar off the desk and drop it into a mug - 52 teleop demos, $2.23 of cloud training, autonomous rollout.",
+    detailedDescription: "An end-to-end physical AI build on the open-source SO-101 (SO-ARM100) 5-DOF arm with parallel gripper. Demonstrations were collected by teleoperating a twin leader arm; an ACT (Action Chunking Transformer) policy was trained with Hugging Face LeRobot on a rented RTX 4090 and deployed back to the real arm, which completed the pick-and-place autonomously.\n\nThe first trained policy lifted the arm 5 mm and froze: 34.5% of the recorded frames were static dwell at the start and end of each demo, and ACT's 100-action chunks turned that into a strong 'do nothing' prior. An automated kinematic trimming pipeline cut the dataset from 21,665 frames to 14,201 pure-motion frames, and the retrained policy completed the task.\n\nWindows + WSL2 is a trap for real-time robotics: usbipd camera passthrough starved the 30 Hz control loop down to 4.6 Hz, so the camera runs through a native Windows DirectShow MJPEG server consumed by WSL over HTTP. Cloud training was wrapped in triple budget watchdogs (local cost cap, in-container watchdog, guaranteed cleanup) and finished at $2.23 for 47,700 steps. Physical rollout debugging covered leader/follower serial-port calibration mixups, a policy gone blind in a dark room (mean pixel brightness 4.33), and out-of-distribution starting poses.",
+    technicalSpecs: [
+      { label: "ARM", value: "SO-101 / SO-ARM100, 5 DOF + gripper, 6x Feetech STS3215" },
+      { label: "TELEOP", value: "Twin leader-follower setup" },
+      { label: "POLICY", value: "ACT via LeRobot 0.6.1 (PyTorch 2.4)" },
+      { label: "DATA", value: "52 episodes; 21.7k frames raw / 14.2k curated" },
+      { label: "TRAINING", value: "47,700 steps, RTX 4090, 2.5h, $2.23" },
+      { label: "SIM", value: "MuJoCo digital twin" },
+      { label: "ENV", value: "Windows 11 + WSL2, custom DirectShow MJPEG camera server" }
+    ],
+    highlights: [
+      "Killed the 'inaction attractor': auto-trimmed 7.4k static frames (34.5% of data) that taught the first policy to freeze after 5 mm.",
+      "Full cloud training run for $2.23 with triple budget watchdogs - no surprise bill.",
+      "Native Windows MJPEG camera server restored a rock-solid 30 Hz control loop over WSL2.",
+      "Autonomous pick-and-place rollout verified on the real arm after lighting, serial-port and starting-pose debugging."
+    ],
+    schematicType: "so101-arm",
+    links: [
+      { label: "HUGGING FACE", url: "https://huggingface.co/LidorShimoni", type: "live" },
+      { label: "RAW DATASET", url: "https://huggingface.co/datasets/LidorShimoni/so101-kifkef-task", type: "docs" },
+      { label: "ACT MODEL V1", url: "https://huggingface.co/LidorShimoni/act-so101-kifkef", type: "docs" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_39/img1.jpg", caption: "GRIPPER HOLDING THE KIFKEF OVER THE TARGET MUG (RERUN VIEWER)" },
+      { src: "/assets/projects/sys_39/img2.jpg", caption: "ROLLOUT TELEMETRY - ACTION/STATE JOINT PLOTS DURING GRASP" },
+      { src: "/assets/projects/sys_39/img3.jpg", caption: "RUNPOD RTX 4090 POD DURING THE 47.7K-STEP TRAINING RUN" },
+      { src: "/assets/projects/sys_39/img4.jpg", caption: "MUJOCO DIGITAL TWIN - CALIBRATED TABLE SCENE" },
+      { src: "/assets/projects/sys_39/img5.jpg", caption: "SIM RENDER - SO-101 ARM WITH KIFKEF (CUBE) AND MUG (CYLINDER)" },
+      { src: "/assets/projects/sys_39/img6.jpg", caption: "CAMERA VIEW - THE KIFKEF AND THE GINGERBREAD-MAN MUG" }
     ]
   }
 ];
