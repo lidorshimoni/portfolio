@@ -132,9 +132,9 @@ export const ACHIEVEMENTS: Achievement[] = [
     desc: "Summited Mount Kilimanjaro (Uhuru Peak, 5,895m); certified by Tanzania National Parks.",
   },
   {
-    title: "FIVE WUNDERKINDS (HAMISHA MUFLAIM)",
+    title: "TAU PERIPHERY EXCELLENCE (MITZTAYENEI PERIFERIA) — CANDIDACY INVITATION",
     date: "DEC 2021",
-    desc: "Selected among Israel's top-5 outstanding students by the Ministry of Education and Tel Aviv University; scholarship nomination.",
+    desc: "Ranked among the top 5 students of his high-school year cohort, earning an invitation to apply to Tel Aviv University's Periphery Excellence admission track with conditional scholarship eligibility (Ministry of Education + Tel Aviv University).",
   },
   {
     title: "MAFAT URBAN DRONE CHALLENGE",
@@ -206,9 +206,9 @@ export const CERTIFICATES: Achievement[] = [
     desc: "Youth mechanical engineering excellence track (studies 2017-2020).",
   },
   {
-    title: '"YOUNG KEY" PROGRAM',
+    title: "YOUNG SCIENTISTS & DEVELOPERS COMPETITION — PARTICIPATION",
     date: "2020",
-    desc: "Program completion.",
+    desc: "Appreciation certificate for participating in the Jerusalem Science Museum's young scientists and developers competition, via ORT Arye Meir high school.",
   },
 ];
 
