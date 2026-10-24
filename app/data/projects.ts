@@ -991,7 +991,7 @@ export const PROJECTS: Project[] = [
     title: "HDD CONTROLLER BOARD REPAIR",
     subtitle: "WD 2TB CONTROLLER BOARD SWAP",
     category: "HARDWARE & FABRICATION",
-    tags: ["DATA-RECOVERY", "PCB-SWAP", "SOLDERING"],
+    tags: ["HDD-REPAIR", "PCB-SWAP", "SOLDERING"],
     year: "2025",
     status: "REPAIR",
     shortDescription: "Controller board repair of a WD 2TB portable HDD: diagnosed a failed PCB, swapped in a replacement board, and flashed the chip as part of the repair.",
