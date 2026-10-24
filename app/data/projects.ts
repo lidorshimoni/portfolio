@@ -287,7 +287,7 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_09",
     title: "HIGH-VOLTAGE LICHTENBERG RIG",
-    subtitle: "2.2KV DIELECTRIC BREAKDOWN FRACTAL DISCHARGE",
+    subtitle: "FRACTAL HIGH-VOLTAGE WOOD BURNING",
     category: "HARDWARE & FABRICATION",
     tags: ["HIGH-VOLTAGE", "FRACTAL-BURNING"],
     year: "2022",
@@ -496,7 +496,7 @@ export const PROJECTS: Project[] = [
     subtitle: "DCGAN & CGAN FACIAL GENERATION & ATTRIBUTE MORPHING",
     category: "SOFTWARE & SYSTEMS",
     tags: ["TENSORFLOW", "DCGAN", "CGAN", "OPENCV", "LATENT-SPACE"],
-    year: "2020",
+    year: "N/A",
     status: "COMPLETED",
     shortDescription: "Deep learning generative modeling system using a conditional deep convolutional GAN to synthesize and edit faces by attributes (gender, hair, hat, eyeglasses, smiling), with a small desktop app.",
     detailedDescription: "A conditional deep convolutional GAN implemented in TensorFlow: a generator and discriminator trained with attribute condition vectors, with OpenCV Haar-cascade face detection and alignment in the data pipeline and latent-space interpolation between generated identities. A Kivy desktop app provides random-face, sketch and face-manipulation screens. Repo examples: 128x128 faces at 150 epochs (female, male, hat, bald, eyeglasses, blond, anime).",
@@ -859,7 +859,7 @@ export const PROJECTS: Project[] = [
     subtitle: "KERAS VGG16 TRANSFER LEARNING ON CHEST X-RAYS",
     category: "SOFTWARE & SYSTEMS",
     tags: ["DEEP-LEARNING", "KERAS", "MEDICAL-IMAGING", "TRANSFER-LEARNING"],
-    year: "2020",
+    year: "N/A",
     status: "COMPLETED",
     shortDescription: "A Keras model (VGG16 with two added dense layers) that distinguishes a healthy chest X-ray from one with pneumonia. Reached 92% accuracy (author-reported; the test split is not documented in the repo). A learning project.",
     detailedDescription: "A chest X-ray classifier built in Keras: a pretrained VGG16 with two added dense layers, trained to distinguish healthy torso X-rays from pneumonia. Reached 92% accuracy (author-reported; the dataset split is not documented in the repository). A learning project.",
@@ -988,31 +988,31 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_36",
-    title: "HDD DATA RECOVERY & PCB TRANSPLANT",
+    title: "HDD CONTROLLER BOARD REPAIR",
     subtitle: "WD 2TB CONTROLLER BOARD SWAP",
     category: "HARDWARE & FABRICATION",
     tags: ["DATA-RECOVERY", "PCB-SWAP", "SOLDERING"],
     year: "2025",
-    status: "DATA_RECOVERED",
-    shortDescription: "Recovered a failed WD 2TB portable HDD by diagnosing a dead controller PCB and swapping in a matching donor board.",
-    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and swapped it in. The teardown documented the head stack, platters, corrosion under the EMI shield, and the controller PCB replacement.",
+    status: "REPAIR",
+    shortDescription: "Controller board repair of a WD 2TB portable HDD: diagnosed a failed PCB, swapped in a replacement board, and flashed the chip as part of the repair.",
+    detailedDescription: "A WD 2TB portable drive with a soldered USB Micro-B interface stopped enumerating. Diagnosed a failed controller PCB, replaced the board, and flashed the chip as part of the repair. Full teardown documented: head stack, platters, controller PCB.",
         technicalSpecs: [
-      { label: "Drive", value: "WD 2TB 2.5\" USB Portable (WD20SMZW family)" },
+      { label: "Drive", value: "WD 2TB 2.5\" USB Portable" },
       { label: "Fault", value: "Dead controller PCB" },
-      { label: "Method", value: "Donor controller PCB swap" },
-      { label: "Interface", value: "Soldered USB 3.0 Micro-B (no native SATA)" }
+      { label: "Method", value: "Controller board swap + chip flashing" },
+      { label: "Interface", value: "Soldered USB Micro-B" }
     ],
     highlights: [
-      "Diagnosed a dead controller PCB and revived the drive with a donor board.",
-      "Worked around the soldered USB-only interface with no native SATA fallback.",
+      "Diagnosed a dead controller PCB and replaced the board.",
+      "Chip flashing as part of the board swap.",
       "Full teardown documented: head stack, platters, controller PCB."
     ],
     schematicType: "hdd",
         links: [],
         images: [
       { src: "/assets/projects/sys_36/img5.jpg", caption: "OPENED HDD - HEAD STACK & PLATTER INSPECTION" },
-      { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - DONOR PCB FIT CHECK" },
-      { src: "/assets/projects/sys_36/img63.jpg", caption: "PCB CORROSION UNDER EMI SHIELD - FAULT SITE" },
+      { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - LABEL & CONTROLLER BOARD" },
+      { src: "/assets/projects/sys_36/img63.jpg", caption: "CONTROLLER PCB - UNDER-SHIELD INSPECTION" },
       { src: "/assets/projects/sys_36/img64.jpg", caption: "SOLDERED USB MICRO-B INTERFACE ON CONTROLLER PCB" },
       { src: "/assets/projects/sys_36/img65.jpg", caption: "REPLACEMENT CONTROLLER PCB - COMPONENT INSPECTION" }
     ]

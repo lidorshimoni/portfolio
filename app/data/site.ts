@@ -10,13 +10,13 @@ export const SITE = {
   domain: "https://lidorshimoni.com",
 
   // Public positioning. Kept generic on purpose; adjust freely.
-  headline: "AI Adoption Lead | Cybersecurity & AI",
-  roles: ["AI ADOPTION LEAD", "R&D TEAM LEAD", "PROJECT LEAD"],
+  headline: "Cybersecurity & AI | Hardware & Software Builder",
+  roles: ["AI ADOPTION LEAD", "PROJECT LEAD"],
   domains: "HARDWARE • RF • ROBOTICS • SOFTWARE",
 
-  metaTitle: "Lidor Shimoni | AI Adoption Lead | Cybersecurity & AI",
+  metaTitle: "Lidor Shimoni | Cybersecurity & AI",
   metaDescription:
-    "AI Adoption Lead working in cybersecurity and AI. " +
+    "Working in cybersecurity and AI. " +
     "Builder of 30+ documented hardware and software systems, from micro-robotics " +
     "(Tiny Titan humanoid, MicroArm-35 world-record application) to a self-trained autonomous robot arm.",
 
@@ -63,27 +63,15 @@ export interface TimelineItem {
 
 export const TIMELINE: TimelineItem[] = [
   {
-    role: "AI ADOPTION LEAD",
+    role: "R&D TEAM LEAD & AI ADOPTION LEAD",
     org: "ENTERPRISE R&D ORGANIZATION",
-    period: "JAN 2026 - PRESENT",
-    desc: "Driving organization-wide adoption of AI tooling and workflows.",
-  },
-  {
-    role: "R&D TEAM LEAD",
-    org: "ENTERPRISE R&D ORGANIZATION",
-    period: "AUG 2024 - JUN 2026",
-    desc: "Led an engineering R&D team.",
-  },
-  {
-    role: "CYBER SECURITY RESEARCHER",
-    org: "ENTERPRISE R&D ORGANIZATION",
-    period: "MAR 2021 - JUL 2024",
-    desc: "Security research.",
+    period: "2024 - PRESENT",
+    desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
   },
   {
     role: "ROBOTICS DEVELOPER",
     org: "ROBOTICAN LTD.",
-    period: "JUL 2020 - MAR 2021",
+    period: "2020 - 2021",
     desc: "Real-time robotic control and perception, computer vision and ML, ROS.",
   },
 ];
