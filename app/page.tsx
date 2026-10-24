@@ -334,7 +334,7 @@ export default function Home() {
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">{PROJECTS.length}</div>
                 <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  SYSTEMS ENGINEERED
+                  PROJECTS
                 </div>
               </div>
               <div>
