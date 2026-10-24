@@ -548,7 +548,10 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/orig-16.jpg", caption: "ORANGE FLYING WING - VIEW 4" },
       { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" },
       { src: "/assets/projects/sys_15/orig-09.jpg", caption: "ORANGE FLYING WING - HANDLED OUTDOORS" },
-      { src: "/assets/projects/sys_15/orig-05.jpg", caption: "WHITE FLYING WING - HELD OUTDOORS" }
+      { src: "/assets/projects/sys_15/orig-05.jpg", caption: "WHITE FLYING WING - HELD OUTDOORS"},
+      { src: "/assets/projects/sys_15/orig-02.jpg", caption: "FIELD DAY - SELFIE ON A TRUCK" },
+      { src: "/assets/projects/sys_15/orig-04.jpg", caption: "FIELD DAY - FILMING THE SKY" },
+      { src: "/assets/projects/sys_15/orig-06.jpg", caption: "FIELD DAY - RED PLANE IN THE SKY" }
     ]
   },
   {
@@ -618,7 +621,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED 3-INCH FPV, TOP VIEW" },
       { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
       { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" },
-      { src: "/assets/projects/sys_17/quad-5in-grass.jpg", caption: "5-INCH FPV QUAD ON GRASS" }
+      { src: "/assets/projects/sys_17/quad-5in-grass.jpg", caption: "5-INCH FPV QUAD ON GRASS" },
+      { src: "/assets/projects/sys_17/orig-41.jpg", caption: "PILOT WITH FPV GOGGLES AND TRANSMITTER" }
     ]
   },
   {
