@@ -128,3 +128,13 @@ button:focus-visible {
 .scanline {
   animation: scanline-y 9s linear infinite;
 }
+
+/* Anchor jumps must clear the fixed mobile menu button */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+}

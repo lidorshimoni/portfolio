@@ -66,7 +66,7 @@ export const TIMELINE: TimelineItem[] = [
   {
     role: "R&D TEAM LEAD & AI ADOPTION LEAD",
     org: "ENTERPRISE R&D ORGANIZATION",
-    period: "2024 - PRES",
+    period: "2024 - PRESENT",
     desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
   },
   {

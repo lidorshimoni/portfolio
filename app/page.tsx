@@ -69,7 +69,7 @@ export default function Home() {
       {/* Mobile Menu Button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className={`fixed top-6 ${mobileMenuOpen ? "left-[16.75rem]" : "left-6"} z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group bg-black/90 border border-white/20 p-2`}
+        className={`fixed top-6 ${mobileMenuOpen ? "left-[16.75rem]" : "left-6"} z-50 lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 group bg-black border border-white/20 p-2`}
         aria-label="Toggle navigation menu"
       >
         <span
@@ -284,6 +284,9 @@ export default function Home() {
           {/* Interactive wireframe robot-arm backdrop */}
           <HeroScene className="absolute inset-y-0 right-0 w-full lg:w-[58%] opacity-30 lg:opacity-60 pointer-events-none select-none" />
 
+          {/* Readability dim over the render (keeps the arm visible, lifts text contrast) */}
+          <div className="absolute inset-y-0 right-0 w-full lg:w-[58%] max-lg:hidden lg:bg-[linear-gradient(to_right,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.15)_45%,transparent_78%)] pointer-events-none" aria-hidden="true"></div>
+
           {/* Slow scanline sweep */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
             <div className="scanline absolute left-0 right-0 h-24 bg-gradient-to-b from-transparent via-white/[0.04] to-transparent"></div>
@@ -313,12 +316,12 @@ export default function Home() {
             </h1>
 
             <motion.p
-              className="max-w-2xl text-sm md:text-base opacity-75 uppercase font-mono leading-relaxed"
+              className="max-w-2xl text-sm md:text-base opacity-90 font-mono leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] bg-black/45 backdrop-blur-[2px] p-3 -m-3 lg:bg-transparent lg:backdrop-blur-none lg:p-0 lg:m-0"
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.75, y: 0 }}
+              animate={{ opacity: 0.9, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 6-DOF micro-robotics and 35kV X-ray computed tomography scanners to subatomic cloud chambers, 1200A magnetics, reverse engineering agents, and scalable 3D production factories.
+              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 6-DOF micro-robotics and 35kV CT scanners to subatomic cloud chambers, 1200A magnetics, and scalable 3D production factories.
             </motion.p>
 
             {/* Quick Metrics Bar */}
@@ -326,7 +329,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl border-t border-b border-white/10 py-4 font-mono"
+              className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl border-t border-b border-white/10 py-4 font-mono bg-black/40 backdrop-blur-[3px] lg:bg-transparent lg:backdrop-blur-none"
             >
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">{PROJECTS.length}</div>
@@ -456,7 +459,7 @@ export default function Home() {
                     <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="flex-1 px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-[10px] tracking-widest uppercase font-bold text-center"
+                        className="flex-1 px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-[10px] tracking-widest uppercase font-bold text-center whitespace-nowrap"
                       >
                         FULL_SPECIFICATION →
                       </button>
@@ -465,7 +468,7 @@ export default function Home() {
                           href={project.links[0].url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-3 border border-white/20 hover:border-white transition-colors text-[10px] tracking-widest uppercase text-white/80 text-center flex items-center justify-center gap-1"
+                          className="px-4 py-3 border border-white/20 hover:border-white transition-colors text-[10px] tracking-widest uppercase text-white/80 text-center flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
                         >
                           <span>{project.links[0].label}</span>
                           <span>↗</span>
@@ -759,7 +762,7 @@ export default function Home() {
                   <span className="text-xs md:text-sm opacity-50 font-mono uppercase tracking-widest">
                     {item.org}
                   </span>
-                  <span className="text-meta md:w-32">{item.period}</span>
+                  <span className="text-meta md:w-auto md:text-right whitespace-nowrap shrink-0">{item.period}</span>
                 </div>
               </motion.div>
             ))}
