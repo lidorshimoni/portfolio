@@ -135,7 +135,33 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" },
       { src: "/assets/projects/sys_01/tt-hand-2.jpg", caption: "TINY TITAN, HAND-HELD - ALTERNATE VIEW" },
       { src: "/assets/projects/sys_01/tt-hand-3.jpg", caption: "TINY TITAN, REAR VIEW ON PALM" },
-      { src: "/assets/projects/sys_01/tt-hand-4.jpg", caption: "TINY TITAN, SIDE VIEW ON PALM" }
+      { src: "/assets/projects/sys_01/tt-hand-4.jpg", caption: "TINY TITAN, SIDE VIEW ON PALM" },
+      { src: "/assets/projects/sys_01/orig-58.jpg", caption: "RED BIPED ROBOT - 01" },
+      { src: "/assets/projects/sys_01/orig-114.jpg", caption: "RED BIPED ROBOT - 02" },
+      { src: "/assets/projects/sys_01/orig-260.jpg", caption: "RED BIPED ROBOT - 03" },
+      { src: "/assets/projects/sys_01/orig-261.jpg", caption: "RED BIPED ROBOT - 04" },
+      { src: "/assets/projects/sys_01/orig-262.jpg", caption: "RED BIPED ROBOT - 05" },
+      { src: "/assets/projects/sys_01/orig-263.jpg", caption: "RED BIPED ROBOT - 06" },
+      { src: "/assets/projects/sys_01/orig-264.jpg", caption: "RED BIPED ROBOT - 07" },
+      { src: "/assets/projects/sys_01/orig-265.jpg", caption: "RED BIPED ROBOT - 08" },
+      { src: "/assets/projects/sys_01/orig-266.jpg", caption: "RED BIPED ROBOT - 09" },
+      { src: "/assets/projects/sys_01/orig-267.jpg", caption: "RED BIPED ROBOT - 10" },
+      { src: "/assets/projects/sys_01/orig-268.jpg", caption: "RED BIPED ROBOT - 11" },
+      { src: "/assets/projects/sys_01/orig-269.jpg", caption: "RED BIPED ROBOT - 12" },
+      { src: "/assets/projects/sys_01/orig-270.jpg", caption: "RED BIPED ROBOT - 13" },
+      { src: "/assets/projects/sys_01/orig-271.jpg", caption: "RED BIPED ROBOT - 14" },
+      { src: "/assets/projects/sys_01/orig-272.jpg", caption: "RED BIPED ROBOT - 15" },
+      { src: "/assets/projects/sys_01/orig-273.jpg", caption: "RED BIPED ROBOT - 16" },
+      { src: "/assets/projects/sys_01/orig-274.jpg", caption: "RED BIPED ROBOT - 17" },
+      { src: "/assets/projects/sys_01/orig-275.jpg", caption: "RED BIPED ROBOT - 18" },
+      { src: "/assets/projects/sys_01/orig-276.jpg", caption: "RED BIPED ROBOT - 19" },
+      { src: "/assets/projects/sys_01/orig-277.jpg", caption: "RED BIPED ROBOT - 20" },
+      { src: "/assets/projects/sys_01/orig-70.jpg", caption: "RED BIPED ROBOT - 070" },
+      { src: "/assets/projects/sys_01/orig-75.jpg", caption: "RED BIPED ROBOT - 075" },
+      { src: "/assets/projects/sys_01/orig-79.jpg", caption: "RED BIPED ROBOT - 079" },
+      { src: "/assets/projects/sys_01/orig-108.jpg", caption: "RED BIPED ROBOT - 108" },
+      { src: "/assets/projects/sys_01/orig-363.jpg", caption: "RED BIPED ROBOT - 363" },
+      { src: "/assets/projects/sys_01/orig-369.jpg", caption: "RED BIPED ROBOT - 369" }
     ]
   },
   {
@@ -325,7 +351,11 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_08/orig-38.jpg", caption: "BRICK STACK WITH TAPE MEASURE" }
+      { src: "/assets/projects/sys_08/orig-38.jpg", caption: "BRICK STACK WITH TAPE MEASURE" },
+      { src: "/assets/projects/sys_08/orig-323.jpg", caption: "BRICK STACK - 01" },
+      { src: "/assets/projects/sys_08/orig-324.jpg", caption: "BRICK STACK - 02" },
+      { src: "/assets/projects/sys_08/orig-325.jpg", caption: "BRICK STACK - 03" },
+      { src: "/assets/projects/sys_08/orig-326.jpg", caption: "BRICK STACK - 04" }
     ]
   },
   {
@@ -391,7 +421,12 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_10/img66.jpg", caption: "SCRATCH-BUILT PRINTER - GANTRY & HEATED BED" },
       { src: "/assets/projects/sys_10/img84.jpg", caption: "SCRATCH-BUILT PRINTER - FULL FRAME, MID-PRINT" },
       { src: "/assets/projects/sys_10/img83.jpg", caption: "PRINT IN PROGRESS - GEAR SET ON THE BED" },
-      { src: "/assets/projects/sys_10/img67.jpg", caption: "SCRATCH-BUILT PRINTER - FRAME & ELECTRONICS ASSEMBLY" }
+      { src: "/assets/projects/sys_10/img67.jpg", caption: "SCRATCH-BUILT PRINTER - FRAME & ELECTRONICS ASSEMBLY" },
+      { src: "/assets/projects/sys_10/orig-278.jpg", caption: "3D PRINTER - 01" },
+      { src: "/assets/projects/sys_10/orig-291.jpg", caption: "3D PRINTER - 02" },
+      { src: "/assets/projects/sys_10/orig-321.jpg", caption: "3D PRINTER - 03" },
+      { src: "/assets/projects/sys_10/orig-334.jpg", caption: "3D PRINTER - 04" },
+      { src: "/assets/projects/sys_10/video-310.jpg", video: "/assets/projects/sys_10/video-310.mp4", caption: "VIDEO - 3D PRINTER RUNNING" }
     ]
   },
   {
@@ -424,7 +459,8 @@ export const PROJECTS: Project[] = [
     ],
     images: [
       { src: "/assets/projects/sys_11/video-cnc-1.jpg", video: "/assets/projects/sys_11/video-cnc-1.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (1)" },
-      { src: "/assets/projects/sys_11/video-cnc-2.jpg", video: "/assets/projects/sys_11/video-cnc-2.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (2)" }
+      { src: "/assets/projects/sys_11/video-cnc-2.jpg", video: "/assets/projects/sys_11/video-cnc-2.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (2)" },
+      { src: "/assets/projects/sys_11/orig-93.jpg", caption: "LASER ENGRAVING ON CLEAR SHEET - 093" }
     ]
   },
   {
@@ -487,7 +523,13 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_13/img95.jpg", caption: "LW-PLA 3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" },
       { src: "/assets/projects/sys_13/video-dark-plane.jpg", video: "/assets/projects/sys_13/video-dark-plane.mp4", caption: "VIDEO - DARK PLANE FLYING OVER GREEN FIELD" },
-      { src: "/assets/projects/sys_13/video-takeoff.jpg", video: "/assets/projects/sys_13/video-takeoff.mp4", caption: "VIDEO - SMALL PLANE TAKING OFF FROM A ROAD" }
+      { src: "/assets/projects/sys_13/video-takeoff.jpg", video: "/assets/projects/sys_13/video-takeoff.mp4", caption: "VIDEO - SMALL PLANE TAKING OFF FROM A ROAD" },
+      { src: "/assets/projects/sys_13/orig-69.jpg", caption: "DARK PLANE HELD OVERHEAD - 01" },
+      { src: "/assets/projects/sys_13/orig-90.jpg", caption: "DARK PLANE HELD OVERHEAD - 02" },
+      { src: "/assets/projects/sys_13/orig-333.jpg", caption: "BLACK 3D-PRINTED AIRFRAME PARTS ON BED - 03" },
+      { src: "/assets/projects/sys_13/orig-55.jpg", caption: "DARK PLANE HELD OVERHEAD - 055" },
+      { src: "/assets/projects/sys_13/orig-60.jpg", caption: "DARK PLANE HELD OVERHEAD - 060" },
+      { src: "/assets/projects/sys_13/orig-374.jpg", caption: "DARK PLANE HELD OVERHEAD - 374" }
     ]
   },
   {
@@ -516,7 +558,19 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_14/img56.jpg", caption: "OVERHEAD - WING & TAIL PLANFORM" },
       { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" },
       { src: "/assets/projects/sys_14/orig-29.jpg", caption: "GREY RC PLANE - NOSE & LANDING GEAR" },
-      { src: "/assets/projects/sys_14/orig-30.jpg", caption: "GREY RC PLANE - FULL VIEW ON GRASS" }
+      { src: "/assets/projects/sys_14/orig-30.jpg", caption: "GREY RC PLANE - FULL VIEW ON GRASS" },
+      { src: "/assets/projects/sys_14/orig-228.jpg", caption: "GREY RC GLIDER PLANE - 01" },
+      { src: "/assets/projects/sys_14/orig-229.jpg", caption: "GREY RC GLIDER PLANE - 02" },
+      { src: "/assets/projects/sys_14/orig-230.jpg", caption: "GREY RC GLIDER PLANE - 03" },
+      { src: "/assets/projects/sys_14/orig-231.jpg", caption: "GREY RC GLIDER PLANE - 04" },
+      { src: "/assets/projects/sys_14/orig-232.jpg", caption: "GREY RC GLIDER PLANE - 05" },
+      { src: "/assets/projects/sys_14/orig-233.jpg", caption: "GREY RC GLIDER PLANE - 06" },
+      { src: "/assets/projects/sys_14/orig-234.jpg", caption: "GREY RC GLIDER PLANE - 07" },
+      { src: "/assets/projects/sys_14/orig-62.jpg", caption: "GREY RC GLIDER PLANE - 062" },
+      { src: "/assets/projects/sys_14/orig-255.jpg", caption: "GREY RC GLIDER PLANE - 255" },
+      { src: "/assets/projects/sys_14/orig-256.jpg", caption: "GREY RC GLIDER PLANE - 256" },
+      { src: "/assets/projects/sys_14/orig-257.jpg", caption: "GREY RC GLIDER PLANE - 257" },
+      { src: "/assets/projects/sys_14/orig-258.jpg", caption: "GREY RC GLIDER PLANE - 258" }
     ]
   },
   {
@@ -554,7 +608,71 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/orig-02.jpg", caption: "FIELD DAY - SELFIE ON A TRUCK" },
       { src: "/assets/projects/sys_15/orig-04.jpg", caption: "FIELD DAY - FILMING THE SKY" },
       { src: "/assets/projects/sys_15/orig-06.jpg", caption: "FIELD DAY - RED PLANE IN THE SKY" },
-      { src: "/assets/projects/sys_15/video-field.jpg", video: "/assets/projects/sys_15/video-field.mp4", caption: "VIDEO - FLIGHT OVER THE FIELD" }
+      { src: "/assets/projects/sys_15/video-field.jpg", video: "/assets/projects/sys_15/video-field.mp4", caption: "VIDEO - FLIGHT OVER THE FIELD" },
+      { src: "/assets/projects/sys_15/orig-45.jpg", caption: "ORANGE FLYING WING - 01" },
+      { src: "/assets/projects/sys_15/orig-52.jpg", caption: "ORANGE FLYING WING - 02" },
+      { src: "/assets/projects/sys_15/orig-89.jpg", caption: "ORANGE FLYING WING - 03" },
+      { src: "/assets/projects/sys_15/orig-145.jpg", caption: "ORANGE FLYING WING - 04" },
+      { src: "/assets/projects/sys_15/orig-146.jpg", caption: "ORANGE FLYING WING - 05" },
+      { src: "/assets/projects/sys_15/orig-147.jpg", caption: "ORANGE FLYING WING - 06" },
+      { src: "/assets/projects/sys_15/orig-148.jpg", caption: "ORANGE FLYING WING - 07" },
+      { src: "/assets/projects/sys_15/orig-149.jpg", caption: "ORANGE FLYING WING - 08" },
+      { src: "/assets/projects/sys_15/orig-150.jpg", caption: "ORANGE FLYING WING - 09" },
+      { src: "/assets/projects/sys_15/orig-151.jpg", caption: "ORANGE FLYING WING - 10" },
+      { src: "/assets/projects/sys_15/orig-152.jpg", caption: "ORANGE FLYING WING - 11" },
+      { src: "/assets/projects/sys_15/orig-160.jpg", caption: "ORANGE FLYING WING - 12" },
+      { src: "/assets/projects/sys_15/orig-161.jpg", caption: "ORANGE FLYING WING - 13" },
+      { src: "/assets/projects/sys_15/orig-172.jpg", caption: "ORANGE FLYING WING - 14" },
+      { src: "/assets/projects/sys_15/orig-173.jpg", caption: "ORANGE FLYING WING - 15" },
+      { src: "/assets/projects/sys_15/orig-174.jpg", caption: "ORANGE FLYING WING - 16" },
+      { src: "/assets/projects/sys_15/orig-178.jpg", caption: "ORANGE FLYING WING - 17" },
+      { src: "/assets/projects/sys_15/orig-354.jpg", caption: "ORANGE FLYING WING - 18" },
+      { src: "/assets/projects/sys_15/orig-366.jpg", caption: "ORANGE FLYING WING - 19" },
+      { src: "/assets/projects/sys_15/orig-368.jpg", caption: "ORANGE FLYING WING - 20" },
+      { src: "/assets/projects/sys_15/orig-91.jpg", caption: "WHITE FLYING WING - 21" },
+      { src: "/assets/projects/sys_15/orig-106.jpg", caption: "WHITE FLYING WING - 22" },
+      { src: "/assets/projects/sys_15/orig-162.jpg", caption: "WHITE FLYING WING - 23" },
+      { src: "/assets/projects/sys_15/orig-163.jpg", caption: "WHITE FLYING WING - 24" },
+      { src: "/assets/projects/sys_15/orig-164.jpg", caption: "WHITE FLYING WING - 25" },
+      { src: "/assets/projects/sys_15/orig-175.jpg", caption: "WHITE FLYING WING - 26" },
+      { src: "/assets/projects/sys_15/orig-176.jpg", caption: "WHITE FLYING WING - 27" },
+      { src: "/assets/projects/sys_15/orig-177.jpg", caption: "WHITE FLYING WING - 28" },
+      { src: "/assets/projects/sys_15/orig-196.jpg", caption: "WHITE FLYING WING - 29" },
+      { src: "/assets/projects/sys_15/orig-199.jpg", caption: "WHITE FLYING WING - 30" },
+      { src: "/assets/projects/sys_15/orig-200.jpg", caption: "WHITE FLYING WING - 31" },
+      { src: "/assets/projects/sys_15/orig-358.jpg", caption: "WHITE FLYING WING - 32" },
+      { src: "/assets/projects/sys_15/orig-367.jpg", caption: "WHITE FLYING WING - 33" },
+      { src: "/assets/projects/sys_15/orig-383.jpg", caption: "WHITE FLYING WING - 34" },
+      { src: "/assets/projects/sys_15/orig-44.jpg", caption: "FIELD DAY - 35" },
+      { src: "/assets/projects/sys_15/orig-46.jpg", caption: "FIELD DAY - 36" },
+      { src: "/assets/projects/sys_15/orig-76.jpg", caption: "FIELD DAY - 37" },
+      { src: "/assets/projects/sys_15/orig-77.jpg", caption: "FIELD DAY - 38" },,,
+      { src: "/assets/projects/sys_15/orig-81.jpg", caption: "FIELD DAY - 41" },
+      { src: "/assets/projects/sys_15/orig-82.jpg", caption: "FIELD DAY - 42" },
+      { src: "/assets/projects/sys_15/orig-83.jpg", caption: "FIELD DAY - 43" },
+      { src: "/assets/projects/sys_15/orig-94.jpg", caption: "FIELD DAY - 44" },
+      { src: "/assets/projects/sys_15/orig-95.jpg", caption: "FIELD DAY - 45" },
+      { src: "/assets/projects/sys_15/orig-96.jpg", caption: "FIELD DAY - 46" },
+      { src: "/assets/projects/sys_15/orig-98.jpg", caption: "FIELD DAY - 47" },
+      { src: "/assets/projects/sys_15/orig-105.jpg", caption: "FIELD DAY - 48" },
+      { src: "/assets/projects/sys_15/orig-107.jpg", caption: "FIELD DAY - 49" },
+      { src: "/assets/projects/sys_15/orig-112.jpg", caption: "FIELD DAY - 50" },
+      { src: "/assets/projects/sys_15/orig-113.jpg", caption: "FIELD DAY - 51" },
+      { src: "/assets/projects/sys_15/orig-120.jpg", caption: "FIELD DAY - 53" },
+      { src: "/assets/projects/sys_15/orig-142.jpg", caption: "FIELD DAY - 54" },
+      { src: "/assets/projects/sys_15/orig-353.jpg", caption: "FIELD DAY - 55" },
+      { src: "/assets/projects/sys_15/orig-357.jpg", caption: "FIELD DAY - 56" },
+      { src: "/assets/projects/sys_15/orig-364.jpg", caption: "FIELD DAY - 57" },
+      { src: "/assets/projects/sys_15/orig-365.jpg", caption: "FIELD DAY - 58" },
+      { src: "/assets/projects/sys_15/orig-371.jpg", caption: "FIELD DAY - 59" },
+      { src: "/assets/projects/sys_15/orig-376.jpg", caption: "FIELD DAY - 60" },
+      { src: "/assets/projects/sys_15/orig-381.jpg", caption: "FIELD DAY - 62" },
+      { src: "/assets/projects/sys_15/orig-382.jpg", caption: "FIELD DAY - 63" },
+      { src: "/assets/projects/sys_15/orig-387.jpg", caption: "FIELD DAY - 64" },
+      { src: "/assets/projects/sys_15/video-78.jpg", video: "/assets/projects/sys_15/video-78.mp4", caption: "VIDEO - FIELD DAY, COACHING" },
+      { src: "/assets/projects/sys_15/video-80.jpg", video: "/assets/projects/sys_15/video-80.mp4", caption: "VIDEO - FIELD DAY, WHITE PLANE" },
+      { src: "/assets/projects/sys_15/video-117.jpg", video: "/assets/projects/sys_15/video-117.mp4", caption: "VIDEO - FIELD DAY AT SUNSET" },
+      { src: "/assets/projects/sys_15/video-379.jpg", video: "/assets/projects/sys_15/video-379.mp4", caption: "VIDEO - RED WING IN THE SKY" }
     ]
   },
   {
@@ -626,7 +744,58 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" },
       { src: "/assets/projects/sys_17/quad-5in-grass.jpg", caption: "5-INCH FPV QUAD ON GRASS" },
       { src: "/assets/projects/sys_17/orig-41.jpg", caption: "PILOT WITH FPV GOGGLES AND TRANSMITTER" },
-      { src: "/assets/projects/sys_17/video-bench.jpg", video: "/assets/projects/sys_17/video-bench.mp4", caption: "VIDEO - SMALL OBJECT BY A PARK BENCH" }
+      { src: "/assets/projects/sys_17/video-bench.jpg", video: "/assets/projects/sys_17/video-bench.mp4", caption: "VIDEO - SMALL OBJECT BY A PARK BENCH" },
+      { src: "/assets/projects/sys_17/orig-54.jpg", caption: "FPV QUAD - 01" },
+      { src: "/assets/projects/sys_17/orig-92.jpg", caption: "FPV QUAD - 02" },
+      { src: "/assets/projects/sys_17/orig-97.jpg", caption: "FPV QUAD - 03" },
+      { src: "/assets/projects/sys_17/orig-99.jpg", caption: "FPV QUAD - 04" },
+      { src: "/assets/projects/sys_17/orig-100.jpg", caption: "FPV QUAD - 05" },
+      { src: "/assets/projects/sys_17/orig-119.jpg", caption: "FPV QUAD - 06" },
+      { src: "/assets/projects/sys_17/orig-125.jpg", caption: "FPV QUAD - 07" },
+      { src: "/assets/projects/sys_17/orig-134.jpg", caption: "FPV QUAD - 09" },
+      { src: "/assets/projects/sys_17/orig-141.jpg", caption: "FPV QUAD - 10" },
+      { src: "/assets/projects/sys_17/orig-165.jpg", caption: "FPV QUAD - 11" },
+      { src: "/assets/projects/sys_17/orig-166.jpg", caption: "FPV QUAD - 12" },
+      { src: "/assets/projects/sys_17/orig-167.jpg", caption: "FPV QUAD - 13" },
+      { src: "/assets/projects/sys_17/orig-168.jpg", caption: "FPV QUAD - 14" },
+      { src: "/assets/projects/sys_17/orig-169.jpg", caption: "FPV QUAD - 15" },
+      { src: "/assets/projects/sys_17/orig-170.jpg", caption: "FPV QUAD - 16" },
+      { src: "/assets/projects/sys_17/orig-171.jpg", caption: "FPV QUAD - 17" },
+      { src: "/assets/projects/sys_17/orig-281.jpg", caption: "FPV QUAD - 18" },
+      { src: "/assets/projects/sys_17/orig-298.jpg", caption: "FPV QUAD - 19" },
+      { src: "/assets/projects/sys_17/orig-320.jpg", caption: "FPV QUAD - 20" },
+      { src: "/assets/projects/sys_17/orig-348.jpg", caption: "FPV QUAD - 21" },
+      { src: "/assets/projects/sys_17/orig-360.jpg", caption: "FPV QUAD - 22" },
+      { src: "/assets/projects/sys_17/orig-370.jpg", caption: "FPV QUAD - 23" },
+      { src: "/assets/projects/sys_17/orig-386.jpg", caption: "FPV QUAD - 24" },
+      { src: "/assets/projects/sys_17/orig-201.jpg", caption: "FPV GOGGLES & TRANSMITTER - 25" },
+      { src: "/assets/projects/sys_17/orig-202.jpg", caption: "FPV GOGGLES & TRANSMITTER - 26" },
+      { src: "/assets/projects/sys_17/orig-203.jpg", caption: "FPV GOGGLES & TRANSMITTER - 27" },
+      { src: "/assets/projects/sys_17/orig-204.jpg", caption: "FPV GOGGLES & TRANSMITTER - 28" },
+      { src: "/assets/projects/sys_17/orig-205.jpg", caption: "FPV GOGGLES & TRANSMITTER - 29" },
+      { src: "/assets/projects/sys_17/orig-206.jpg", caption: "FPV GOGGLES & TRANSMITTER - 30" },
+      { src: "/assets/projects/sys_17/orig-219.jpg", caption: "FPV GOGGLES & TRANSMITTER - 31" },
+      { src: "/assets/projects/sys_17/orig-220.jpg", caption: "FPV GOGGLES & TRANSMITTER - 32" },
+      { src: "/assets/projects/sys_17/orig-221.jpg", caption: "FPV GOGGLES & TRANSMITTER - 33" },
+      { src: "/assets/projects/sys_17/orig-315.jpg", caption: "FPV GOGGLES & TRANSMITTER - 34" },
+      { src: "/assets/projects/sys_17/orig-380.jpg", caption: "FPV GOGGLES & TRANSMITTER - 35" },
+      { src: "/assets/projects/sys_17/orig-360.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 36" },
+      { src: "/assets/projects/sys_17/orig-207.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 37" },
+      { src: "/assets/projects/sys_17/orig-208.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 38" },
+      { src: "/assets/projects/sys_17/orig-209.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 39" },
+      { src: "/assets/projects/sys_17/orig-210.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 40" },
+      { src: "/assets/projects/sys_17/orig-211.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 41" },
+      { src: "/assets/projects/sys_17/orig-212.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 42" },
+      { src: "/assets/projects/sys_17/video-47.jpg", video: "/assets/projects/sys_17/video-47.mp4", caption: "VIDEO - QUAD ON A ROAD" },
+      { src: "/assets/projects/sys_17/video-139.jpg", video: "/assets/projects/sys_17/video-139.mp4", caption: "VIDEO - FPV QUAD IN GRASS" },
+      { src: "/assets/projects/sys_17/video-140.jpg", video: "/assets/projects/sys_17/video-140.mp4", caption: "VIDEO - QUAD FLYING OVER GREEN FIELD" },
+      { src: "/assets/projects/sys_17/video-156.jpg", video: "/assets/projects/sys_17/video-156.mp4", caption: "VIDEO - QUAD IN GRASS FIELD" },
+      { src: "/assets/projects/sys_17/video-197.jpg", video: "/assets/projects/sys_17/video-197.mp4", caption: "VIDEO - QUAD IN A STREET" },
+      { src: "/assets/projects/sys_17/video-299.jpg", video: "/assets/projects/sys_17/video-299.mp4", caption: "VIDEO - QUAD FRAME CLOSE-UP" },
+      { src: "/assets/projects/sys_17/video-300.jpg", video: "/assets/projects/sys_17/video-300.mp4", caption: "VIDEO - QUAD CLOSE-UP" },
+      { src: "/assets/projects/sys_17/video-336.jpg", video: "/assets/projects/sys_17/video-336.mp4", caption: "VIDEO - PARK PATH" },
+      { src: "/assets/projects/sys_17/video-337.jpg", video: "/assets/projects/sys_17/video-337.mp4", caption: "VIDEO - PARK PATH" },
+      { src: "/assets/projects/sys_17/video-128.jpg", video: "/assets/projects/sys_17/video-128.mp4", caption: "VIDEO - QUAD PARTS ON PAVEMENT" }
     ]
   },
   {
@@ -695,7 +864,17 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_19/img20.jpg", caption: "MODDED FS-I6 PAIR WITH TRAINER LINK" },
       { src: "/assets/projects/sys_19/img21.jpg", caption: "DUAL MODDED TRANSMITTERS - FIELD SET" },
       { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" },
-      { src: "/assets/projects/sys_19/fsi6-grass-2.jpg", caption: "FS-I6 TRANSMITTER, TOP VIEW ON GRASS" }
+      { src: "/assets/projects/sys_19/fsi6-grass-2.jpg", caption: "FS-I6 TRANSMITTER, TOP VIEW ON GRASS" },
+      { src: "/assets/projects/sys_19/orig-189.jpg", caption: "FLYSKY TRANSMITTER - 01" },
+      { src: "/assets/projects/sys_19/orig-190.jpg", caption: "FLYSKY TRANSMITTER - 02" },
+      { src: "/assets/projects/sys_19/orig-191.jpg", caption: "FLYSKY TRANSMITTER - 03" },
+      { src: "/assets/projects/sys_19/orig-192.jpg", caption: "FLYSKY TRANSMITTER - 04" },
+      { src: "/assets/projects/sys_19/orig-222.jpg", caption: "FLYSKY TRANSMITTER - 05" },
+      { src: "/assets/projects/sys_19/orig-223.jpg", caption: "FLYSKY TRANSMITTER - 06" },
+      { src: "/assets/projects/sys_19/orig-224.jpg", caption: "FLYSKY TRANSMITTER - 07" },
+      { src: "/assets/projects/sys_19/orig-225.jpg", caption: "FLYSKY TRANSMITTER - 08" },
+      { src: "/assets/projects/sys_19/orig-226.jpg", caption: "FLYSKY TRANSMITTER - 09" },
+      { src: "/assets/projects/sys_19/orig-227.jpg", caption: "FLYSKY TRANSMITTER - 10" }
     ]
   },
   {
@@ -1178,7 +1357,14 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_35/img4.jpg", caption: "MOON LAMP LIT FROM WITHIN" },
       { src: "/assets/projects/sys_35/img96.jpg", caption: "BACKLIT LITHOPHANE PANEL - PHOTO RELIEF" },
       { src: "/assets/projects/sys_35/img98.jpg", caption: "LITHOPHANE PANEL HELD TO LIGHT" },
-      { src: "/assets/projects/sys_35/img99.jpg", caption: "PHOTO LITHOPHANE PANEL - BACKLIT DETAIL" }
+      { src: "/assets/projects/sys_35/img99.jpg", caption: "PHOTO LITHOPHANE PANEL - BACKLIT DETAIL" },
+      { src: "/assets/projects/sys_35/orig-292.jpg", caption: "BACKLIT LITHOPHANE - 01" },
+      { src: "/assets/projects/sys_35/orig-293.jpg", caption: "BACKLIT LITHOPHANE - 02" },
+      { src: "/assets/projects/sys_35/orig-294.jpg", caption: "BACKLIT LITHOPHANE - 03" },
+      { src: "/assets/projects/sys_35/orig-296.jpg", caption: "BACKLIT LITHOPHANE - 04" },
+      { src: "/assets/projects/sys_35/orig-303.jpg", caption: "MOON LAMP, LIT - 05" },
+      { src: "/assets/projects/sys_35/orig-304.jpg", caption: "MOON LAMP, LIT - 06" },
+      { src: "/assets/projects/sys_35/orig-311.jpg", caption: "ENGRAVED WOODEN LAMP BASE - 07" }
     ]
   },
   {
@@ -1209,7 +1395,12 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - DONOR PCB FIT CHECK" },
       { src: "/assets/projects/sys_36/img63.jpg", caption: "PCB CORROSION UNDER EMI SHIELD - FAULT SITE" },
       { src: "/assets/projects/sys_36/img64.jpg", caption: "SOLDERED USB MICRO-B INTERFACE ON CONTROLLER PCB" },
-      { src: "/assets/projects/sys_36/img65.jpg", caption: "CONTROLLER PCB - FLASH ROM TRANSFER" }
+      { src: "/assets/projects/sys_36/img65.jpg", caption: "CONTROLLER PCB - FLASH ROM TRANSFER" },
+      { src: "/assets/projects/sys_36/orig-305.jpg", caption: "HDD HELD WITH BATTERY PACKS" },
+      { src: "/assets/projects/sys_36/orig-338.jpg", caption: "WD EXTERNAL DRIVE - 338" },
+      { src: "/assets/projects/sys_36/orig-339.jpg", caption: "HDD PCB - 339" },
+      { src: "/assets/projects/sys_36/orig-344.jpg", caption: "HDD PCB - 344" },
+      { src: "/assets/projects/sys_36/orig-345.jpg", caption: "HDD PCB - 345" }
     ]
   },
   {
@@ -1236,7 +1427,8 @@ export const PROJECTS: Project[] = [
     links: [],
     images: [
       { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" },
-      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" }
+      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" },
+      { src: "/assets/projects/sys_37/orig-136.jpg", caption: "WHITE FEATHER WINGS SPREAD ON BED" }
     ]
   },
   {
@@ -1325,7 +1517,14 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_40/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
       { src: "/assets/projects/sys_40/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
-      { src: "/assets/projects/sys_40/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
+      { src: "/assets/projects/sys_40/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" },
+      { src: "/assets/projects/sys_40/orig-282.jpg", caption: "INDUCTION WORK COIL & FAN - 01" },
+      { src: "/assets/projects/sys_40/orig-283.jpg", caption: "INDUCTION WORK COIL & FAN - 02" },
+      { src: "/assets/projects/sys_40/orig-240.jpg", caption: "WORK COIL & FAN ON BENCH - 03" },
+      { src: "/assets/projects/sys_40/orig-284.jpg", caption: "INDUCTION HEATER ASSEMBLY WITH PIPE - 04" },
+      { src: "/assets/projects/sys_40/orig-285.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 05" },
+      { src: "/assets/projects/sys_40/orig-286.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 06" },
+      { src: "/assets/projects/sys_40/orig-287.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 07" }
     ]
   },
   {
@@ -1352,7 +1551,17 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_41/img23.jpg", caption: "REAR VIEW - TWIN MOTORS & WINGLETS" },
       { src: "/assets/projects/sys_41/img25.jpg", caption: "LOW ANGLE - CAMO FINISH" },
       { src: "/assets/projects/sys_41/orig-22.jpg", caption: "TWIN-MOTOR PLANE - UNPAINTED, TAPED" },
-      { src: "/assets/projects/sys_41/video-servo.jpg", video: "/assets/projects/sys_41/video-servo.mp4", caption: "VIDEO - HANDS WORKING ON GREY FOAM TWIN-MOTOR WING" }
+      { src: "/assets/projects/sys_41/video-servo.jpg", video: "/assets/projects/sys_41/video-servo.mp4", caption: "VIDEO - HANDS WORKING ON GREY FOAM TWIN-MOTOR WING" },
+      { src: "/assets/projects/sys_41/orig-179.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 01" },
+      { src: "/assets/projects/sys_41/orig-180.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 02" },
+      { src: "/assets/projects/sys_41/orig-181.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 03" },
+      { src: "/assets/projects/sys_41/orig-182.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 04" },
+      { src: "/assets/projects/sys_41/orig-184.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 05" },
+      { src: "/assets/projects/sys_41/orig-186.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 06" },
+      { src: "/assets/projects/sys_41/orig-188.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 07" },
+      { src: "/assets/projects/sys_41/orig-193.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 08" },
+      { src: "/assets/projects/sys_41/orig-194.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 09" },
+      { src: "/assets/projects/sys_41/orig-195.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 10" }
     ]
   },
   {
@@ -1398,7 +1607,13 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_43/orig-01.jpg", caption: "PINK FOAM RC PLANE - HAND-HELD" },
       { src: "/assets/projects/sys_43/orig-10.jpg", caption: "PINK FOAM RC PLANE WITH TRANSMITTER" },
-      { src: "/assets/projects/sys_43/video-throw.jpg", video: "/assets/projects/sys_43/video-throw.mp4", caption: "VIDEO - PINK GLIDER THROWN BY HAND" }
+      { src: "/assets/projects/sys_43/video-throw.jpg", video: "/assets/projects/sys_43/video-throw.mp4", caption: "VIDEO - PINK GLIDER THROWN BY HAND" },
+      { src: "/assets/projects/sys_43/orig-121.jpg", caption: "PINK FOAM RC PLANE - 02" },
+      { src: "/assets/projects/sys_43/orig-356.jpg", caption: "PINK FOAM RC PLANE - 04" },
+      { src: "/assets/projects/sys_43/orig-361.jpg", caption: "PINK FOAM RC PLANE - 05" },
+      { src: "/assets/projects/sys_43/orig-389.jpg", caption: "PINK FOAM RC PLANE - 06" },
+      { src: "/assets/projects/sys_43/video-102.jpg", video: "/assets/projects/sys_43/video-102.mp4", caption: "VIDEO - PINK FOAM PLANE HAND-HELD" },
+      { src: "/assets/projects/sys_43/video-122.jpg", video: "/assets/projects/sys_43/video-122.mp4", caption: "VIDEO - PINK PLANE OVER GRAVEL" }
     ]
   },
   {
@@ -1420,7 +1635,13 @@ export const PROJECTS: Project[] = [
     schematicType: "generic",
     links: [],
     images: [
-      { src: "/assets/projects/sys_44/orig-03.jpg", caption: "FOAM WING SECTION ON A TABLE" }
+      { src: "/assets/projects/sys_44/orig-03.jpg", caption: "FOAM WING SECTION ON A TABLE" },
+      { src: "/assets/projects/sys_44/orig-57.jpg", caption: "CUT FOAM WING CORE - 01" },
+      { src: "/assets/projects/sys_44/orig-61.jpg", caption: "CUT FOAM WING CORE - 02" },
+      { src: "/assets/projects/sys_44/orig-116.jpg", caption: "CUT FOAM WING CORE - 03" },
+      { src: "/assets/projects/sys_44/orig-123.jpg", caption: "CUT FOAM WING CORE - 04" },
+      { src: "/assets/projects/sys_44/orig-130.jpg", caption: "CUT FOAM WING CORE - 05" },
+      { src: "/assets/projects/sys_44/orig-131.jpg", caption: "CUT FOAM WING CORE - 06" }
     ]
   },
   {
@@ -1444,7 +1665,19 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_45/orig-08.jpg", caption: "FOAM BOARD AIRFRAME - ASSEMBLY" },
       { src: "/assets/projects/sys_45/orig-11.jpg", caption: "FOAM BOARD PLANE - ASSEMBLED" },
-      { src: "/assets/projects/sys_45/orig-33.jpg", caption: "WHITE FOAM JET WITH NAVY STRIPES, HAND-HELD" }
+      { src: "/assets/projects/sys_45/orig-33.jpg", caption: "WHITE FOAM JET WITH NAVY STRIPES, HAND-HELD" },
+      { src: "/assets/projects/sys_45/orig-48.jpg", caption: "FOAM BOARD PLANE BUILD - 01" },
+      { src: "/assets/projects/sys_45/orig-51.jpg", caption: "FOAM BOARD PLANE BUILD - 02" },
+      { src: "/assets/projects/sys_45/orig-56.jpg", caption: "FOAM BOARD PLANE BUILD - 03" },
+      { src: "/assets/projects/sys_45/orig-84.jpg", caption: "FOAM BOARD PLANE BUILD - 04" },
+      { src: "/assets/projects/sys_45/orig-85.jpg", caption: "FOAM BOARD PLANE BUILD - 05" },
+      { src: "/assets/projects/sys_45/orig-88.jpg", caption: "FOAM BOARD PLANE BUILD - 06" },
+      { src: "/assets/projects/sys_45/orig-101.jpg", caption: "FOAM BOARD PLANE BUILD - 07" },
+      { src: "/assets/projects/sys_45/orig-124.jpg", caption: "FOAM BOARD PLANE BUILD - 08" },
+      { src: "/assets/projects/sys_45/orig-126.jpg", caption: "FOAM BOARD PLANE BUILD - 09" },
+      { src: "/assets/projects/sys_45/orig-127.jpg", caption: "FOAM BOARD PLANE BUILD - 10" },
+      { src: "/assets/projects/sys_45/orig-129.jpg", caption: "FOAM BOARD PLANE BUILD - 11" },
+      { src: "/assets/projects/sys_45/orig-135.jpg", caption: "FOAM BOARD PLANE BUILD - 12" }
     ]
   },
   {
@@ -1466,7 +1699,10 @@ export const PROJECTS: Project[] = [
     schematicType: "generic",
     links: [],
     images: [
-      { src: "/assets/projects/sys_46/orig-39.jpg", caption: "GPS DRONE ON A CUTTING MAT" }
+      { src: "/assets/projects/sys_46/orig-39.jpg", caption: "GPS DRONE ON A CUTTING MAT" },
+      { src: "/assets/projects/sys_46/orig-328.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 01" },
+      { src: "/assets/projects/sys_46/orig-329.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 02" },
+      { src: "/assets/projects/sys_46/orig-330.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 03" }
     ]
   }
 ];
