@@ -7,6 +7,7 @@ export interface ProjectLink {
 export interface ProjectImage {
   src: string;
   caption: string;
+  video?: string; // optional mp4; src is then used as the poster frame
 }
 
 export interface ProjectSpec {
@@ -323,7 +324,9 @@ export const PROJECTS: Project[] = [
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: []
+    images: [
+      { src: "/assets/projects/sys_08/orig-38.jpg", caption: "BRICK STACK WITH TAPE MEASURE" }
+    ]
   },
   {
     id: "SYS_09",
@@ -418,6 +421,10 @@ export const PROJECTS: Project[] = [
     schematicType: "cnc-laser",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/GRBL-28byj-48", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_11/video-cnc-1.jpg", video: "/assets/projects/sys_11/video-cnc-1.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (1)" },
+      { src: "/assets/projects/sys_11/video-cnc-2.jpg", video: "/assets/projects/sys_11/video-cnc-2.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (2)" }
     ]
   },
   {
@@ -537,7 +544,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/orig-14.jpg", caption: "ORANGE FLYING WING - VIEW 2" },
       { src: "/assets/projects/sys_15/orig-15.jpg", caption: "ORANGE FLYING WING - VIEW 3" },
       { src: "/assets/projects/sys_15/orig-16.jpg", caption: "ORANGE FLYING WING - VIEW 4" },
-      { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" }
+      { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" },
+      { src: "/assets/projects/sys_15/orig-09.jpg", caption: "ORANGE FLYING WING - HANDLED OUTDOORS" }
     ]
   },
   {
@@ -1332,7 +1340,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_41/img15.jpg", caption: "UNDERSIDE - TWIN MOTOR PODS & HATCH" },
       { src: "/assets/projects/sys_41/img23.jpg", caption: "REAR VIEW - TWIN MOTORS & WINGLETS" },
       { src: "/assets/projects/sys_41/img25.jpg", caption: "LOW ANGLE - CAMO FINISH" },
-      { src: "/assets/projects/sys_41/orig-22.jpg", caption: "TWIN-MOTOR PLANE - UNPAINTED, TAPED" }
+      { src: "/assets/projects/sys_41/orig-22.jpg", caption: "TWIN-MOTOR PLANE - UNPAINTED, TAPED" },
+      { src: "/assets/projects/sys_41/video-servo.jpg", video: "/assets/projects/sys_41/video-servo.mp4", caption: "VIDEO - HANDS WORKING ON GREY FOAM TWIN-MOTOR WING" }
     ]
   },
   {
@@ -1355,6 +1364,97 @@ export const PROJECTS: Project[] = [
     links: [],
     images: [
       { src: "/assets/projects/sys_42/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
+    ]
+  },
+  {
+    id: "SYS_43",
+    title: "10$ RC PLANE",
+    subtitle: "PINK FOAM RC PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC-PLANE", "FOAM"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Pink foam RC plane with a propeller.",
+    detailedDescription: "Pink foam RC plane with a propeller, shown hand-held and with a transmitter.",
+    technicalSpecs: [
+      { label: "Airframe", value: "Pink foam RC plane" }
+    ],
+    highlights: [
+      "Photos of the plane hand-held and with its transmitter."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_43/orig-01.jpg", caption: "PINK FOAM RC PLANE - HAND-HELD" },
+      { src: "/assets/projects/sys_43/orig-10.jpg", caption: "PINK FOAM RC PLANE WITH TRANSMITTER" },
+      { src: "/assets/projects/sys_43/video-throw.jpg", video: "/assets/projects/sys_43/video-throw.mp4", caption: "VIDEO - PINK GLIDER THROWN BY HAND" }
+    ]
+  },
+  {
+    id: "SYS_44",
+    title: "HOT-WIRE CUT FOAM WING",
+    subtitle: "FOAM WING SECTION CUT WITH A HOT WIRE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["FOAM", "HOT-WIRE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "White foam wing section cut with a hot wire.",
+    detailedDescription: "White foam wing section cut with a hot wire.",
+    technicalSpecs: [
+      { label: "Method", value: "Hot-wire foam cutting" }
+    ],
+    highlights: [
+      "Photo of the cut foam wing section on a table."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_44/orig-03.jpg", caption: "FOAM WING SECTION ON A TABLE" }
+    ]
+  },
+  {
+    id: "SYS_45",
+    title: "FOAM BOARD PLANES",
+    subtitle: "PLANES MADE FROM GLUED FOAM BOARD SHEETS",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["FOAM-BOARD", "RC-PLANE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Planes made from foam board sheets, glued together.",
+    detailedDescription: "Planes made from foam board sheets, glued together.",
+    technicalSpecs: [
+      { label: "Material", value: "Foam board sheets, glued" }
+    ],
+    highlights: [
+      "Photos of the assembled foam board airframes."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_45/orig-08.jpg", caption: "FOAM BOARD AIRFRAME - ASSEMBLY" },
+      { src: "/assets/projects/sys_45/orig-11.jpg", caption: "FOAM BOARD PLANE - ASSEMBLED" }
+    ]
+  },
+  {
+    id: "SYS_46",
+    title: "GPS DRONE",
+    subtitle: "DRONE WITH A GPS MODULE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["DRONE", "GPS"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Drone with a GPS module.",
+    detailedDescription: "Drone with a GPS module, shown on a cutting mat.",
+    technicalSpecs: [
+      { label: "Navigation", value: "GPS" }
+    ],
+    highlights: [
+      "Photo of the drone on a cutting mat."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_46/orig-39.jpg", caption: "GPS DRONE ON A CUTTING MAT" }
     ]
   }
 ];

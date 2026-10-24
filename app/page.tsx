@@ -383,7 +383,7 @@ export default function Home() {
             <div className="marquee flex whitespace-nowrap font-mono text-[10px] tracking-[0.2em] uppercase text-white/35">
               {[0, 1].map((n) => (
                 <span key={n} className="shrink-0 pr-8">
-                  SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER 35KV /// 41 SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
+                  SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER 35KV /// 45 SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
                 </span>
               ))}
             </div>
