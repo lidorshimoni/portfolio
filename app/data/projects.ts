@@ -101,7 +101,6 @@ export const PROJECTS: Project[] = [
     detailedDescription: "Designed and built to challenge the Guinness World Record for the smallest humanoid robot (then 141mm; at 95mm it was 32% smaller, but a 57.676mm robot claimed the record before verification concluded - attempt concluded, no record held). Powered by 2g sub-micro servos and an all-in-one WitMotion 16-channel Bluetooth PWM driver board stepped up from dual 200mAh 1S LiPo cells. When vendor software proved inadequate and restricted, reverse-engineered the serial protocol by packet sniffing, identified the 5-byte motor command packet, and bypassed Android restrictions by reverse-engineering Nordic UART Service (NUS) over BLE on iOS. Authored and published two open-source Python drivers on PyPI enabling full wireless teleoperation.",
     technicalSpecs: [
       { label: "Height", value: "95 mm" },
-      { label: "Actuators", value: "2g Sub-Micro Servos" },
       { label: "Controller", value: "WitMotion 16CH BLE PWM Board" },
       { label: "Power Subsystem", value: "2x 200mAh 1S LiPo + Mini 5V Boost" },
       { label: "Protocol", value: "5-byte binary packet over Nordic UART BLE" },
@@ -292,11 +291,11 @@ export const PROJECTS: Project[] = [
     tags: ["HIGH-VOLTAGE", "FRACTAL-BURNING"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "High-voltage Lichtenberg wood-burning rig driven by a microwave oven transformer, producing fractal burn figures in electrolyte-treated wood.",
-    detailedDescription: "Built a high-voltage rig for burning Lichtenberg fractal figures into wood. A microwave oven transformer drives current through wood treated with an electrolyte solution; the discharge carbonizes branching, lightning-like channels along the grain.",
+    shortDescription: "High-voltage Lichtenberg wood-burning rig driven by a microwave oven transformer, producing fractal burn figures in wood.",
+    detailedDescription: "Built a high-voltage rig for burning Lichtenberg fractal figures into wood. A microwave oven transformer drives current through dampened wood; the discharge carbonizes branching, lightning-like channels along the grain.",
     technicalSpecs: [
       { label: "Source", value: "Microwave Oven Transformer" },
-      { label: "Method", value: "Electrolyte-Treated Wood" },
+      { label: "Method", value: "High-Voltage Discharge on Wood" },
       { label: "Output", value: "Fractal Lichtenberg Figures" }
     ],
     highlights: [
@@ -937,20 +936,16 @@ export const PROJECTS: Project[] = [
     year: "2026",
     status: "WORK_IN_PROGRESS",
     featured: true,
-    shortDescription: "A 35mm robot arm designed to challenge the Guinness World Record for the world's smallest robot arm (current record: 39.25mm, as of October 2026). Application filed October 2026. Work in progress: the arm is not built yet, and no record is held or claimed.",
-    detailedDescription: "Work in progress - the arm has not been built yet. MicroArm-35 is an active Guinness World Record attempt for the smallest robot arm. The parametric CAD design targets a 35mm maximum dimension - measured on the arm itself, independently of its controller and base - using 2g sub-micro servos carried over from the Tiny Titan build and resin 3D printing for sub-millimeter assembly tolerances. The Guinness application was filed in October 2026. This is an attempt in progress: no record is held or claimed.",
+    shortDescription: "A robot arm design targeting the Guinness World Record for the world's smallest robot arm (current record: 39.25mm, as of October 2026). Application filed October 2026. Work in progress: the arm is not built yet, and no record is held or claimed.",
+    detailedDescription: "Work in progress - the arm has not been built yet. MicroArm-35 is an active Guinness World Record attempt for the smallest robot arm, with a CAD design targeting a 35mm maximum dimension. The Guinness application was filed in October 2026. This is an attempt in progress: no record is held or claimed.",
         technicalSpecs: [
-      { label: "Target Max Dimension", value: "35 mm (current design: 34.3 mm)" },
+      { label: "Target Max Dimension", value: "35 mm (target)" },
       { label: "Current Record", value: "39.25 mm (as of October 2026)" },
-      { label: "Actuators", value: "2g Sub-Micro Servos" },
-      { label: "Controller", value: "ESP32 (external to measured arm)" },
-      { label: "Fabrication", value: "Resin 3D printing, sub-mm tolerances" },
       { label: "Status", value: "Guinness application filed Oct 2026; verification pending" }
     ],
         highlights: [
       "Guinness World Record application filed October 2026 for smallest robot arm - an attempt, not a held record.",
-      "Parametric CAD designed around 2g micro servos proven in the Tiny Titan build.",
-      "Resin-printed structure with sub-millimeter assembly tolerances."
+      "CAD design targeting a 35mm maximum dimension."
     ],
     schematicType: "robot-arm",
         links: []
@@ -994,17 +989,16 @@ export const PROJECTS: Project[] = [
     tags: ["HDD-REPAIR", "PCB-SWAP", "SOLDERING"],
     year: "2025",
     status: "REPAIR",
-    shortDescription: "Controller board repair of a WD 2TB portable HDD: diagnosed a failed PCB, swapped in a replacement board, and flashed the chip as part of the repair.",
-    detailedDescription: "A WD 2TB portable drive with a soldered USB Micro-B interface stopped enumerating. Diagnosed a failed controller PCB, replaced the board, and flashed the chip as part of the repair. Full teardown documented: head stack, platters, controller PCB.",
+    shortDescription: "Data-recovery work on a faulty WD 2TB drive, involving installation and flashing of a replacement controller board.",
+    detailedDescription: "A WD 2TB portable drive with a soldered USB Micro-B interface became faulty. Data-recovery work involved installing a replacement controller board and flashing it. Full teardown documented: head stack, platters, controller PCB.",
         technicalSpecs: [
       { label: "Drive", value: "WD 2TB 2.5\" USB Portable" },
       { label: "Fault", value: "Dead controller PCB" },
-      { label: "Method", value: "Controller board swap + chip flashing" },
+      { label: "Method", value: "New controller board + flashing" },
       { label: "Interface", value: "Soldered USB Micro-B" }
     ],
     highlights: [
-      "Diagnosed a dead controller PCB and replaced the board.",
-      "Chip flashing as part of the board swap.",
+      "New controller board installed and flashed as part of the recovery work.",
       "Full teardown documented: head stack, platters, controller PCB."
     ],
     schematicType: "hdd",

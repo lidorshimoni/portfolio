@@ -63,10 +63,16 @@ export interface TimelineItem {
 
 export const TIMELINE: TimelineItem[] = [
   {
-    role: "R&D TEAM LEAD & AI ADOPTION LEAD",
+    role: "AI ADOPTION LEAD",
     org: "ENTERPRISE R&D ORGANIZATION",
-    period: "2024 - PRESENT",
-    desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
+    period: "JAN 2026 - PRESENT",
+    desc: "Driving organization-wide adoption of AI tooling and workflows.",
+  },
+  {
+    role: "R&D TEAM LEAD",
+    org: "ENTERPRISE R&D ORGANIZATION",
+    period: "AUG 2024 - JUN 2026",
+    desc: "Led an engineering team. Scaled organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
   },
   {
     role: "ROBOTICS DEVELOPER",

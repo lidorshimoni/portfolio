@@ -153,7 +153,7 @@ function renderBlueprint(type: SchematicType) {
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
           {/* Bremsstrahlung X-Ray Tube source */}
           <rect x="30" y="90" width="55" height="60" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="57" y="115" textAnchor="middle" fontSize="6.5" fill="currentColor">CRT_TUBE</text>
+          <text x="57" y="115" textAnchor="middle" fontSize="6.5" fill="currentColor">X-RAY TUBE</text>
           <text x="57" y="126" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">HV ANODE</text>
           {/* Conical X-Ray Beam */}
           <polygon points="85,120 290,55 290,185" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 4" opacity="0.35" />
@@ -168,12 +168,12 @@ function renderBlueprint(type: SchematicType) {
           <text x="180" y="172" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">NEMA17 θ=0..360°</text>
           {/* Dental Scintillation Screen */}
           <rect x="290" y="50" width="10" height="140" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <text x="306" y="112" fontSize="6.5" fill="currentColor" opacity="0.9">SCINTILLATOR</text>
+          <text x="306" y="112" fontSize="6.5" fill="currentColor" opacity="0.9">DETECTOR</text>
           <text x="306" y="123" fontSize="6" fill="currentColor" opacity="0.5">PHOSPHOR SCREEN</text>
-          <text x="306" y="134" fontSize="6" fill="currentColor" opacity="0.5">545nm PHOTONS</text>
-          {/* DSLR Sensor Focus */}
+          <text x="306" y="134" fontSize="6" fill="currentColor" opacity="0.5"></text>
+          {/* CAMERA Sensor Focus */}
           <polygon points="345,100 375,85 375,155 345,140" fill="none" stroke="currentColor" strokeWidth="1" />
-          <text x="360" y="123" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.7">DSLR</text>
+          <text x="360" y="123" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.7">CAMERA</text>
         </svg>
       );
 
@@ -184,24 +184,24 @@ function renderBlueprint(type: SchematicType) {
           <rect x="60" y="40" width="280" height="150" fill="none" stroke="currentColor" strokeWidth="1.4" />
           {/* Warm Alcohol Vapor Region */}
           <rect x="60" y="40" width="280" height="24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.4" />
-          <text x="200" y="55" textAnchor="middle" fontSize="7" fill="currentColor" opacity="0.7">IPA VAPOR RESERVOIR (WARM TOP)</text>
+          <text x="200" y="55" textAnchor="middle" fontSize="7" fill="currentColor" opacity="0.7">ALCOHOL VAPOR (WARM TOP)</text>
           {/* High Voltage Clearing Grid Wire */}
           <line x1="70" y1="78" x2="330" y2="78" stroke="currentColor" strokeWidth="0.8" strokeDasharray="5 3" opacity="0.5" />
-          <text x="335" y="81" fontSize="6" fill="currentColor" opacity="0.6">+1.8kV HV GRID</text>
+          <text x="335" y="81" fontSize="6" fill="currentColor" opacity="0.6">HV CLEARING GRID</text>
           {/* Supersaturated Layer */}
           <rect x="60" y="150" width="280" height="40" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.3" />
           <text x="80" y="165" fontSize="6.5" fill="currentColor" opacity="0.5">SUPERSATURATED ACTIVE ZONE</text>
           {/* Alpha Particle Track (Am-241): Dense, Straight */}
           <line x1="120" y1="175" x2="190" y2="165" stroke="currentColor" strokeWidth="3" />
           <circle cx="120" cy="175" r="2.5" fill="currentColor" />
-          <text x="135" y="160" fontSize="6.5" fill="currentColor" opacity="0.9">α TRACK (Am-241)</text>
+          <text x="135" y="160" fontSize="6.5" fill="currentColor" opacity="0.9">α TRACK</text>
           {/* Beta Track (Th-232 / Uranium): Thin, Wiggly */}
           <path d="M 230,180 Q 245,170 255,175 T 275,160 T 295,168" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 1" />
           <text x="250" y="155" fontSize="6.5" fill="currentColor" opacity="0.8">β- ELECTRON</text>
           {/* Cascaded Peltier Cold Plate */}
           <rect x="60" y="190" width="280" height="15" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="200" y="201" textAnchor="middle" fontSize="7" fill="currentColor" opacity="0.9">PELTIER COLD STAGE (TEC1-12706)</text>
-          <text x="200" y="222" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.4">LIQUID CHILLED HEAT SINK LOOP</text>
+          <text x="200" y="222" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.4">HEAT SINK</text>
         </svg>
       );
 
@@ -211,11 +211,11 @@ function renderBlueprint(type: SchematicType) {
           {/* Dual MOT Transformers */}
           <rect x="50" y="55" width="85" height="90" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="92" y="85" textAnchor="middle" fontSize="7" fill="currentColor">MOT_CORE_01</text>
-          <text x="92" y="98" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">230V PRIMARY</text>
+          <text x="92" y="98" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">MAINS INPUT</text>
           <text x="92" y="112" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.8">MOT TRANSFORMER</text>
 
           <rect x="160" y="55" width="85" height="90" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="202" y="85" textAnchor="middle" fontSize="7" fill="currentColor">MOT_CORE_02</text>
+          <text x="202" y="85" textAnchor="middle" fontSize="7" fill="currentColor">MOT_CORE</text>
           <text x="202" y="98" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">PARALLEL / SER</text>
           <text x="202" y="112" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.8">HIGH-CURRENT IMPULSE</text>
 
@@ -228,15 +228,15 @@ function renderBlueprint(type: SchematicType) {
           <polygon points="298,140 302,140 300,152" fill="currentColor" />
 
           <rect x="270" y="152" width="40" height="4" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="320" y="156" fontSize="6" fill="currentColor" opacity="0.7">0.15mm NICKEL</text>
+          <text x="320" y="156" fontSize="6" fill="currentColor" opacity="0.7">NICKEL TAB</text>
 
           <rect x="272" y="158" width="36" height="40" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="290" y="182" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.8">18650</text>
 
           {/* Pulse Timing Diagram */}
           <path d="M 50,205 L 80,205 L 80,185 L 95,185 L 95,205 L 115,205 L 115,175 L 150,175 L 150,205 L 220,205" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="87" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">P1: 15ms</text>
-          <text x="132" y="170" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">P2: 40ms FUSION</text>
+          <text x="87" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">TIMED PULSE</text>
+          <text x="132" y="170" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6"></text>
         </svg>
       );
 
@@ -275,14 +275,14 @@ function renderBlueprint(type: SchematicType) {
           {/* Frequency Spectrum Waterfall */}
           <rect x="40" y="40" width="170" height="90" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <path d="M 45,115 L 85,115 L 95,65 L 105,115 L 135,115 L 140,90 L 145,115 L 205,115" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="95" y="58" textAnchor="middle" fontSize="6.5" fill="currentColor">433.92 MHz</text>
+          <text x="95" y="58" textAnchor="middle" fontSize="6.5" fill="currentColor">SUB-GHZ ISM</text>
           <text x="95" y="126" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.5">REPLAY_ATTACK</text>
           {/* QFH Antenna Helix */}
           <circle cx="280" cy="85" r="35" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 2" opacity="0.4" />
           <path d="M 280,50 C 310,65 310,105 280,120 C 250,105 250,65 280,50" fill="none" stroke="currentColor" strokeWidth="1.6" />
           <line x1="280" y1="35" x2="280" y2="135" stroke="currentColor" strokeWidth="1.2" />
-          <text x="280" y="148" textAnchor="middle" fontSize="6.5" fill="currentColor">137.5MHz QFH ANTENNA</text>
-          <text x="280" y="159" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">NOAA-15 / 18 / 19 APT SATELLITE</text>
+          <text x="280" y="148" textAnchor="middle" fontSize="6.5" fill="currentColor">QFH ANTENNA</text>
+          <text x="280" y="159" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">NOAA APT SATELLITES</text>
           {/* Demodulation Flow */}
           <rect x="40" y="170" width="320" height="35" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.5" />
           <text x="200" y="191" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">RF IQ STREAM → SDR DECODE → SATELLITE TELEMETRY</text>
@@ -301,8 +301,8 @@ function renderBlueprint(type: SchematicType) {
           <text x="150" y="73" textAnchor="middle" fontSize="6" fill="currentColor">90°</text>
           {/* Cloud Microservices */}
           <rect x="220" y="45" width="85" height="55" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="262" y="65" textAnchor="middle" fontSize="6.5" fill="currentColor">FASTAPI + DOCKER</text>
-          <text x="262" y="76" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">REDIS / POSTGRES</text>
+          <text x="262" y="65" textAnchor="middle" fontSize="6.5" fill="currentColor"></text>
+          <text x="262" y="76" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">DATABASE</text>
           <text x="262" y="87" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ZBRUSH TOOLCHAIN</text>
           {/* Sliced 3D Figurine Stack */}
           <ellipse cx="345" cy="170" rx="22" ry="7" fill="none" stroke="currentColor" strokeWidth="1" />
@@ -350,7 +350,7 @@ function renderBlueprint(type: SchematicType) {
           <text x="200" y="50" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.7">INSULATED ENCLOSURE</text>
           {/* Crucible */}
           <path d="M 175,80 L 225,80 L 218,145 L 182,145 Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <text x="200" y="115" textAnchor="middle" fontSize="6.5" fill="currentColor">#3 CRUCIBLE</text>
+          <text x="200" y="115" textAnchor="middle" fontSize="6.5" fill="currentColor">CRUCIBLE</text>
           <text x="200" y="126" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">AL / CU MELT</text>
           {/* Coiled Kanthal A1 Elements */}
           <path d="M 145,75 Q 140,85 145,95 Q 140,105 145,115 Q 140,125 145,135" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -366,12 +366,12 @@ function renderBlueprint(type: SchematicType) {
           {/* MOT Power Transformer */}
           <rect x="40" y="50" width="75" height="80" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="77" y="78" textAnchor="middle" fontSize="7" fill="currentColor">HV TRANSFORMER</text>
-          <text x="77" y="90" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">500mA SECONDARY</text>
+          <text x="77" y="90" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">HV SECONDARY</text>
           <text x="77" y="102" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.5">CURRENT LIMIT BALLAST</text>
 
           {/* Substrate Plank */}
           <rect x="150" y="60" width="210" height="110" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="255" y="80" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.6">WOOD SUBSTRATE + ELECTROLYTE SOLUTION</text>
+          <text x="255" y="80" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.6">WOOD SUBSTRATE</text>
 
           {/* Electrodes */}
           <line x1="115" y1="90" x2="170" y2="90" stroke="currentColor" strokeWidth="2" />
@@ -390,7 +390,7 @@ function renderBlueprint(type: SchematicType) {
           <path d="M 190,91 Q 195,108 205,115" fill="none" stroke="currentColor" strokeWidth="0.8" />
 
           <text x="255" y="195" textAnchor="middle" fontSize="6.5" fill="currentColor">DIELECTRIC BREAKDOWN TREEING // FRACTAL CARBONIZATION</text>
-          <text x="255" y="210" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">SAFETY DEAD-MAN FOOT PEDAL + OPTO-ISOLATED PRIMARY RELAY</text>
+          <text x="255" y="210" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">SWITCHED HV CONTROL</text>
         </svg>
       );
 
@@ -404,12 +404,12 @@ function renderBlueprint(type: SchematicType) {
           <line x1="50" y1="110" x2="350" y2="110" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
           {/* Stepper Motors */}
           <rect x="35" y="90" width="15" height="25" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="25" y="105" fontSize="6" fill="currentColor" transform="rotate(-90 25 105)">NEMA17 X</text>
+          <text x="25" y="105" fontSize="6" fill="currentColor" transform="rotate(-90 25 105)">STEPPER X</text>
           <rect x="185" y="25" width="30" height="15" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="200" y="20" textAnchor="middle" fontSize="6" fill="currentColor">NEMA17 Y</text>
+          <text x="200" y="20" textAnchor="middle" fontSize="6" fill="currentColor">STEPPER Y</text>
           {/* Laser Carriage */}
           <rect x="175" y="85" width="50" height="40" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="200" y="100" textAnchor="middle" fontSize="6" fill="currentColor">5.5W 450nm</text>
+          <text x="200" y="100" textAnchor="middle" fontSize="6" fill="currentColor">LASER MODULE</text>
           <text x="200" y="110" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">TTL / PWM</text>
           {/* Laser Beam Focus Cone */}
           <polygon points="195,125 205,125 200,165" fill="none" stroke="currentColor" strokeWidth="1" />
@@ -428,8 +428,8 @@ function renderBlueprint(type: SchematicType) {
           {/* ESP32 Module */}
           <rect x="140" y="45" width="120" height="90" rx="4" fill="none" stroke="currentColor" strokeWidth="1.4" />
           <rect x="170" y="48" width="60" height="25" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
-          <text x="200" y="64" textAnchor="middle" fontSize="6.5" fill="currentColor">ESP-WROOM-32</text>
-          <text x="200" y="84" textAnchor="middle" fontSize="7" fill="currentColor">WEBSOCKET SERVER</text>
+          <text x="200" y="64" textAnchor="middle" fontSize="6.5" fill="currentColor">XIAO ESP32-S3</text>
+          <text x="200" y="84" textAnchor="middle" fontSize="7" fill="currentColor">HTTP SERVER</text>
           <text x="200" y="96" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">802.11b/g/n AP MODE</text>
           <text x="200" y="108" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">PORT 80 HTTP TELEMETRY</text>
 
@@ -442,16 +442,16 @@ function renderBlueprint(type: SchematicType) {
           {/* I2C IMU Gyro */}
           <rect x="290" y="45" width="70" height="35" fill="none" stroke="currentColor" strokeWidth="1" />
           <text x="325" y="62" textAnchor="middle" fontSize="6" fill="currentColor">ICM-20948</text>
-          <text x="325" y="72" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">I2C 6-DOF FUSION</text>
+          <text x="325" y="72" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">I2C IMU</text>
           <line x1="260" y1="62" x2="290" y2="62" stroke="currentColor" strokeWidth="1" />
 
           {/* PWM Channels */}
           <line x1="200" y1="135" x2="200" y2="160" stroke="currentColor" strokeWidth="1" />
           <rect x="70" y="160" width="260" height="32" fill="none" stroke="currentColor" strokeWidth="1" />
-          <text x="105" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">CH1: AILERON (GPIO13)</text>
-          <text x="170" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">CH2: ELEVATOR (GPIO12)</text>
-          <text x="235" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">CH3: ESC (GPIO14)</text>
-          <text x="295" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">CH4: RUDDER</text>
+          <text x="105" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">MOTOR L</text>
+          <text x="170" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">MOTOR R</text>
+          <text x="235" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">DRV8835 DRIVER</text>
+          <text x="295" y="180" textAnchor="middle" fontSize="5.5" fill="currentColor">5KHZ PWM</text>
 
           <text x="200" y="215" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">ESP32 FLY-BY-WIRE // WEB JOYSTICK OVER HTTP (100MS UPDATES)</text>
         </svg>
@@ -472,20 +472,20 @@ function renderBlueprint(type: SchematicType) {
           {/* Carbon Fiber Spar Tube */}
           <circle cx="160" cy="100" r="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <circle cx="160" cy="100" r="7" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
-          <text x="160" y="80" textAnchor="middle" fontSize="6" fill="currentColor">4mm CF TUBE SPAR</text>
+          <text x="160" y="80" textAnchor="middle" fontSize="6" fill="currentColor"></text>
 
           {/* Active Foaming Callout */}
           <line x1="260" y1="95" x2="295" y2="60" stroke="currentColor" strokeWidth="0.8" />
           <text x="300" y="55" fontSize="6" fill="currentColor">3D-PRINTED WING</text>
-          <text x="300" y="66" fontSize="5" fill="currentColor" opacity="0.6">0.4mm THIN WALL (235°C)</text>
-          <text x="300" y="76" fontSize="5" fill="currentColor" opacity="0.6">0.42 g/cm³ DENSITY</text>
+          <text x="300" y="66" fontSize="5" fill="currentColor" opacity="0.6"></text>
+          <text x="300" y="76" fontSize="5" fill="currentColor" opacity="0.6"></text>
 
           {/* Trailing edge control surface */}
           <line x1="290" y1="105" x2="290" y2="125" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
           <text x="325" y="135" fontSize="5.5" fill="currentColor" opacity="0.7">ELEVON HINGE</text>
 
           <text x="200" y="200" textAnchor="middle" fontSize="6.5" fill="currentColor">DIY 3D-PRINTED TWIN-MOTOR WING</text>
-          <text x="200" y="214" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">CURA SURFACE MODE // SINGLE-WALL VASCULAR STRUCTURE</text>
+          <text x="200" y="214" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">3D-PRINTED AIRFRAME</text>
         </svg>
       );
 
@@ -498,7 +498,7 @@ function renderBlueprint(type: SchematicType) {
 
           {/* Nichrome Hot Wire Under Tension */}
           <line x1="60" y1="70" x2="340" y2="70" stroke="currentColor" strokeWidth="1.6" />
-          <text x="200" y="62" textAnchor="middle" fontSize="6" fill="currentColor">NICHROME 80 WIRE (28 AWG, 2.1 Ω/m)</text>
+          <text x="200" y="62" textAnchor="middle" fontSize="6" fill="currentColor">NICHROME WIRE</text>
 
           {/* XPS Foam Billet */}
           <rect x="110" y="90" width="180" height="60" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
@@ -573,7 +573,7 @@ function renderBlueprint(type: SchematicType) {
           <circle cx="195" cy="107" r="2" fill="currentColor" />
           <circle cx="205" cy="107" r="2" fill="currentColor" />
           <path d="M 194,118 Q 200,123 206,118" fill="none" stroke="currentColor" strokeWidth="0.8" />
-          <text x="200" y="146" textAnchor="middle" fontSize="5" fill="currentColor">64x64 RGB</text>
+          <text x="200" y="146" textAnchor="middle" fontSize="5" fill="currentColor">128x128 FACES</text>
 
           {/* Arrow */}
           <line x1="225" y1="120" x2="250" y2="120" stroke="currentColor" strokeWidth="1" />
@@ -616,7 +616,7 @@ function renderBlueprint(type: SchematicType) {
 
           {/* Center 20x20 Stack */}
           <rect x="175" y="85" width="50" height="50" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="200" y="103" textAnchor="middle" fontSize="6.5" fill="currentColor">STM32F405</text>
+          <text x="200" y="103" textAnchor="middle" fontSize="6.5" fill="currentColor">FLIGHT CONTROLLER</text>
           <text x="200" y="114" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">BETAFLIGHT</text>
           <text x="200" y="125" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">ESC</text>
 
@@ -644,19 +644,19 @@ function renderBlueprint(type: SchematicType) {
 
           {/* Autopilot Center Unit */}
           <rect x="175" y="85" width="50" height="50" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="200" y="105" textAnchor="middle" fontSize="7" fill="currentColor">PIXHAWK</text>
+          <text x="200" y="105" textAnchor="middle" fontSize="7" fill="currentColor">FLIGHT CONTROLLER</text>
           <text x="200" y="117" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ARDUCOPTER</text>
-          <text x="200" y="128" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">EKF3 NAV</text>
+          <text x="200" y="128" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">WAYPOINT NAV</text>
 
           {/* GPS Mast on Stand */}
           <line x1="200" y1="85" x2="200" y2="35" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 2" />
           <ellipse cx="200" cy="35" rx="15" ry="8" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="200" y="38" textAnchor="middle" fontSize="5.5" fill="currentColor">M8N GPS</text>
+          <text x="200" y="38" textAnchor="middle" fontSize="5.5" fill="currentColor">GPS MODULE</text>
 
           {/* Telemetry Radio */}
           <rect x="290" y="95" width="65" height="30" fill="none" stroke="currentColor" strokeWidth="1" />
-          <text x="322" y="110" textAnchor="middle" fontSize="5.5" fill="currentColor">433MHz SiK</text>
-          <text x="322" y="120" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">MAVLink 2.0</text>
+          <text x="322" y="110" textAnchor="middle" fontSize="5.5" fill="currentColor">TELEMETRY LINK</text>
+          <text x="322" y="120" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">GROUND-STATION LINK</text>
           <line x1="225" y1="110" x2="290" y2="110" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
 
           <text x="200" y="200" textAnchor="middle" fontSize="6.5" fill="currentColor">AUTONOMOUS ARDUCOPTER PLATFORM // WAYPOINT MISSION FLIGHTS</text>
@@ -687,7 +687,7 @@ function renderBlueprint(type: SchematicType) {
 
           {/* SWD Debug Port */}
           <rect x="175" y="145" width="50" height="20" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" />
-          <text x="200" y="158" textAnchor="middle" fontSize="5" fill="currentColor">ST-LINK SWD</text>
+          <text x="200" y="158" textAnchor="middle" fontSize="5" fill="currentColor">FIRMWARE FLASH</text>
 
           <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">FLYSKY FS-I6 CUSTOM FIRMWARE FLASH // 6CH → 10CH MODIFICATION</text>
           <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">COMMUNITY FIRMWARE FLASH // TELEMETRY MOD</text>
@@ -707,7 +707,7 @@ function renderBlueprint(type: SchematicType) {
           <text x="205" y="96" fontSize="6" fill="currentColor" opacity="0.6">A2C_RL: ACTIVE</text>
           <text x="135" y="112" fontSize="5.5" fill="currentColor" opacity="0.5">PMKID HARVESTING // PCAP EXPORT</text>
           {/* RPi Zero W / Nexmon Callout */}
-          <text x="200" y="180" textAnchor="middle" fontSize="6.5" fill="currentColor">RPI ZERO W + WAVESHARE 2.13&quot; E-PAPER + PISUGAR LIPO</text>
+          <text x="200" y="180" textAnchor="middle" fontSize="6.5" fill="currentColor">RPI ZERO W + E-PAPER DISPLAY</text>
           <text x="200" y="195" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.7">DEEP REINFORCEMENT LEARNING FOR OPTIMAL HANDSHAKE SNIFFING</text>
         </svg>
       );
@@ -726,7 +726,7 @@ function renderBlueprint(type: SchematicType) {
           {/* OLED Screen 128x64 */}
           <rect x="220" y="50" width="120" height="70" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="230" y="70" fontSize="6" fill="currentColor">TARGET: [BSSID_SCAN]</text>
-          <text x="230" y="82" fontSize="5.5" fill="currentColor" opacity="0.7">PKTS: 1,420/s</text>
+          <text x="230" y="82" fontSize="5.5" fill="currentColor" opacity="0.7"></text>
           <text x="230" y="94" fontSize="5.5" fill="currentColor" opacity="0.7">TYPE: 0x00C0 DEAUTH</text>
           <text x="230" y="106" fontSize="5" fill="currentColor" opacity="0.5">REASON: 4 (INACTIVITY)</text>
 
@@ -753,19 +753,19 @@ function renderBlueprint(type: SchematicType) {
           <line x1="150" y1="100" x2="80" y2="60" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
           <circle cx="80" cy="60" r="18" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="80" y="62" textAnchor="middle" fontSize="5.5" fill="currentColor">ZIGBEE 3.0</text>
-          <text x="80" y="72" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">CC2652P</text>
+          <text x="80" y="72" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">ZIGBEE COORDINATOR</text>
 
           {/* MQTT Broker & ESPHome */}
           <line x1="250" y1="100" x2="320" y2="60" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
           <circle cx="320" cy="60" r="18" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="320" y="62" textAnchor="middle" fontSize="5.5" fill="currentColor">ESPHOME</text>
-          <text x="320" y="72" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">MOSQUITTO</text>
+          <text x="320" y="62" textAnchor="middle" fontSize="5.5" fill="currentColor"></text>
+          <text x="320" y="72" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6"></text>
 
           {/* Smart Sensors Bus */}
           <line x1="200" y1="130" x2="200" y2="165" stroke="currentColor" strokeWidth="1" />
           <rect x="100" y="165" width="200" height="25" fill="none" stroke="currentColor" strokeWidth="1" />
           <text x="140" y="180" textAnchor="middle" fontSize="5" fill="currentColor">PIR MOTION</text>
-          <text x="200" y="180" textAnchor="middle" fontSize="5" fill="currentColor">TEMP/HUMID BME280</text>
+          <text x="200" y="180" textAnchor="middle" fontSize="5" fill="currentColor">TEMP/HUMID SENSOR</text>
           <text x="260" y="180" textAnchor="middle" fontSize="5" fill="currentColor">POWER SHUNT</text>
 
           <text x="200" y="215" textAnchor="middle" fontSize="6.5" fill="currentColor">PRIVATE LOCAL AUTOMATION SERVER // ZERO CLOUD LEAKAGE PRIVACY ARCHITECTURE</text>
@@ -785,14 +785,14 @@ function renderBlueprint(type: SchematicType) {
           {/* USB Serial Link */}
           <line x1="170" y1="90" x2="230" y2="90" stroke="currentColor" strokeWidth="1.6" />
           <text x="200" y="82" textAnchor="middle" fontSize="5.5" fill="currentColor">USB CDC</text>
-          <text x="200" y="102" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">250k BAUD</text>
+          <text x="200" y="102" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">SERIAL LINK</text>
 
           {/* 3D Printer Motherboard */}
           <rect x="230" y="50" width="120" height="80" rx="4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="290" y="75" textAnchor="middle" fontSize="7" fill="currentColor">KLIPPER / MARLIN</text>
+          <text x="290" y="75" textAnchor="middle" fontSize="7" fill="currentColor">FDM FIRMWARE</text>
           <text x="290" y="88" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">STEPPER TIMING</text>
-          <text x="290" y="100" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">HOTEND: 215°C</text>
-          <text x="290" y="112" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">BED: 60°C</text>
+          <text x="290" y="100" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
+          <text x="290" y="112" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
 
           {/* Webcam & GPIO Safety Relay */}
           <circle cx="110" cy="165" r="16" fill="none" stroke="currentColor" strokeWidth="1.2" />
@@ -801,7 +801,7 @@ function renderBlueprint(type: SchematicType) {
 
           <rect x="230" y="150" width="120" height="30" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
           <text x="290" y="165" textAnchor="middle" fontSize="5.5" fill="currentColor">GPIO POWER RELAY</text>
-          <text x="290" y="174" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6">THERMAL RUNAWAY CUTOFF</text>
+          <text x="290" y="174" textAnchor="middle" fontSize="4.5" fill="currentColor" opacity="0.6"></text>
 
           <text x="200" y="215" textAnchor="middle" fontSize="6.5" fill="currentColor">HEADLESS PRINT FARM MANAGEMENT // REAL-TIME TELEMETRY</text>
         </svg>
@@ -824,10 +824,10 @@ function renderBlueprint(type: SchematicType) {
           <line x1="185" y1="105" x2="215" y2="105" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1 1" />
           <line x1="185" y1="120" x2="215" y2="120" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1 1" />
           <line x1="185" y1="135" x2="215" y2="135" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1 1" />
-          <text x="225" y="105" fontSize="6" fill="currentColor" opacity="0.7">1000T 0.25mm WIRE</text>
+          <text x="225" y="105" fontSize="6" fill="currentColor" opacity="0.7">HAND-WOUND SECONDARY</text>
           {/* Primary Spiral Coil */}
           <ellipse cx="200" cy="160" rx="45" ry="10" fill="none" stroke="currentColor" strokeWidth="2" />
-          <text x="200" y="190" textAnchor="middle" fontSize="6.5" fill="currentColor">RESONANT FREQ: ~320 kHz (TUNED LC TANK)</text>
+          <text x="200" y="190" textAnchor="middle" fontSize="6.5" fill="currentColor">TUNED LC RESONANT TANK</text>
         </svg>
       );
 
@@ -837,11 +837,11 @@ function renderBlueprint(type: SchematicType) {
           {/* Plating Bath Tank */}
           <rect x="80" y="65" width="240" height="110" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <line x1="80" y1="90" x2="320" y2="90" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.4" />
-          <text x="200" y="85" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">CuSO₄ + H₂SO₄ ELECTROLYTE SOLUTION</text>
+          <text x="200" y="85" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">PLATING ELECTROLYTE</text>
 
           {/* Anode: Sacrificial Copper Plate (+) */}
           <rect x="110" y="75" width="18" height="85" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="119" y="115" textAnchor="middle" fontSize="5.5" fill="currentColor" transform="rotate(-90 119 115)">COPPER ANODE (+)</text>
+          <text x="119" y="115" textAnchor="middle" fontSize="5.5" fill="currentColor" transform="rotate(-90 119 115)">ANODE (+)</text>
 
           {/* Cathode: Workpiece Target (-) */}
           <rect x="260" y="85" width="30" height="70" fill="none" stroke="currentColor" strokeWidth="1.2" />
@@ -849,14 +849,14 @@ function renderBlueprint(type: SchematicType) {
 
           {/* Ion Migration Vectors */}
           <path d="M 140,115 L 245,115" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
-          <text x="195" y="110" textAnchor="middle" fontSize="6" fill="currentColor">Cu²⁺ →</text>
+          <text x="195" y="110" textAnchor="middle" fontSize="6" fill="currentColor"></text>
           <path d="M 140,135 L 245,135" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 2" />
-          <text x="195" y="130" textAnchor="middle" fontSize="6" fill="currentColor">Cu²⁺ →</text>
+          <text x="195" y="130" textAnchor="middle" fontSize="6" fill="currentColor"></text>
 
           {/* DC Lab Power Source */}
           <rect x="160" y="25" width="80" height="35" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="200" y="42" textAnchor="middle" fontSize="6" fill="currentColor">CONSTANT CURRENT</text>
-          <text x="200" y="52" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">3.5V @ 1.8A (0.1A/cm²)</text>
+          <text x="200" y="52" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7"></text>
           <path d="M 160,40 L 119,40 L 119,75" fill="none" stroke="currentColor" strokeWidth="1" />
           <path d="M 240,40 L 275,40 L 275,85" fill="none" stroke="currentColor" strokeWidth="1" />
 
@@ -874,13 +874,13 @@ function renderBlueprint(type: SchematicType) {
 
           {/* Digital CC/CV Channel Display */}
           <rect x="80" y="70" width="110" height="55" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="135" y="90" textAnchor="middle" fontSize="9" fill="currentColor">24.00 V</text>
-          <text x="135" y="105" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.8">05.00 A</text>
-          <text x="135" y="118" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.5">120.0W [CV MODE]</text>
+          <text x="135" y="90" textAnchor="middle" fontSize="9" fill="currentColor"></text>
+          <text x="135" y="105" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.8"></text>
+          <text x="135" y="118" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.5"></text>
 
           {/* Multi-Rail Terminal Posts */}
           <circle cx="230" cy="85" r="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <text x="230" y="88" textAnchor="middle" fontSize="5" fill="currentColor">+30V</text>
+          <text x="230" y="88" textAnchor="middle" fontSize="5" fill="currentColor"></text>
           <circle cx="260" cy="85" r="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
           <text x="260" y="88" textAnchor="middle" fontSize="5" fill="currentColor">GND</text>
           <circle cx="290" cy="85" r="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -913,7 +913,7 @@ function renderBlueprint(type: SchematicType) {
           {/* Phosphor screen trace (Lissajous figure) */}
           <path d="M 235,120 Q 260,85 285,120 T 235,120 Q 260,155 285,120" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <text x="260" y="178" textAnchor="middle" fontSize="6" fill="currentColor">LISSAJOUS PHOSPHOR TRACE</text>
-          <text x="200" y="210" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">CRT BEAM DEFLECTION DRIVEN BY DUAL CLASS-AB AUDIO AMPLIFIERS</text>
+          <text x="200" y="210" textAnchor="middle" fontSize="6.5" fill="currentColor" opacity="0.8">CRT BEAM DEFLECTION - CUSTOM X-Y DRIVE</text>
         </svg>
       );
 
@@ -922,7 +922,7 @@ function renderBlueprint(type: SchematicType) {
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
           {/* Video Stream Input */}
           <rect x="40" y="65" width="60" height="45" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="70" y="85" textAnchor="middle" fontSize="6" fill="currentColor">1080p RTSP</text>
+          <text x="70" y="85" textAnchor="middle" fontSize="6" fill="currentColor">CAMERA STREAM</text>
           <text x="70" y="95" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">VIDEO FRAME</text>
 
           {/* Arrow */}
@@ -999,7 +999,7 @@ function renderBlueprint(type: SchematicType) {
           <line x1="227" y1="125" x2="280" y2="120" stroke="currentColor" strokeWidth="1.5" />
 
           <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">NEUROEVOLUTION OF AUGMENTING TOPOLOGIES // AUTONOMOUS ICY TOWER AGENT</text>
-          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">FITNESS = HEIGHT * 10 + COMBO_STREAK² // GENETIC TOPOLOGY MUTATION</text>
+          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">NEUROEVOLVED GAME-PLAY AGENT</text>
         </svg>
       );
 
@@ -1082,30 +1082,30 @@ function renderBlueprint(type: SchematicType) {
           <rect x="40" y="55" width="85" height="95" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="82" y="75" textAnchor="middle" fontSize="6.5" fill="currentColor">WORKSHOP UI</text>
           <text x="82" y="90" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">NEXT.JS / REACT</text>
-          <text x="82" y="103" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">VIN BARCODE SCAN</text>
-          <text x="82" y="116" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">JOB CARDS QUEUE</text>
-          <text x="82" y="129" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">TIME TRACKING</text>
+          <text x="82" y="103" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
+          <text x="82" y="116" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">REPAIR ORDERS</text>
+          <text x="82" y="129" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
 
           {/* REST API & Business Logic Middleware */}
           <line x1="125" y1="102" x2="160" y2="102" stroke="currentColor" strokeWidth="1" />
           <rect x="160" y="55" width="90" height="95" rx="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
           <text x="205" y="75" textAnchor="middle" fontSize="6.5" fill="currentColor">CORE SERVICES</text>
           <text x="205" y="90" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">WORK ORDER MGR</text>
-          <text x="205" y="103" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">INVENTORY SYNC</text>
-          <text x="205" y="116" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">INVOICING ENGINE</text>
+          <text x="205" y="103" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7"></text>
+          <text x="205" y="116" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.7">ERP MODULES</text>
           <text x="205" y="129" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.5">WHATSAPP NOTIFY</text>
 
           {/* Relational Database Schema */}
           <line x1="250" y1="102" x2="285" y2="102" stroke="currentColor" strokeWidth="1" />
           <rect x="285" y="55" width="85" height="95" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="327" y="75" textAnchor="middle" fontSize="6.5" fill="currentColor">POSTGRESQL</text>
-          <text x="327" y="90" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">CUSTOMERS_TBL</text>
-          <text x="327" y="103" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">VEHICLES_TBL</text>
-          <text x="327" y="116" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">PARTS_INVENTORY</text>
+          <text x="327" y="75" textAnchor="middle" fontSize="6.5" fill="currentColor"></text>
+          <text x="327" y="90" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">WORKSHOP DATA</text>
+          <text x="327" y="103" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
+          <text x="327" y="116" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6"></text>
           <text x="327" y="129" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">AUDIT_LOG_TBL</text>
 
           <text x="200" y="195" textAnchor="middle" fontSize="6.5" fill="currentColor">TIR-ERP: SPECIALIZED AUTOMOTIVE REPAIR ENTERPRISE PLATFORM</text>
-          <text x="200" y="210" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">MULTI-TIER ARCHITECTURE // END-TO-END TELEMETRY &amp; REPAIR LIFECYCLE</text>
+          <text x="200" y="210" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ERP CONCEPT - TIRE &amp; AUTO REPAIR WORKFLOWS</text>
         </svg>
       );
 
@@ -1114,10 +1114,10 @@ function renderBlueprint(type: SchematicType) {
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
           {/* Base Plate */}
           <rect x="120" y="190" width="120" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="180" y="216" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">BASE (EXCLUDED FROM MEASUREMENT)</text>
+          <text x="180" y="216" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6">BASE</text>
           {/* Shoulder Servo */}
           <rect x="152" y="166" width="56" height="24" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <text x="180" y="181" textAnchor="middle" fontSize="6" fill="currentColor">SERVO_S1 2G</text>
+          <text x="180" y="181" textAnchor="middle" fontSize="6" fill="currentColor">SERVO_S1</text>
           {/* Upper Arm Link */}
           <line x1="180" y1="166" x2="216" y2="110" stroke="currentColor" strokeWidth="1.6" />
           <line x1="186" y1="168" x2="222" y2="112" stroke="currentColor" strokeWidth="1" opacity="0.5" />
@@ -1141,8 +1141,8 @@ function renderBlueprint(type: SchematicType) {
           {/* Joint Rotation Arcs */}
           <path d="M 196 150 A 30 30 0 0 1 210 166" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.6" />
           <path d="M 232 96 A 18 18 0 0 1 240 114" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.6" />
-          <text x="200" y="30" textAnchor="middle" fontSize="6.5" fill="currentColor">MICRO-ARTICULATED ROBOT ARM // RECORD-CLASS MINIATURIZATION</text>
-          <text x="200" y="42" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">2G SERVO DRIVE // RESIN PRINT // CURRENT RECORD 39.25MM</text>
+          <text x="200" y="30" textAnchor="middle" fontSize="6.5" fill="currentColor">CONCEPT SKETCH - TARGET DESIGN (NOT BUILT)</text>
+          <text x="200" y="42" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">CURRENT RECORD: 39.25MM (GWR, OCT 2026)</text>
         </svg>
       );
 
