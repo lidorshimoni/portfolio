@@ -646,7 +646,7 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/orig-44.jpg", caption: "FIELD DAY - 35" },
       { src: "/assets/projects/sys_15/orig-46.jpg", caption: "FIELD DAY - 36" },
       { src: "/assets/projects/sys_15/orig-76.jpg", caption: "FIELD DAY - 37" },
-      { src: "/assets/projects/sys_15/orig-77.jpg", caption: "FIELD DAY - 38" },,,
+      { src: "/assets/projects/sys_15/orig-77.jpg", caption: "FIELD DAY - 38" },
       { src: "/assets/projects/sys_15/orig-81.jpg", caption: "FIELD DAY - 41" },
       { src: "/assets/projects/sys_15/orig-82.jpg", caption: "FIELD DAY - 42" },
       { src: "/assets/projects/sys_15/orig-83.jpg", caption: "FIELD DAY - 43" },
