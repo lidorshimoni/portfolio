@@ -1647,7 +1647,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_44/orig-116.jpg", caption: "CUT FOAM WING CORE - 03" },
       { src: "/assets/projects/sys_44/orig-123.jpg", caption: "CUT FOAM WING CORE - 04" },
       { src: "/assets/projects/sys_44/orig-130.jpg", caption: "CUT FOAM WING CORE - 05" },
-      { src: "/assets/projects/sys_44/orig-131.jpg", caption: "CUT FOAM WING CORE - 06" }
+      { src: "/assets/projects/sys_44/orig-131.jpg", caption: "CUT FOAM WING CORE - 06" },
+      { src: "/assets/projects/sys_44/orig-109.jpg", caption: "FOAM BLOCK PLANE SKIDS - HOT-WIRE CUT" }
     ]
   },
   {
@@ -1710,7 +1711,7 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_46/orig-329.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 02" },
       { src: "/assets/projects/sys_46/orig-330.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 03" }
     ]
-  }
+  },
   {
     id: "SYS_47",
     title: "F-15 FOAM BOARD RC AIRPLANE",
@@ -1743,7 +1744,77 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_47/orig-254.jpg", caption: "F-15 FOAM BOARD PLANE ON A CAR" },
       { src: "/assets/projects/sys_47/orig-359.jpg", caption: "F-15 FOAM BOARD PLANE HELD UP AT THE FIELD" }
     ]
+  },
+  {
+    id: "SYS_48",
+    title: "SPITFIRE FOAM BOARD PLANE",
+    subtitle: "FOAM BOARD PLANE PROJECT",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "FOAM BOARD", "SPITFIRE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Foamboard plane project - Spitfire.",
+    detailedDescription: "Foamboard Spitfire plane project, shown as foam board sheets prepared for the build.",
+    technicalSpecs: [
+      { label: "Model", value: "Spitfire" },
+      { label: "Airframe", value: "Foam board" }
+    ],
+    highlights: [
+      "Foam board sheets for the Spitfire build."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_48/orig-104.jpg", caption: "FOAM BOARD SHEETS FOR THE SPITFIRE BUILD" }
+    ]
+  },
+  {
+    id: "SYS_49",
+    title: "BOUGHT RC PLANE 185CM",
+    subtitle: "BOUGHT PLANE - 185CM WINGSPAN",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Bought RC plane with a 185cm wingspan.",
+    detailedDescription: "Bought RC plane with a 185cm wingspan, shown as parts during assembly.",
+    technicalSpecs: [
+      { label: "Wingspan", value: "185cm" }
+    ],
+    highlights: [
+      "Assembly parts of the 185cm plane."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_49/orig-110.jpg", caption: "185CM PLANE - PARTS - 01" },
+      { src: "/assets/projects/sys_49/orig-132.jpg", caption: "185CM PLANE - PARTS - 02" }
+    ]
+  },
+  {
+    id: "SYS_50",
+    title: "EACHINE MIRAGE E500 VTOL",
+    subtitle: "BOUGHT VTOL PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "VTOL"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Bought VTOL plane - Eachine Mirage E500.",
+    detailedDescription: "Bought Eachine Mirage E500 VTOL plane, shown during assembly on a cutting mat.",
+    technicalSpecs: [
+      { label: "Model", value: "Eachine Mirage E500" },
+      { label: "Type", value: "VTOL" }
+    ],
+    highlights: [
+      "Assembly video of the Eachine Mirage E500."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_50/video-138.jpg", video: "/assets/projects/sys_50/video-138.mp4", caption: "VIDEO - EACHINE MIRAGE E500 ASSEMBLY" }
+    ]
   }
 ];
+
 
 
