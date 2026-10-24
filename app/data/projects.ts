@@ -18,6 +18,7 @@ export interface ProjectSpec {
 export type ProjectCategory = 
   | "ALL"
   | "HARDWARE & FABRICATION"
+  | "TOOLS I BUILT"
   | "ROBOTICS & AEROSPACE"
   | "RF, EMBEDDED & SECURITY"
   | "SOFTWARE & SYSTEMS";
@@ -84,6 +85,7 @@ export interface Project {
 export const CATEGORIES: ProjectCategory[] = [
   "ALL",
   "HARDWARE & FABRICATION",
+  "TOOLS I BUILT",
   "ROBOTICS & AEROSPACE",
   "RF, EMBEDDED & SECURITY",
   "SOFTWARE & SYSTEMS"
@@ -168,7 +170,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_02",
     title: "BENCHTOP CT SCANNER",
     subtitle: "HARD BREMSSTRAHLUNG RADIOGRAPHY & COMPUTED TOMOGRAPHY",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["HIGH-VOLTAGE", "BREMSSTRAHLUNG", "RADON-TRANSFORM", "ARDUINO", "OPENCV", "SCINTILLATOR"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
@@ -200,7 +202,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_03",
     title: "DIFFUSION CLOUD CHAMBER",
     subtitle: "THERMOELECTRIC PARTICLE DETECTOR WITH ELECTROSTATIC SWEEP",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["PELTIER-STACK", "HIGH-VOLTAGE", "RADIATION-PHYSICS", "THERMODYNAMICS", "ISOPROPYL"],
     year: "2023",
     status: "OPERATIONAL",
@@ -228,7 +230,8 @@ export const PROJECTS: Project[] = [
     ],
     images: [
       { src: "/assets/projects/sys_03/img72.jpg", caption: "TEC1-12706 PELTIER STACK - COLD STAGE ASSEMBLY" },
-      { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" }
+      { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" },
+      { src: "/assets/projects/sys_03/orig-159.jpg", caption: "PELTIER THERMOELECTRIC MODULES" }
     ]
   },
   {
@@ -389,7 +392,11 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_09/img73.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 01" },
       { src: "/assets/projects/sys_09/img75.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 02" },
-      { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" }
+      { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" },
+      { src: "/assets/projects/sys_09/orig-183.jpg", caption: "LICHTENBERG BURNS IN WOOD - PANEL" },
+      { src: "/assets/projects/sys_09/video-185.jpg", video: "/assets/projects/sys_09/video-185.mp4", caption: "VIDEO - HIGH-VOLTAGE WOOD BURNING" },
+      { src: "/assets/projects/sys_09/orig-187.jpg", caption: "MICROWAVE OVEN FOR THE HV RIG" },
+      { src: "/assets/projects/sys_09/orig-198.jpg", caption: "LICHTENBERG BURNS IN WOOD - OUTDOORS" }
     ]
   },
   {
@@ -426,7 +433,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_10/orig-291.jpg", caption: "3D PRINTER - 02" },
       { src: "/assets/projects/sys_10/orig-321.jpg", caption: "3D PRINTER - 03" },
       { src: "/assets/projects/sys_10/orig-334.jpg", caption: "3D PRINTER - 04" },
-      { src: "/assets/projects/sys_10/video-310.jpg", video: "/assets/projects/sys_10/video-310.mp4", caption: "VIDEO - 3D PRINTER RUNNING" }
+      { src: "/assets/projects/sys_10/video-310.jpg", video: "/assets/projects/sys_10/video-310.mp4", caption: "VIDEO - 3D PRINTER RUNNING" },
+      { src: "/assets/projects/sys_10/orig-280.jpg", caption: "FIRST PRINTER BUILD - ANET A8, THE HOUSE BURNER" }
     ]
   },
   {
@@ -753,7 +761,6 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/orig-92.jpg", caption: "FPV QUAD - 02" },
       { src: "/assets/projects/sys_17/orig-97.jpg", caption: "FPV QUAD - 03" },
       { src: "/assets/projects/sys_17/orig-99.jpg", caption: "FPV QUAD - 04" },
-      { src: "/assets/projects/sys_17/orig-100.jpg", caption: "FPV QUAD - 05" },
       { src: "/assets/projects/sys_17/orig-119.jpg", caption: "FPV QUAD - 06" },
       { src: "/assets/projects/sys_17/orig-125.jpg", caption: "FPV QUAD - 07" },
       { src: "/assets/projects/sys_17/orig-134.jpg", caption: "FPV QUAD - 09" },
@@ -799,7 +806,11 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/video-300.jpg", video: "/assets/projects/sys_17/video-300.mp4", caption: "VIDEO - QUAD CLOSE-UP" },
       { src: "/assets/projects/sys_17/video-336.jpg", video: "/assets/projects/sys_17/video-336.mp4", caption: "VIDEO - PARK PATH" },
       { src: "/assets/projects/sys_17/video-337.jpg", video: "/assets/projects/sys_17/video-337.mp4", caption: "VIDEO - PARK PATH" },
-      { src: "/assets/projects/sys_17/video-128.jpg", video: "/assets/projects/sys_17/video-128.mp4", caption: "VIDEO - QUAD PARTS ON PAVEMENT" }
+      { src: "/assets/projects/sys_17/video-128.jpg", video: "/assets/projects/sys_17/video-128.mp4", caption: "VIDEO - QUAD PARTS ON PAVEMENT" },
+      { src: "/assets/projects/sys_17/orig-118.jpg", caption: "3D-PRINTED QUAD FRAME WITH ELECTRONICS" },
+      { src: "/assets/projects/sys_17/orig-133.jpg", caption: "QUAD WIRING HARNESS AND MOTORS" },
+      { src: "/assets/projects/sys_17/orig-316.jpg", caption: "BRUSHLESS MOTOR AND BUILD ELECTRONICS" },
+      { src: "/assets/projects/sys_17/orig-346.jpg", caption: "WIRES PREPARED FOR THE BUILD" }
     ]
   },
   {
@@ -831,7 +842,9 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" }
+      { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" },
+      { src: "/assets/projects/sys_18/orig-100.jpg", caption: "HEXACOPTER ON GRASS" },
+      { src: "/assets/projects/sys_18/video-153.jpg", video: "/assets/projects/sys_18/video-153.mp4", caption: "VIDEO - HEXACOPTER BUILD ON THE BENCH" }
     ]
   },
   {
@@ -878,7 +891,10 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_19/orig-224.jpg", caption: "FLYSKY TRANSMITTER - 07" },
       { src: "/assets/projects/sys_19/orig-225.jpg", caption: "FLYSKY TRANSMITTER - 08" },
       { src: "/assets/projects/sys_19/orig-226.jpg", caption: "FLYSKY TRANSMITTER - 09" },
-      { src: "/assets/projects/sys_19/orig-227.jpg", caption: "FLYSKY TRANSMITTER - 10" }
+      { src: "/assets/projects/sys_19/orig-227.jpg", caption: "FLYSKY TRANSMITTER - 10" },
+      { src: "/assets/projects/sys_19/orig-154.jpg", caption: "FLYSKY FS-IA6B RECEIVER" },
+      { src: "/assets/projects/sys_19/video-155.jpg", video: "/assets/projects/sys_19/video-155.mp4", caption: "VIDEO - FLYSKY TRANSMITTER OPENED" },
+      { src: "/assets/projects/sys_19/video-157.jpg", video: "/assets/projects/sys_19/video-157.mp4", caption: "VIDEO - FLYSKY TRANSMITTER AND RECEIVER BINDING" }
     ]
   },
   {
@@ -1066,7 +1082,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_26",
     title: "CUSTOM MULTI-RAIL BENCH LAB PSU",
     subtitle: "REGULATED HIGH-PRECISION CC/CV LABORATORY POWER SUPPLY",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["BENCHTOP-PSU", "CC-CV", "LINEAR-REGULATOR", "BUCK-BOOST", "LAB-INSTRUMENT"],
     year: "2022",
     status: "OPERATIONAL",
@@ -1404,7 +1420,12 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_36/orig-338.jpg", caption: "WD EXTERNAL DRIVE - 338" },
       { src: "/assets/projects/sys_36/orig-339.jpg", caption: "HDD PCB - 339" },
       { src: "/assets/projects/sys_36/orig-344.jpg", caption: "HDD PCB - 344" },
-      { src: "/assets/projects/sys_36/orig-345.jpg", caption: "HDD PCB - 345" }
+      { src: "/assets/projects/sys_36/orig-345.jpg", caption: "HDD PCB - 345" },
+      { src: "/assets/projects/sys_36/orig-347.jpg", caption: "HDD PCB REPAIR - SOLDERED WIRES" },
+      { src: "/assets/projects/sys_36/orig-340.jpg", caption: "HDD PCB - 02" },
+      { src: "/assets/projects/sys_36/orig-341.jpg", caption: "HDD PCB - 03" },
+      { src: "/assets/projects/sys_36/orig-342.jpg", caption: "HDD PCB - 04" },
+      { src: "/assets/projects/sys_36/orig-343.jpg", caption: "HDD PCB - 05" }
     ]
   },
   {
@@ -1813,8 +1834,82 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_50/video-138.jpg", video: "/assets/projects/sys_50/video-138.mp4", caption: "VIDEO - EACHINE MIRAGE E500 ASSEMBLY" }
     ]
+  },
+  {
+    id: "SYS_51",
+    title: "ELECTROLYTIC RUST REMOVAL",
+    subtitle: "RUST REMOVAL BY ELECTROLYSIS",
+    category: "HARDWARE & FABRICATION",
+    tags: ["ELECTROLYSIS", "RESTORATION"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Rust removal by electrolysis.",
+    detailedDescription: "Rust removal by electrolysis, shown with the electrolysis container and wiring.",
+    technicalSpecs: [
+      { label: "Process", value: "Electrolysis" }
+    ],
+    highlights: [
+      "Electrolysis container and wiring for rust removal."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_51/orig-158.jpg", caption: "ELECTROLYSIS RUST-REMOVAL SETUP" }
+    ]
+  },
+  {
+    id: "SYS_52",
+    title: "DIY LAB BENCH POWER SUPPLY",
+    subtitle: "EARLY BENCH PSU BUILDS",
+    category: "TOOLS I BUILT",
+    tags: ["POWER", "PSU"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Early attempts at building a custom lab bench power supply.",
+    detailedDescription: "Childhood attempts (8th grade) to build a custom lab bench power supply: a portable unit delivering up to 60V 5A, and a fixed-voltage supply converted from a computer PSU.",
+    technicalSpecs: [
+      { label: "Portable Unit", value: "Up to 60V / 5A" },
+      { label: "Second Unit", value: "Converted computer PSU, fixed voltage" }
+    ],
+    highlights: [
+      "Portable 60V 5A supply built in 8th grade.",
+      "Fixed supply converted from a computer PSU."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_52/orig-235.jpg", caption: "PORTABLE 60V 5A PSU BUILD - 01" },
+      { src: "/assets/projects/sys_52/orig-236.jpg", caption: "PORTABLE 60V 5A PSU BUILD - 02" },
+      { src: "/assets/projects/sys_52/orig-237.jpg", caption: "CONVERTED COMPUTER PSU - FIXED VOLTAGE" }
+    ]
+  },
+  {
+    id: "SYS_53",
+    title: "DSO138 HANDHELD OSCILLOSCOPE",
+    subtitle: "DIY KIT BUILD",
+    category: "TOOLS I BUILT",
+    tags: ["OSCILLOSCOPE", "DIY"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "DIY build of a DSO138 handheld oscilloscope.",
+    detailedDescription: "DIY project to build a DSO138 handheld oscilloscope, which later became a bench tool.",
+    technicalSpecs: [
+      { label: "Model", value: "DSO138" }
+    ],
+    highlights: [
+      "Handheld DSO138 scope assembled and running."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_53/video-288.jpg", video: "/assets/projects/sys_53/video-288.mp4", caption: "VIDEO - DSO138 BOOT AND WAVEFORM" },
+      { src: "/assets/projects/sys_53/video-289.jpg", video: "/assets/projects/sys_53/video-289.mp4", caption: "VIDEO - DSO138 IN HAND" }
+    ]
   }
 ];
+
+
+
 
 
 
