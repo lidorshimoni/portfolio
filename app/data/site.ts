@@ -10,15 +10,15 @@ export const SITE = {
   domain: "https://lidorshimoni.com",
 
   // Public positioning. Kept generic on purpose; adjust freely.
-  headline: "Cybersecurity & AI | Hardware & Software Builder",
-  roles: ["AI ADOPTION LEAD", "PROJECT LEAD"],
+  headline: "R&D Team Lead | Cybersecurity & AI",
+  roles: ["R&D TEAM LEAD", "PROJECT LEAD", "AI ADOPTION LEAD"],
   domains: "HARDWARE • RF • ROBOTICS • SOFTWARE",
 
-  metaTitle: "Lidor Shimoni | Cybersecurity & AI",
+  metaTitle: "Lidor Shimoni | R&D Team Lead | Cybersecurity & AI",
   metaDescription:
-    "Working in cybersecurity and AI. " +
+    "R&D Team Lead working in cybersecurity and AI. Project Lead and AI Adoption Lead. " +
     "Builder of 30+ documented hardware and software systems, from micro-robotics " +
-    "(Tiny Titan humanoid, MicroArm-35 world-record application) to a self-trained autonomous robot arm.",
+    "(Tiny Titan humanoid, MicroArm-35 world-record attempt) to agentic AI infrastructure.",
 
   location: "Kiryat Gat, Israel",
   languages: ["Hebrew", "English"],
@@ -72,12 +72,12 @@ export const TIMELINE: TimelineItem[] = [
     role: "R&D TEAM LEAD",
     org: "ENTERPRISE R&D ORGANIZATION",
     period: "AUG 2024 - JUN 2026",
-    desc: "Led an engineering team. Scaled organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
+    desc: "Led an engineering R&D team.",
   },
   {
     role: "ROBOTICS DEVELOPER",
     org: "ROBOTICAN LTD.",
-    period: "2020 - 2021",
+    period: "JUL 2020 - MAR 2021",
     desc: "Real-time robotic control and perception, computer vision and ML, ROS.",
   },
 ];
