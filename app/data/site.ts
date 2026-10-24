@@ -16,9 +16,7 @@ export const SITE = {
 
   metaTitle: "Lidor Shimoni | R&D Team Lead | Cybersecurity & AI",
   metaDescription:
-    "R&D Team Lead working in cybersecurity and AI. Project Lead and AI Adoption Lead. " +
-    "Builder of 30+ documented hardware and software systems, from micro-robotics " +
-    "(Tiny Titan humanoid, MicroArm-35 world-record attempt) to agentic AI infrastructure.",
+    "Lidor Shimoni's portfolio of hardware, software and robotics projects, including the Tiny Titan humanoid, a MicroArm-35 Guinness World Record application, and a robot arm trained for autonomous pick-and-place.",
 
   location: "Kiryat Gat, Israel",
   languages: ["Hebrew", "English"],

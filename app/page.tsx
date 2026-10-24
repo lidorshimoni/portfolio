@@ -321,7 +321,7 @@ export default function Home() {
               animate={{ opacity: 0.9, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Documenting the physical and digital engineering works of Lidor Shimoni. From a 95mm humanoid robot and a benchtop CT scanner to cloud-chamber particle tracks and a self-trained autonomous robot arm.
+              Documenting the physical and digital engineering works of Lidor Shimoni. From a 95mm humanoid robot and a benchtop CT scanner to cloud-chamber particle tracks and a robot arm trained for autonomous pick-and-place.
             </motion.p>
 
             {/* Quick Metrics Bar */}
