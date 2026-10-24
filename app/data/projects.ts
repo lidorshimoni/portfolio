@@ -512,7 +512,9 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_14/img53.jpg", caption: "GREY RC PLANE - COMPLETE AIRFRAME, TOP" },
       { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & LANDING GEAR - FRONT DETAIL" },
       { src: "/assets/projects/sys_14/img56.jpg", caption: "OVERHEAD - WING & TAIL PLANFORM" },
-      { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" }
+      { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" },
+      { src: "/assets/projects/sys_14/orig-29.jpg", caption: "GREY RC PLANE - NOSE & LANDING GEAR" },
+      { src: "/assets/projects/sys_14/orig-30.jpg", caption: "GREY RC PLANE - FULL VIEW ON GRASS" }
     ]
   },
   {
@@ -545,7 +547,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/orig-15.jpg", caption: "ORANGE FLYING WING - VIEW 3" },
       { src: "/assets/projects/sys_15/orig-16.jpg", caption: "ORANGE FLYING WING - VIEW 4" },
       { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" },
-      { src: "/assets/projects/sys_15/orig-09.jpg", caption: "ORANGE FLYING WING - HANDLED OUTDOORS" }
+      { src: "/assets/projects/sys_15/orig-09.jpg", caption: "ORANGE FLYING WING - HANDLED OUTDOORS" },
+      { src: "/assets/projects/sys_15/orig-05.jpg", caption: "WHITE FLYING WING - HELD OUTDOORS" }
     ]
   },
   {
@@ -1432,7 +1435,8 @@ export const PROJECTS: Project[] = [
     links: [],
     images: [
       { src: "/assets/projects/sys_45/orig-08.jpg", caption: "FOAM BOARD AIRFRAME - ASSEMBLY" },
-      { src: "/assets/projects/sys_45/orig-11.jpg", caption: "FOAM BOARD PLANE - ASSEMBLED" }
+      { src: "/assets/projects/sys_45/orig-11.jpg", caption: "FOAM BOARD PLANE - ASSEMBLED" },
+      { src: "/assets/projects/sys_45/orig-33.jpg", caption: "WHITE FOAM JET WITH NAVY STRIPES, HAND-HELD" }
     ]
   },
   {
