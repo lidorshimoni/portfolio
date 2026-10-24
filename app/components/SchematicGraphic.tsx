@@ -1016,7 +1016,7 @@ function renderBlueprint(type: SchematicType) {
           {/* Grad-CAM Heatmap Cloud (Right Lung Infiltrate) */}
           <ellipse cx="85" cy="120" rx="15" ry="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 2" />
           <text x="85" y="122" textAnchor="middle" fontSize="5" fill="currentColor">OPACITY</text>
-          <text x="110" y="172" textAnchor="middle" fontSize="5.5" fill="currentColor">DICOM 512x512</text>
+          <text x="110" y="172" textAnchor="middle" fontSize="5.5" fill="currentColor">CHEST X-RAY</text>
 
           {/* Arrow */}
           <line x1="175" y1="115" x2="205" y2="115" stroke="currentColor" strokeWidth="1" />
@@ -1024,10 +1024,10 @@ function renderBlueprint(type: SchematicType) {
           {/* DenseNet-121 Feature Extractor */}
           <rect x="205" y="60" width="75" height="110" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <text x="242" y="80" textAnchor="middle" fontSize="6.5" fill="currentColor">VGG16 (TRANSFER LEARNING)</text>
-          <text x="242" y="95" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">DENSE BLOCKS 1-4</text>
-          <text x="242" y="108" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">TRANSITION LAYERS</text>
+          <text x="242" y="95" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">VGG16 BASE (FROZEN)</text>
+          <text x="242" y="108" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">+ TWO DENSE LAYERS</text>
           <text x="242" y="121" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">GLOBAL AVG POOL</text>
-          <text x="242" y="134" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">GRAD-CAM ACTIVATION</text>
+          <text x="242" y="134" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">SOFTMAX OUTPUT</text>
 
           {/* Classification Probabilities */}
           <rect x="295" y="65" width="80" height="100" fill="none" stroke="currentColor" strokeWidth="1.2" />
