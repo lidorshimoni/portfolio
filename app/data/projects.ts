@@ -134,24 +134,19 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_02",
     title: "BENCHTOP CT SCANNER",
-    subtitle: "HARD BREMSSTRAHLUNG RADIOGRAPHY & COMPUTED TOMOGRAPHY",
+    subtitle: "EXPERIMENTAL IMAGING PROJECT",
     category: "HARDWARE & FABRICATION",
-    tags: ["HIGH-VOLTAGE", "X-RAY", "TOMOGRAPHY", "PYTHON"],
+    tags: ["X-RAY", "TOMOGRAPHY"],
     year: "2023",
-    status: "SYSTEM_OPERATIONAL",
+    status: "PROJECT",
     featured: true,
-    shortDescription: "Benchtop computed tomography (CT) scanner: a salvaged CRT television tube as an X-ray source, a rotating specimen stage, camera capture, and Python reconstruction of projections into tomographic slices.",
-    detailedDescription: "Built a functional benchtop CT scanner from salvaged high-voltage electronics. A CRT television tube serves as the X-ray source, driven by a high-voltage supply built around a flyback transformer. The X-rays are converted to visible light on a scintillator screen and captured by camera while a motorized stage rotates the specimen; the captured projections are reconstructed into cross-sectional slices in Python.",
+    shortDescription: "A benchtop computed tomography (CT) scanner project.",
+    detailedDescription: "A benchtop CT scanner project. Detailed build documentation has not been published yet.",
     technicalSpecs: [
-      { label: "Radiation Source", value: "CRT Vacuum Tube" },
-      { label: "High-Voltage Supply", value: "Flyback-Transformer Based" },
-      { label: "Motion", value: "Motorized Rotating Specimen Stage" },
-      { label: "Reconstruction", value: "Python" }
+      { label: "Type", value: "Benchtop CT Scanner" }
     ],
     highlights: [
-      "X-ray source built from a salvaged CRT tube.",
-      "Rotating-stage projection capture.",
-      "Software reconstruction of interior cross-sections."
+      "Experimental imaging hardware project."
     ],
     schematicType: "ct-scanner",
         links: [
@@ -189,22 +184,20 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_05",
-    title: "REWOUND MOT SPOT WELDER",
-    subtitle: "REWOUND MICROWAVE-TRANSFORMER BATTERY TAB WELDER",
+    title: "MOT SPOT WELDER",
+    subtitle: "MICROWAVE-TRANSFORMER BATTERY TAB WELDER",
     category: "HARDWARE & FABRICATION",
-    tags: ["HIGH-CURRENT", "TRANSFORMER-REWINDING", "18650-PACKS"],
+    tags: ["HIGH-CURRENT", "SPOT-WELDING"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Battery tab spot welder built from rewound microwave oven transformers, for assembling lithium-ion battery packs.",
-    detailedDescription: "Built a high-current spot welder for assembling 18650 lithium-ion battery packs. Two microwave oven transformers were rewound with heavy-gauge copper cable as high-current secondaries, with timed pulse control for clean nickel-tab welds.",
+    shortDescription: "Battery tab spot welder built around a salvaged microwave oven transformer.",
+    detailedDescription: "Built a battery tab spot welder around a microwave oven transformer.",
     technicalSpecs: [
-      { label: "Core", value: "2x Rewound Microwave Oven Transformers" },
-      { label: "Secondary", value: "Heavy-Gauge Copper Cable" },
-      { label: "Use", value: "Nickel Tab Welding for 18650 Packs" }
+      { label: "Core", value: "Salvaged Microwave Oven Transformer" },
+      { label: "Use", value: "Battery Tab Welding" }
     ],
     highlights: [
-      "Rewound salvaged transformers for high-current output.",
-      "Fabricated custom Li-ion battery packs."
+      "Built around a salvaged microwave oven transformer."
     ],
     schematicType: "spot-welder",
         links: [
@@ -554,8 +547,8 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
         images: [
-      { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM 5-INCH FPV FREESTYLE QUAD - CARBON FRAME" },
-      { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED 3-INCH FPV, TOP VIEW" },
+      { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM FPV FREESTYLE QUAD - CARBON FRAME" },
+      { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED FPV QUAD, TOP VIEW" },
       { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
       { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" }
     ]
