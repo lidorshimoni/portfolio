@@ -231,7 +231,8 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_03/img72.jpg", caption: "TEC1-12706 PELTIER STACK - COLD STAGE ASSEMBLY" },
       { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" },
-      { src: "/assets/projects/sys_03/orig-159.jpg", caption: "PELTIER THERMOELECTRIC MODULES" }
+      { src: "/assets/projects/sys_03/orig-159.jpg", caption: "PELTIER THERMOELECTRIC MODULES" },
+      { src: "/assets/projects/sys_03/orig-241.jpg", caption: "DRIVER IN CLEAR BOWL WITH ELECTRONICS" }
     ]
   },
   {
@@ -468,7 +469,8 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "/assets/projects/sys_11/video-cnc-1.jpg", video: "/assets/projects/sys_11/video-cnc-1.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (1)" },
       { src: "/assets/projects/sys_11/video-cnc-2.jpg", video: "/assets/projects/sys_11/video-cnc-2.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (2)" },
-      { src: "/assets/projects/sys_11/orig-93.jpg", caption: "LASER ENGRAVING ON CLEAR SHEET - 093" }
+      { src: "/assets/projects/sys_11/orig-93.jpg", caption: "LASER ENGRAVING ON CLEAR SHEET - 093" },
+      { src: "/assets/projects/sys_11/video-309.jpg", video: "/assets/projects/sys_11/video-309.mp4", caption: "VIDEO - 3018 CNC LASER RUNNING" }
     ]
   },
   {
@@ -537,7 +539,9 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_13/orig-333.jpg", caption: "BLACK 3D-PRINTED AIRFRAME PARTS ON BED - 03" },
       { src: "/assets/projects/sys_13/orig-55.jpg", caption: "DARK PLANE HELD OVERHEAD - 055" },
       { src: "/assets/projects/sys_13/orig-60.jpg", caption: "DARK PLANE HELD OVERHEAD - 060" },
-      { src: "/assets/projects/sys_13/orig-374.jpg", caption: "DARK PLANE HELD OVERHEAD - 374" }
+      { src: "/assets/projects/sys_13/orig-374.jpg", caption: "DARK PLANE HELD OVERHEAD - 374" },
+      { src: "/assets/projects/sys_13/orig-290.jpg", caption: "3D-PRINTED PLANE PARTS - 01" },
+      { src: "/assets/projects/sys_13/orig-375.jpg", caption: "3D-PRINTED PLANE PARTS - 02" }
     ]
   },
   {
@@ -1075,7 +1079,8 @@ export const PROJECTS: Project[] = [
     ],
     images: [
       { src: "/assets/projects/sys_25/img103.jpg", caption: "NICKEL ELECTROPLATING BATH IN PROGRESS" },
-      { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" }
+      { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" },
+      { src: "/assets/projects/sys_25/orig-297.jpg", caption: "NICKEL PLATING BATH AND WIRING" }
     ]
   },
   {
@@ -1786,7 +1791,8 @@ export const PROJECTS: Project[] = [
     schematicType: "generic",
     links: [],
     images: [
-      { src: "/assets/projects/sys_48/orig-104.jpg", caption: "FOAM BOARD SHEETS FOR THE SPITFIRE BUILD" }
+      { src: "/assets/projects/sys_48/orig-104.jpg", caption: "FOAM BOARD SHEETS FOR THE SPITFIRE BUILD" },
+      { src: "/assets/projects/sys_48/orig-68.jpg", caption: "SPITFIRE MODEL HELD UP" }
     ]
   },
   {
@@ -1905,8 +1911,31 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_53/video-288.jpg", video: "/assets/projects/sys_53/video-288.mp4", caption: "VIDEO - DSO138 BOOT AND WAVEFORM" },
       { src: "/assets/projects/sys_53/video-289.jpg", video: "/assets/projects/sys_53/video-289.mp4", caption: "VIDEO - DSO138 IN HAND" }
     ]
+  },
+  {
+    id: "SYS_54",
+    title: "OPEN-SOURCE SDR HANDHELD",
+    subtitle: "PORTABLE SDR TRANSCEIVER",
+    category: "RF, EMBEDDED & SECURITY",
+    tags: ["SDR", "RF", "SECURITY"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Open-source SDR handheld for replay attacks and satellite work.",
+    detailedDescription: "Open-source SDR handheld used for replay attacks, communicating with NOAA satellites, and similar RF work.",
+    technicalSpecs: [
+      { label: "Device", value: "Open-source SDR handheld" }
+    ],
+    highlights: [
+      "Replay attacks and NOAA satellite communication."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_54/orig-327.jpg", caption: "OPEN-SOURCE SDR HANDHELD" }
+    ]
   }
 ];
+
 
 
 
