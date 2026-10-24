@@ -670,7 +670,13 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/video-78.jpg", video: "/assets/projects/sys_15/video-78.mp4", caption: "VIDEO - FIELD DAY, COACHING" },
       { src: "/assets/projects/sys_15/video-80.jpg", video: "/assets/projects/sys_15/video-80.mp4", caption: "VIDEO - FIELD DAY, WHITE PLANE" },
       { src: "/assets/projects/sys_15/video-117.jpg", video: "/assets/projects/sys_15/video-117.mp4", caption: "VIDEO - FIELD DAY AT SUNSET" },
-      { src: "/assets/projects/sys_15/video-379.jpg", video: "/assets/projects/sys_15/video-379.mp4", caption: "VIDEO - RED WING IN THE SKY" }
+      { src: "/assets/projects/sys_15/video-379.jpg", video: "/assets/projects/sys_15/video-379.mp4", caption: "VIDEO - RED WING IN THE SKY" },
+      { src: "/assets/projects/sys_15/orig-63.jpg", caption: "FIELD DAY - 58" },
+      { src: "/assets/projects/sys_15/orig-73.jpg", caption: "FIELD DAY - 59" },
+      { src: "/assets/projects/sys_15/orig-378.jpg", caption: "FIELD DAY - 60" },
+      { src: "/assets/projects/sys_15/video-350.jpg", video: "/assets/projects/sys_15/video-350.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 01" },
+      { src: "/assets/projects/sys_15/video-351.jpg", video: "/assets/projects/sys_15/video-351.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 02" },
+      { src: "/assets/projects/sys_15/video-352.jpg", video: "/assets/projects/sys_15/video-352.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 03" }
     ]
   },
   {
@@ -1611,7 +1617,9 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_43/orig-361.jpg", caption: "PINK FOAM RC PLANE - 05" },
       { src: "/assets/projects/sys_43/orig-389.jpg", caption: "PINK FOAM RC PLANE - 06" },
       { src: "/assets/projects/sys_43/video-102.jpg", video: "/assets/projects/sys_43/video-102.mp4", caption: "VIDEO - PINK FOAM PLANE HAND-HELD" },
-      { src: "/assets/projects/sys_43/video-122.jpg", video: "/assets/projects/sys_43/video-122.mp4", caption: "VIDEO - PINK PLANE OVER GRAVEL" }
+      { src: "/assets/projects/sys_43/video-122.jpg", video: "/assets/projects/sys_43/video-122.mp4", caption: "VIDEO - PINK PLANE OVER GRAVEL" },
+      { src: "/assets/projects/sys_43/orig-373.jpg", caption: "RED FOAM GLIDER - HAND-HELD" },
+      { src: "/assets/projects/sys_43/video-362.jpg", video: "/assets/projects/sys_43/video-362.mp4", caption: "VIDEO - RED FOAM GLIDER FIELD THROW" }
     ]
   },
   {
@@ -1703,5 +1711,39 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_46/orig-330.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 03" }
     ]
   }
+  {
+    id: "SYS_47",
+    title: "F-15 FOAM BOARD RC AIRPLANE",
+    subtitle: "FOAM BOARD RC AIRPLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "FOAM BOARD", "F-15"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Foam board RC airplane F-15.",
+    detailedDescription: "Foam board RC airplane F-15, photographed at the field and in flight at sunset.",
+    technicalSpecs: [
+      { label: "Model", value: "F-15" },
+      { label: "Airframe", value: "Foam board" }
+    ],
+    highlights: [
+      "Field and flight photos of the F-15."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_47/orig-242.jpg", caption: "F-15 FOAM BOARD PLANE - PREFLIGHT AT SUNSET" },
+      { src: "/assets/projects/sys_47/orig-243.jpg", caption: "F-15 FOAM BOARD PLANE ON GRAVEL" },
+      { src: "/assets/projects/sys_47/orig-244.jpg", caption: "F-15 FOAM BOARD PLANE - FRONT VIEW" },
+      { src: "/assets/projects/sys_47/orig-245.jpg", caption: "F-15 FOAM BOARD PLANE - HAND LAUNCH" },
+      { src: "/assets/projects/sys_47/orig-247.jpg", caption: "F-15 IN FLIGHT AT SUNSET" },
+      { src: "/assets/projects/sys_47/orig-248.jpg", caption: "HOLDING THE F-15 - 01" },
+      { src: "/assets/projects/sys_47/orig-249.jpg", caption: "HOLDING THE F-15 - 02" },
+      { src: "/assets/projects/sys_47/orig-250.jpg", caption: "HOLDING THE F-15 - 03" },
+      { src: "/assets/projects/sys_47/orig-251.jpg", caption: "F-15 IN FLIGHT" },
+      { src: "/assets/projects/sys_47/orig-254.jpg", caption: "F-15 FOAM BOARD PLANE ON A CAR" },
+      { src: "/assets/projects/sys_47/orig-359.jpg", caption: "F-15 FOAM BOARD PLANE HELD UP AT THE FIELD" }
+    ]
+  }
 ];
+
 
