@@ -996,23 +996,23 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_36",
     title: "HDD DATA RECOVERY & PCB TRANSPLANT",
-    subtitle: "WD 2TB CONTROLLER BOARD SWAP WITH FLASH ROM TRANSFER",
+    subtitle: "WD 2TB CONTROLLER BOARD SWAP",
     category: "HARDWARE & FABRICATION",
-    tags: ["DATA-RECOVERY", "PCB-SWAP", "FIRMWARE-TRANSFER", "SOLDERING"],
+    tags: ["DATA-RECOVERY", "PCB-SWAP", "SOLDERING"],
     year: "2025",
     status: "DATA_RECOVERED",
-    shortDescription: "Recovered data from a failed WD 2TB portable HDD by swapping the controller PCB and transferring the original flash ROM chip so the donor board kept the drive's unique adaptive parameters.",
-    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and transferred the original flash ROM chip - which stores drive-unique adaptive data - onto the donor PCB. The teardown covered head-stack and platter inspection and the ROM transplant itself.",
+    shortDescription: "Recovered a failed WD 2TB portable HDD by diagnosing a dead controller PCB and swapping in a matching donor board.",
+    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and swapped it in. The teardown documented the head stack, platters, corrosion under the EMI shield, and the controller PCB replacement.",
         technicalSpecs: [
       { label: "Drive", value: "WD 2TB 2.5\" USB Portable (WD20SMZW family)" },
       { label: "Fault", value: "Dead controller PCB" },
-      { label: "Method", value: "Donor PCB swap + original flash ROM transfer" },
+      { label: "Method", value: "Donor controller PCB swap" },
       { label: "Interface", value: "Soldered USB 3.0 Micro-B (no native SATA)" }
     ],
     highlights: [
-      "Flash ROM transfer preserved drive-unique adaptive data across the board swap.",
+      "Diagnosed a dead controller PCB and revived the drive with a donor board.",
       "Worked around the soldered USB-only interface with no native SATA fallback.",
-      "Full teardown documented: head stack, platters, ROM transplant."
+      "Full teardown documented: head stack, platters, controller PCB."
     ],
     schematicType: "hdd",
         links: [],
@@ -1021,7 +1021,7 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - DONOR PCB FIT CHECK" },
       { src: "/assets/projects/sys_36/img63.jpg", caption: "PCB CORROSION UNDER EMI SHIELD - FAULT SITE" },
       { src: "/assets/projects/sys_36/img64.jpg", caption: "SOLDERED USB MICRO-B INTERFACE ON CONTROLLER PCB" },
-      { src: "/assets/projects/sys_36/img65.jpg", caption: "CONTROLLER PCB - FLASH ROM TRANSFER" }
+      { src: "/assets/projects/sys_36/img65.jpg", caption: "REPLACEMENT CONTROLLER PCB - COMPONENT INSPECTION" }
     ]
   },
   {
