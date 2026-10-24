@@ -932,7 +932,7 @@ export const PROJECTS: Project[] = [
     title: "MICROARM-35",
     subtitle: "GUINNESS WORLD RECORD APPLICATION - 35MM ROBOT ARM (2026)",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["MICRO-SERVOS", "3D-PRINTING", "ESP32", "PARAMETRIC-CAD", "MINIATURIZATION"],
+    tags: ["GWR-ATTEMPT", "PARAMETRIC-CAD", "MINIATURIZATION"],
     year: "2026",
     status: "WORK_IN_PROGRESS",
     featured: true,
