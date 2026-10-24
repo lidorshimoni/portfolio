@@ -321,7 +321,7 @@ export default function Home() {
               animate={{ opacity: 0.9, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              Documenting the physical and digital engineering works of Lidor Shimoni. From 95mm 6-DOF micro-robotics and 35kV CT scanners to subatomic cloud chambers, 1200A magnetics, and scalable 3D production factories.
+              Documenting the physical and digital engineering works of Lidor Shimoni. From a 95mm humanoid robot and a benchtop CT scanner to cloud-chamber particle tracks and a self-trained autonomous robot arm.
             </motion.p>
 
             {/* Quick Metrics Bar */}
@@ -340,19 +340,19 @@ export default function Home() {
               <div>
                 <div className="text-2xl md:text-3xl font-bold tracking-tight">95mm</div>
                 <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  6-DOF HUMANOID ROBOT
+                  HUMANOID ROBOT (GWR ATTEMPT)
                 </div>
               </div>
               <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">35kV+</div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">5,895m</div>
                 <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  CT SCANNER X-RAY TUBE
+                  KILIMANJARO SUMMIT
                 </div>
               </div>
               <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">1200A</div>
+                <div className="text-2xl md:text-3xl font-bold tracking-tight">2</div>
                 <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  REWOUND MOT CURRENT
+                  PYPI PACKAGES PUBLISHED
                 </div>
               </div>
             </motion.div>
@@ -386,7 +386,7 @@ export default function Home() {
             <div className="marquee flex whitespace-nowrap font-mono text-[10px] tracking-[0.2em] uppercase text-white/35">
               {[0, 1].map((n) => (
                 <span key={n} className="shrink-0 pr-8">
-                  SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER 35KV /// 38 SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
+                  SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 - WORK IN PROGRESS /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER /// {PROJECTS.length} SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
                 </span>
               ))}
             </div>

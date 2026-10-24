@@ -97,19 +97,17 @@ export const PROJECTS: Project[] = [
     year: "2024",
     status: "PROTOTYPE_VERIFIED",
     featured: true,
-    shortDescription: "Ultra-miniature 95mm humanoid robot with 6 degrees of freedom, built as a Guinness World Record attempt (concluded). Reverse-engineered the proprietary WitMotion binary protocol over UART and BLE Nordic UART Service, creating custom Python drivers published to PyPI.",
-    detailedDescription: "Designed and built to challenge the Guinness World Record for the smallest humanoid robot (then 141mm; at 95mm it was 32% smaller, but a 57.676mm robot claimed the record before verification concluded - attempt concluded, no record held). Powered by 6 ultra-miniature 2g sub-micro servos and an all-in-one WitMotion 16-channel Bluetooth PWM driver board stepped up from dual 200mAh 1S LiPo cells. When vendor software proved inadequate and restricted, reverse-engineered the serial protocol by packet sniffing, identified the 5-byte motor command packet, and bypassed Android restrictions by reverse-engineering Nordic UART Service (NUS) over BLE on iOS. Authored and published two open-source Python drivers on PyPI enabling full wireless teleoperation.",
+    shortDescription: "Ultra-miniature 95mm humanoid robot built as a Guinness World Record attempt (concluded). Reverse-engineered the proprietary WitMotion binary protocol over UART and BLE Nordic UART Service, creating custom Python drivers published to PyPI.",
+    detailedDescription: "Designed and built to challenge the Guinness World Record for the smallest humanoid robot (then 141mm; at 95mm it was 32% smaller, but a 57.676mm robot claimed the record before verification concluded - attempt concluded, no record held). Powered by 2g sub-micro servos and an all-in-one WitMotion 16-channel Bluetooth PWM driver board stepped up from dual 200mAh 1S LiPo cells. When vendor software proved inadequate and restricted, reverse-engineered the serial protocol by packet sniffing, identified the 5-byte motor command packet, and bypassed Android restrictions by reverse-engineering Nordic UART Service (NUS) over BLE on iOS. Authored and published two open-source Python drivers on PyPI enabling full wireless teleoperation.",
     technicalSpecs: [
       { label: "Height", value: "95 mm" },
-      { label: "Weight", value: "62 g (with batteries)" },
-      { label: "Degrees of Freedom", value: "6 DOF" },
-      { label: "Actuators", value: "6x 2.0g Sub-Micro Servos" },
+      { label: "Actuators", value: "2g Sub-Micro Servos" },
       { label: "Controller", value: "WitMotion 16CH BLE PWM Board" },
       { label: "Power Subsystem", value: "2x 200mAh 1S LiPo + Mini 5V Boost" },
       { label: "Protocol", value: "5-byte binary packet over Nordic UART BLE" },
       { label: "Libraries Published", value: "Witmotion16chServoDriverV2, NordicUARTSerialDriver" }
     ],
-    highlights: [
+        highlights: [
       "Guinness World Record attempt for the smallest humanoid robot (then 141mm): 95mm, 32% smaller - concluded when the record moved to 57.676mm before verification completed.",
       "Reverse-engineered proprietary binary UART protocol via serial hex packet sniffing.",
       "Implemented a polymorphic Python communication module matching PySerial for serial and BLE transparency.",
@@ -117,7 +115,7 @@ export const PROJECTS: Project[] = [
       "Featured on Hackaday and Hackster.io."
     ],
     schematicType: "robot-titan",
-    links: [
+        links: [
       { label: "HACKADAY_FEATURE", url: "https://hackaday.com/2024/05/23/almost-breaking-the-world-record-for-the-tiniest-humanoid-robot-but-not-quite/", type: "hackaday" },
       { label: "HACKADAY_IO_LOGS", url: "https://hackaday.io/project/196228-smallest-humanoid-robot-world-record-almost/details", type: "hackaday" },
       { label: "HACKSTER_ARTICLE", url: "https://www.hackster.io/news/lidor-shimoni-s-tiny-titan-was-the-world-s-smallest-humanoid-robot-for-a-brief-while-at-least-f0d7d16466ed", type: "hackster" },
@@ -125,10 +123,10 @@ export const PROJECTS: Project[] = [
       { label: "PYPI_WITMOTION", url: "https://pypi.org/project/Witmotion16chServoDriverV2/", type: "pypi" },
       { label: "PYPI_NORDIC_UART", url: "https://pypi.org/project/NordicUARTSerialDriver/", type: "pypi" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_01/hero-handheld.jpg", caption: "95MM TINY TITAN, HAND-HELD FOR SCALE" },
       { src: "/assets/projects/sys_01/marble-front.jpg", caption: "ASSEMBLED PROTOTYPE, FRONT PROFILE" },
-      { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "6-DOF POSE ARTICULATION TEST" },
+      { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "POSE ARTICULATION TEST" },
       { src: "/assets/projects/sys_01/witmotion-board.png", caption: "WITMOTION 16CH BLE SERVO DRIVER BOARD" },
       { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" }
     ]
@@ -138,30 +136,25 @@ export const PROJECTS: Project[] = [
     title: "BENCHTOP CT SCANNER",
     subtitle: "HARD BREMSSTRAHLUNG RADIOGRAPHY & COMPUTED TOMOGRAPHY",
     category: "HARDWARE & FABRICATION",
-    tags: ["HIGH-VOLTAGE", "BREMSSTRAHLUNG", "RADON-TRANSFORM", "ARDUINO", "OPENCV", "SCINTILLATOR"],
+    tags: ["HIGH-VOLTAGE", "X-RAY", "TOMOGRAPHY", "PYTHON"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
     featured: true,
-    shortDescription: "Computed Tomography scanner utilizing a salvage CRT TV vacuum tube driven by a flyback transformer and Cockcroft-Walton multiplier for X-ray generation, a dental intensifying screen, and an Arduino rotating platform.",
-    detailedDescription: "Constructed a functional benchtop computed tomography (CT) scanner from salvaged high-voltage electronics. Repurposed an evacuated CRT television tube as a cold-cathode Bremsstrahlung X-ray source, driven by an external flyback transformer and a multi-stage Cockcroft-Walton voltage multiplier reaching 30-35kV acceleration voltage. Penetrating X-ray photons strike a dental intensifying screen (gadolinium oxysulfide phosphor), converting ionising radiation into visible green photons captured by a high-exposure DSLR camera. An Arduino-driven NEMA-17 stepper rotates the specimen stage in 1° increments across 360°. Captured projections are reconstructed into 2D tomographic slices using the Radon transform and Filtered Backprojection (FBP) in Python.",
+    shortDescription: "Benchtop computed tomography (CT) scanner: a salvaged CRT television tube as an X-ray source, a rotating specimen stage, camera capture, and Python reconstruction of projections into tomographic slices.",
+    detailedDescription: "Built a functional benchtop CT scanner from salvaged high-voltage electronics. A CRT television tube serves as the X-ray source, driven by a high-voltage supply built around a flyback transformer. The X-rays are converted to visible light on a scintillator screen and captured by camera while a motorized stage rotates the specimen; the captured projections are reconstructed into cross-sectional slices in Python.",
     technicalSpecs: [
-      { label: "Radiation Source", value: "CRT Vacuum Tube Bremsstrahlung Emission" },
-      { label: "High-Voltage Supply", value: "Flyback Transformer + Cockcroft-Walton Multiplier (35kV)" },
-      { label: "Detector", value: "Rare-Earth Dental Intensifying Screen (Gd2O2S:Tb)" },
-      { label: "Image Capture", value: "DSLR High-ISO Long-Exposure Camera" },
-      { label: "Motion Control", value: "Arduino Uno + A4988 + NEMA-17 Precision Turntable" },
-      { label: "Angular Step", value: "1.0° (360 total projections per scan)" },
-      { label: "Reconstruction", value: "Python, OpenCV, Filtered Backprojection (Radon Transform)" }
+      { label: "Radiation Source", value: "CRT Vacuum Tube" },
+      { label: "High-Voltage Supply", value: "Flyback-Transformer Based" },
+      { label: "Motion", value: "Motorized Rotating Specimen Stage" },
+      { label: "Reconstruction", value: "Python" }
     ],
     highlights: [
-      "Generated energetic Bremsstrahlung X-rays using salvaged CRT tube accelerated by 35kV.",
-      "Synchronized Arduino turntable step rotation with DSLR shutter release trigger.",
-      "Converted X-ray photon flux into visible spectrum using dental phosphor scintillator.",
-      "Computed true cross-sectional interior density slices without destructive testing.",
-      "Built custom lead-shielded acrylic enclosure with remote power interlock."
+      "X-ray source built from a salvaged CRT tube.",
+      "Rotating-stage projection capture.",
+      "Software reconstruction of interior cross-sections."
     ],
     schematicType: "ct-scanner",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
@@ -170,32 +163,26 @@ export const PROJECTS: Project[] = [
     title: "DIFFUSION CLOUD CHAMBER",
     subtitle: "THERMOELECTRIC PARTICLE DETECTOR WITH ELECTROSTATIC SWEEP",
     category: "HARDWARE & FABRICATION",
-    tags: ["PELTIER-STACK", "HIGH-VOLTAGE", "RADIATION-PHYSICS", "THERMODYNAMICS", "ISOPROPYL"],
+    tags: ["PELTIER", "HIGH-VOLTAGE", "RADIATION-PHYSICS"],
     year: "2023",
     status: "OPERATIONAL",
     featured: true,
-    shortDescription: "Continuous diffusion cloud chamber powered by stacked Peltier modules and a fly-zapper electrostatic clearing grid, visualizing alpha and beta particle tracks from Thorium, Americium, and Uranium sources.",
-    detailedDescription: "Built a continuous-operation diffusion cloud chamber to detect subatomic particles at atmospheric pressure without liquid nitrogen or dry ice. Employs a multi-stage stack of TEC1-12706 thermoelectric Peltier modules coupled to a heavy aluminum CPU liquid-cooling block, driving the black anodized baseplate below -30°C. 99.9% isopropyl alcohol evaporates from a heated top felt reservoir and descends through a steep thermal gradient, forming a supersaturated vapor zone. A ~1.5kV electrostatic clearing grid (salvaged from a fly zapper) sweeps background ions from the active volume. Introducing radioactive isotopes (Americium-241 from smoke detectors, Thorium-232 from lantern mantles, and Uranium-238 autunite ore from eBay) produces vivid ionisation condensation tracks showing distinct thick alpha lines and tortuous beta curls.",
+    shortDescription: "Continuous diffusion cloud chamber that visualizes charged-particle tracks, cooled by stacked Peltier modules - no liquid nitrogen or dry ice.",
+    detailedDescription: "Built a continuously operating diffusion cloud chamber for observing subatomic particle tracks at atmospheric pressure. A thermoelectric (Peltier) cooling stack drives the baseplate to sub-zero temperatures while isopropyl alcohol vapor forms a supersaturated layer in which particle trails condense; an electric clearing field keeps the active volume free of background ions.",
     technicalSpecs: [
-      { label: "Cooling Engine", value: "Stacked TEC1-12706 Peltier Modules (Cascade)" },
-      { label: "Base Temperature", value: "-32°C (continuous steady state)" },
-      { label: "Working Fluid", value: "99.9% Isopropyl Alcohol (IPA)" },
-      { label: "Electrostatic Field", value: "~1.5kV DC (repurposed fly-zapper oscillator)" },
-      { label: "Heat Rejection", value: "Liquid-Cooled Aluminum Water Block + 240mm Radiator" },
-      { label: "Test Isotopes", value: "Am-241 (Alpha), Th-232 (Alpha/Beta), U-238 (Decay Chain)" }
+      { label: "Cooling", value: "Stacked Peltier (Thermoelectric) Modules" },
+      { label: "Working Fluid", value: "Isopropyl Alcohol" },
+      { label: "Clearing Field", value: "Electrostatic Grid" }
     ],
     highlights: [
-      "Achieved sub-zero steady-state condensation zone without dry ice using thermoelectric cascades.",
-      "Integrated 1.5kV electrostatic ion clearing field for razor-sharp track visibility.",
-      "Visualized individual alpha particle Bragg peak trajectories in real time.",
-      "Documented distinctive trajectory characteristics of heavy alpha vs. light beta particles.",
-      "Optimized thermal isolation with dual-pane acrylic chamber walls."
+      "Continuous operation without cryogens.",
+      "Real-time subatomic particle track visualization."
     ],
     schematicType: "cloud-chamber",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_03/img72.jpg", caption: "TEC1-12706 PELTIER STACK - COLD STAGE ASSEMBLY" },
       { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" }
     ]
@@ -203,62 +190,50 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_05",
     title: "REWOUND MOT SPOT WELDER",
-    subtitle: "1200A DUAL MICROWAVE TRANSFORMER BATTERY TAB WELDER",
+    subtitle: "REWOUND MICROWAVE-TRANSFORMER BATTERY TAB WELDER",
     category: "HARDWARE & FABRICATION",
-    tags: ["HIGH-CURRENT", "TRANSFORMER-REWINDING", "SOLID-STATE-RELAY", "18650-PACKS", "COPPER-BUS"],
+    tags: ["HIGH-CURRENT", "TRANSFORMER-REWINDING", "18650-PACKS"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Custom heavy-duty battery spot welder engineered from two rewound microwave oven transformers with 35mm² copper secondary cable, delivering >1200A peak current with precision dual-pulse SCR timing.",
-    detailedDescription: "Engineered a high-current battery tab spot welder for assembling 18650 and 21700 lithium-ion battery packs. Salvaged two identical microwave oven transformers (MOTs), removed the high-voltage secondary coils using a reciprocating saw and punch, and rewound them with 3 turns of heavy 35mm² (2 AWG) ultra-flexible copper welding cable. Connected the secondary windings in parallel to sum current while maintaining ~3.8V open-circuit voltage. Integrated a microcontroller-based dual-pulse timing circuit controlling a 100A SCR (silicon-controlled rectifier) firing a 15ms surface pre-heat pulse followed by a 45ms forge pulse, delivering flawless welds on 0.15mm-0.2mm pure nickel tabs without heating the battery cell.",
+    shortDescription: "Battery tab spot welder built from rewound microwave oven transformers, for assembling lithium-ion battery packs.",
+    detailedDescription: "Built a high-current spot welder for assembling 18650 lithium-ion battery packs. Two microwave oven transformers were rewound with heavy-gauge copper cable as high-current secondaries, with timed pulse control for clean nickel-tab welds.",
     technicalSpecs: [
-      { label: "Core Architecture", value: "2x Salvaged 800W Microwave Transformers (Dual Core)" },
-      { label: "Secondary Winding", value: "35 mm² (2 AWG) Ultra-Flexible Oxygen-Free Copper" },
-      { label: "Peak Current", value: "> 1200 Amperes (impulse)" },
-      { label: "Secondary Voltage", value: "3.8 V AC (open circuit)" },
-      { label: "Pulse Control", value: "Digital Dual-Pulse Controller + 100A High-Power SCR" },
-      { label: "Weld Capacity", value: "0.15mm - 0.20mm Pure Nickel Strip to 18650 Steel Casing" },
-      { label: "Electrodes", value: "Solid Copper-Chromium-Zirconium (CuCrZr) Tapered Tips" }
+      { label: "Core", value: "2x Rewound Microwave Oven Transformers" },
+      { label: "Secondary", value: "Heavy-Gauge Copper Cable" },
+      { label: "Use", value: "Nickel Tab Welding for 18650 Packs" }
     ],
     highlights: [
-      "Machined transformer laminations and rewound heavy gauge multi-strand copper cable.",
-      "Dual-pulse timing eliminates electrode sparks and prevents battery terminal burn-through.",
-      "Foot-switch actuated pneumatically damped handheld welding pen.",
-      "Fabricated dozens of custom high-capacity Li-ion power packs for drones and electric bikes."
+      "Rewound salvaged transformers for high-current output.",
+      "Fabricated custom Li-ion battery packs."
     ],
     schematicType: "spot-welder",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_05/img74.jpg", caption: "DONOR MICROWAVE - MOT TRANSFORMER HARVEST" }
     ]
   },
   {
     id: "SYS_06",
-    title: "TOPOLOGY-OPTIMIZED NEWTONIAN",
-    subtitle: "FEA-DESIGNED 3D PRINTED REFLECTING TELESCOPE",
+    title: "NEWTONIAN TELESCOPE",
+    subtitle: "MY FIRST REFLECTING TELESCOPE BUILD",
     category: "HARDWARE & FABRICATION",
-    tags: ["SOLIDWORKS-FEA", "OPTICS", "3D-PRINTING", "ASTRONOMY", "CARBON-FIBER"],
+    tags: ["OPTICS", "ASTRONOMY", "CAD-SIMULATION"],
     year: "2023",
-    status: "PROTOTYPE_VERIFIED",
-    shortDescription: "Custom 3D-printed Newtonian reflecting telescope with finite element analysis (FEA) topology optimization for maximum structural stiffness, curved secondary spider, and precision helical focuser.",
-    detailedDescription: "Designed and fabricated a high-aperture Newtonian reflector telescope utilizing generative design and FEA structural optimization in SolidWorks. Evaluated deflection gradients along the optical tube assembly (OTA) under varying elevation angles to minimize primary-to-secondary collimation drift. Features a 3D-printed 9-point flotation primary mirror cell, a 3-vane curved spider mount to eliminate classical 4-point diffraction spikes on stars, carbon fiber truss rods, and a zero-backlash printed helical focuser with standard M42 threads for DSLR astrophotography.",
+    status: "FIRST_BUILD",
+    shortDescription: "My first Newtonian reflecting telescope, with a static analysis and topology-optimization (generative design) study of the upper focuser ring.",
+    detailedDescription: "A Newtonian reflecting telescope - my first. The project repository holds a static analysis and a topology-optimization (generative design) study of the upper focuser ring.",
     technicalSpecs: [
-      { label: "Optical Layout", value: "Newtonian Reflector (Parabolic Primary + Diagonal Secondary)" },
-      { label: "Primary Mount", value: "3D-Printed 9-Point Flotation Cell with Collimation Springs" },
-      { label: "Spider Structure", value: "Curved 3-Vane Anti-Diffraction Spider" },
-      { label: "Tube Frame", value: "Carbon Fiber Truss Rods + FEA-Optimized Joint Brackets" },
-      { label: "Focuser", value: "Zero-Backlash 1.25\" Helical Focuser with M42 Camera Adapter" },
-      { label: "Optimization", value: "SolidWorks FEA static displacement simulation (38% mass reduction)" }
+      { label: "Optical Layout", value: "Newtonian Reflector" },
+      { label: "Study", value: "Static Analysis + Topology Optimization (Upper Focuser Ring)" }
     ],
     highlights: [
-      "FEA topology optimization ensured collimation accuracy within 0.1mm across 0-90° tilt.",
-      "Curved spider eliminated stellar diffraction spikes for clean astrophotography.",
-      "Modular breakdown fits into a standard backpack for field observations.",
-      "Documented open-source CAD repository on GitHub."
+      "First Newtonian telescope build.",
+      "Generative-design study of the focuser ring."
     ],
     schematicType: "telescope",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/NewtonianTelescope", type: "github" }
     ]
   },
@@ -267,59 +242,50 @@ export const PROJECTS: Project[] = [
     title: "HACKRF ONE: RF AUDIT & NOAA",
     subtitle: "SUB-GHZ REPLAY ATTACKS & ORBITAL SATELLITE GROUND STATION",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["SDR", "HACKRF-ONE", "GNU-RADIO", "SATELLITE-APT", "REPLAY-ATTACKS", "QFH-ANTENNA"],
+    tags: ["SDR", "HACKRF-ONE", "SATELLITE-APT", "QFH-ANTENNA"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Software Defined Radio platform spanning 1MHz to 6GHz. Conducted Sub-GHz rolling code replay research on automotive keyfobs and constructed a tuned QFH antenna to decode NOAA-15/18/19 weather satellites.",
-    detailedDescription: "Configured a HackRF One transceiver for RF security research and satellite communications. Built a dedicated Quadrifilar Helix (QFH) antenna using copper tubing, tuned to 137.5MHz to capture right-hand circular polarized (RHCP) signals from NOAA polar-orbiting satellites during overhead passes. Decoded raw Automatic Picture Transmission (APT) audio using SDR# and WXtoImg to extract live high-resolution cloud cover and sea temperature imagery. On the security front, used Universal Radio Hacker (URH) to capture, inspect, and analyze fixed and rolling code transmissions from sub-GHz ISM band keyfobs (315MHz/433MHz), documenting replay and rolljam vulnerabilities.",
+    shortDescription: "Software-defined radio work with a HackRF One: a hand-built QFH antenna for NOAA weather-satellite reception, and sub-GHz signal capture and analysis with Universal Radio Hacker.",
+    detailedDescription: "Used a HackRF One transceiver for satellite reception and RF security research. Built a quadrifilar helix (QFH) antenna for the NOAA polar-orbiting weather satellites' APT downlink and decoded the transmissions into weather imagery. On the security side, captured and analyzed sub-GHz ISM-band keyfob transmissions with Universal Radio Hacker (URH).",
     technicalSpecs: [
-      { label: "Transceiver Hardware", value: "HackRF One (1MHz - 6GHz, 20MSPS 8-bit quadrature)" },
-      { label: "Antenna Subsystem", value: "Custom Hand-Built 137.5MHz Quadrifilar Helix (QFH)" },
-      { label: "Satellite Target", value: "NOAA-15, NOAA-18, NOAA-19 (137MHz APT Analog FM)" },
-      { label: "DSP Software", value: "GNU Radio, SDR#, Universal Radio Hacker (URH), WXtoImg" },
-      { label: "Sub-GHz Analysis", value: "315MHz / 433.92MHz ASK/OOK/FSK Demodulation & Replay" },
-      { label: "LNA / Filter", value: "Low-Noise Amplifier (SPF5189Z) + 137MHz SAW Bandpass Filter" }
+      { label: "SDR", value: "HackRF One" },
+      { label: "Antenna", value: "Hand-Built Quadrifilar Helix (QFH)" },
+      { label: "Satellites", value: "NOAA APT Downlink" },
+      { label: "Analysis", value: "Universal Radio Hacker (URH), Sub-GHz ISM" }
     ],
     highlights: [
-      "Engineered hand-calculated resonant QFH antenna receiving clean orbital APT downlink.",
-      "Decoded real-time multispectral satellite weather imagery directly from space.",
-      "Audited automotive RF keyfob transmissions, reverse-engineering preamble and sync frames.",
-      "Demonstrated signal retransmission and timing attacks within controlled Faraday enclosure."
+      "Received and decoded NOAA weather-satellite imagery.",
+      "Analyzed sub-GHz keyfob transmissions."
     ],
     schematicType: "hackrf-sdr",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
   {
     id: "SYS_08",
-    title: "1150°C ELECTRIC FOUNDRY",
+    title: "ELECTRIC FOUNDRY",
     subtitle: "RESISTANCE FURNACE FOR ALUMINUM & COPPER CASTING",
     category: "HARDWARE & FABRICATION",
-    tags: ["KANTHAL-A1", "PID-CONTROLLER", "REFRACTORY-CERAMIC", "FOUNDRY", "SOLID-STATE-RELAY"],
+    tags: ["FOUNDRY", "PID-CONTROLLER", "CASTING"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Custom electric resistance foundry reaching 1150°C with Kanthal A1 coils, ceramic fiber insulation, and PID temperature control for melting aluminum, copper, and bronze into casting ingots.",
-    detailedDescription: "Constructed an electric foundry capable of reaching 1150°C for casting non-ferrous metals. Built inside a reinforced steel drum lined with 50mm high-density 1400°C ceramic fiber blanket, rigidized with colloidal silica and coated with high-alumina refractory mortar. The heating element consists of hand-wound Kanthal A1 resistance wire embedded in internal ceramic grooved muffle walls, drawing 2.5kW at 230V AC. Temperature regulation is governed by an industrial REX-C100 PID controller with a high-temperature Type-K stainless thermocouple driving a 40A solid-state relay (SSR) with zero-cross switching.",
+    shortDescription: "Electric resistance foundry for melting and casting aluminum and other non-ferrous metals, with PID temperature control.",
+    detailedDescription: "Built an electric foundry for melting non-ferrous metals for casting. A resistance heating element inside an insulated enclosure is regulated by a PID temperature controller with a thermocouple and solid-state relay.",
     technicalSpecs: [
-      { label: "Maximum Operating Temp", value: "1150°C (2100°F)" },
-      { label: "Heating Element", value: "Kanthal A1 Coiled Resistance Wire (2.5kW @ 230V)" },
-      { label: "Thermal Insulation", value: "50mm High-Alumina Ceramic Fiber Blanket (1400°C rated)" },
-      { label: "Crucible Capacity", value: "#3 Clay-Graphite Crucible (approx. 4kg Brass / 1.5kg Aluminum)" },
-      { label: "Control System", value: "Digital PID Controller + 40A SSR + Type-K Thermocouple" },
-      { label: "Melt Targets", value: "Aluminum (660°C), Brass (900°C), Bronze (950°C), Copper (1085°C)" }
+      { label: "Heating", value: "Electric Resistance Element" },
+      { label: "Control", value: "PID + Thermocouple + Solid-State Relay" },
+      { label: "Use", value: "Aluminum Casting" }
     ],
     highlights: [
-      "Achieved stable 1100°C melts without gas cylinders, burner tuning, or noise.",
-      "Custom coiled Kanthal element with calculated surface watt density for long coil life.",
-      "Cast precision aluminum machine brackets, lathe blanks, and custom artistic bronzes.",
-      "Implemented secondary thermal cutoff fuse and ground fault protection."
+      "Electric melting without gas burners.",
+      "Cast custom aluminum parts."
     ],
     schematicType: "furnace",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_08/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
       { src: "/assets/projects/sys_08/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
       { src: "/assets/projects/sys_08/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
@@ -330,30 +296,24 @@ export const PROJECTS: Project[] = [
     title: "HIGH-VOLTAGE LICHTENBERG RIG",
     subtitle: "2.2KV DIELECTRIC BREAKDOWN FRACTAL DISCHARGE",
     category: "HARDWARE & FABRICATION",
-    tags: ["HIGH-VOLTAGE", "MICROWAVE-TRANSFORMER", "FRACTAL-BURNING", "DIELECTRIC-BREAKDOWN"],
+    tags: ["HIGH-VOLTAGE", "FRACTAL-BURNING"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "High-voltage fractal wood-burning apparatus powered by a 2.2kV microwave oven transformer, creating self-similar dendritic Lichtenberg figures along electrolyte-soaked wood grain.",
-    detailedDescription: "Engineered an experimental high-voltage discharge apparatus to explore electrical breakdown mechanics and Lichtenberg figure formation in solid dielectrics. Driven by a 2.2kV / 500mA microwave oven transformer (MOT) feeding stainless steel probe electrodes. Wood specimens are prepared with a saturated sodium bicarbonate (baking soda) electrolytic solution. When voltage is applied, current follows paths of least electrical resistance, boiling the moisture, pyrolyzing the cellulose into conductive carbon channels, and propagating branching fractal patterns that mimic lightning strikes and river deltas.",
+    shortDescription: "High-voltage Lichtenberg wood-burning rig driven by a microwave oven transformer, producing fractal burn figures in electrolyte-treated wood.",
+    detailedDescription: "Built a high-voltage rig for burning Lichtenberg fractal figures into wood. A microwave oven transformer drives current through wood treated with an electrolyte solution; the discharge carbonizes branching, lightning-like channels along the grain.",
     technicalSpecs: [
-      { label: "Operating Voltage", value: "2,200 V AC RMS" },
-      { label: "Short-Circuit Current", value: "~500 mA (inductive ballast limited)" },
-      { label: "Transformer Core", value: "Modified 900W Microwave Oven Transformer" },
-      { label: "Electrolyte Solution", value: "Saturated Sodium Bicarbonate (NaHCO3) in H2O" },
-      { label: "Substrate", value: "Kiln-Dried Pine, Birch Plywood, and Hardwood Oak" },
-      { label: "Safety Controls", value: "Dead-Man Foot Switch, Dual Bleeder Resistors, 3m Standoff" }
+      { label: "Source", value: "Microwave Oven Transformer" },
+      { label: "Method", value: "Electrolyte-Treated Wood" },
+      { label: "Output", value: "Fractal Lichtenberg Figures" }
     ],
     highlights: [
-      "Investigated dielectric breakdown dynamics across varying electrolytic salinities.",
-      "Created intricate fractal dendrites preserved with tinted epoxy resin infill.",
-      "Engineered redundant safety interlocking to eliminate accidental contact hazard.",
-      "Documented arc stabilization using high-power inductive ballasting."
+      "Fractal discharge figures preserved as art panels."
     ],
     schematicType: "lichtenberg",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_09/img73.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 01" },
       { src: "/assets/projects/sys_09/img75.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 02" },
       { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" }
@@ -361,128 +321,112 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_10",
-    title: "CUSTOM 3D PRINTERS",
-    subtitle: "SCRATCH-BUILT ADDITIVE FABRICATION PLATFORMS",
+    title: "CUSTOM 3D PRINTERS & MODS",
+    subtitle: "BUILT & UPGRADED FDM MACHINES",
     category: "HARDWARE & FABRICATION",
-    tags: ["FDM", "SCRATCH-BUILT", "CUSTOM-FRAME", "PROTOTYPING", "HEATED-BED"],
+    tags: ["FDM", "MODS", "UPGRADES", "PROTOTYPING"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Scratch-built 3D printers designed and assembled from raw parts and off-the-shelf components, tuned for reliable printing of prototype and engineering parts.",
-    detailedDescription: "Designed and built custom 3D printers from the ground up - frames, motion systems, extruders, electronics, and heated beds sourced, assembled, and tuned by hand rather than from kits. Iterated through several builds, each one improving rigidity, print quality, and reliability. These printers serve as the rapid manufacturing engine behind the robotics, drone, and RC projects across this site.",
+    shortDescription: "3D printers built, rebuilt and heavily upgraded over the years, with printed brackets and custom mods - the manufacturing engine behind the robotics, drone and RC projects here.",
+    detailedDescription: "A series of FDM printers built and upgraded over the years: printed brackets and structural mods, motion and wiring work, and heated-bed tuning. They serve as the rapid-manufacturing engine behind the robotics, drone and RC projects on this site.",
     technicalSpecs: [
-      { label: "Architecture", value: "Scratch-Built Cartesian Gantry Frames" },
       { label: "Motion", value: "Leadscrew Z + Belted X/Y" },
-      { label: "Extrusion", value: "Custom Extruder + Heated Bed" },
-      { label: "Role", value: "Rapid Prototyping for Robotics & Drone Parts" }
+      { label: "Mods", value: "Printed Brackets & Custom Parts" },
+      { label: "Role", value: "Rapid Prototyping for Robotics & RC Parts" }
     ],
     highlights: [
-      "Built custom printers from the frame up with zero pre-packaged kits.",
-      "Iterated across multiple builds, improving rigidity, print quality, and reliability each time.",
-      "Serves as the rapid manufacturing engine for all physical robotics and drone prototypes."
+      "Built and upgraded multiple printers with printed mods.",
+      "Manufacturing engine for the site's hardware projects."
     ],
     schematicType: "3d-printer",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
-      { src: "/assets/projects/sys_10/img66.jpg", caption: "SCRATCH-BUILT PRINTER - GANTRY & HEATED BED" },
-      { src: "/assets/projects/sys_10/img84.jpg", caption: "SCRATCH-BUILT PRINTER - FULL FRAME, MID-PRINT" },
+        images: [
+      { src: "/assets/projects/sys_10/img66.jpg", caption: "CUSTOM PRINTER - GANTRY & HEATED BED" },
+      { src: "/assets/projects/sys_10/img84.jpg", caption: "CUSTOM PRINTER - FULL FRAME, MID-PRINT" },
       { src: "/assets/projects/sys_10/img83.jpg", caption: "PRINT IN PROGRESS - GEAR SET ON THE BED" },
-      { src: "/assets/projects/sys_10/img67.jpg", caption: "SCRATCH-BUILT PRINTER - FRAME & ELECTRONICS ASSEMBLY" }
+      { src: "/assets/projects/sys_10/img67.jpg", caption: "CUSTOM PRINTER - FRAME & ELECTRONICS ASSEMBLY" }
     ]
   },
   {
     id: "SYS_11",
-    title: "REINFORCED 3018 CNC LASER & PLOTTER",
-    subtitle: "GRBL-DRIVEN SUB-MILLIMETER ENGRAVER & 3-AXIS PLOTTER",
+    title: "3018 CNC & 28BYJ-48 PLOTTER FORK",
+    subtitle: "LIGHTLY MODIFIED GRBL FORK FOR UNIPOLAR STEPPERS",
     category: "HARDWARE & FABRICATION",
-    tags: ["CNC-3018", "GRBL", "DIODE-LASER", "STEPPER-DRIVER", "G-CODE"],
+    tags: ["CNC-3018", "GRBL", "FORK", "PLOTTER"],
     year: "2022",
     status: "OPERATIONAL",
-    shortDescription: "Customized 3018 CNC platform upgraded with a 5.5W optical laser module, structural aluminum gussets, anti-backlash leadscrews, and patched GRBL firmware supporting unipolar stepper plotters.",
-    detailedDescription: "Transformed an entry-level 3018 CNC router into a precision laser engraver and plotting machine. Replaced flexible plastic structural joints with CNC-milled aluminum plates and added brass anti-backlash spring nuts on all leadscrews to eliminate backlash. Installed a 5.5W 450nm compressed-spot diode laser module with dynamic PWM laser power modulation in GRBL. Furthermore, patched and customized the GRBL 1.1f firmware on GitHub to support 28BYJ-48 unipolar stepper motors on secondary plotting axes, allowing 3-axis continuous pen plotting and vector engraving.",
+    shortDescription: "A 3018 CNC machine, plus a lightly modified GRBL fork that extends 28BYJ-48 unipolar stepper support to all three axes for a 2D plotter.",
+    detailedDescription: "A 3018 CNC machine, and a firmware side-project: a modified fork of ruizivo/GRBL-28byj-48-Servo (itself built on robottini/grbl-servo) that extends 28BYJ-48 unipolar stepper support to the X, Y and Z axes, driven through ULN2003 boards on an Arduino Uno - used for a 2D plotter. A fork with light modifications, not original firmware development.",
     technicalSpecs: [
-      { label: "Base Frame", value: "Reinforced 3018 Aluminum Profile + Cast Corner Gussets" },
-      { label: "Laser Subsystem", value: "5.5W 450nm Compressed Facula Diode Laser Module" },
-      { label: "Motion Control", value: "Leadshine A4988 Steppers + T8 Lead Screws (Anti-Backlash)" },
-      { label: "Firmware Mod", value: "GRBL 1.1f with XYZ Unipolar Stepper Support (28BYJ-48)" },
-      { label: "Work Area", value: "300 x 180 x 45 mm" },
-      { label: "Precision", value: "±0.05 mm repeatability" }
+      { label: "Machine", value: "3018 CNC" },
+      { label: "Firmware", value: "GRBL Fork: 28BYJ-48 on X/Y/Z via ULN2003 (Arduino Uno)" },
+      { label: "Based On", value: "ruizivo/GRBL-28byj-48-Servo + robottini/grbl-servo" }
     ],
     highlights: [
-      "Patched open-source GRBL firmware to drive low-cost unipolar stepper motors.",
-      "Reinforced frame reduced torsional flex by over 60% during high-speed raster engraving.",
-      "Integrated laser safety enclosure with exhaust air filtration and interlock.",
-      "Used for etching custom prototype PCBs, stencils, and instrument panels."
+      "Extended a GRBL fork to drive all three axes on 28BYJ-48 steppers."
     ],
     schematicType: "cnc-laser",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/GRBL-28byj-48", type: "github" }
     ]
   },
   {
     id: "SYS_12",
-    title: "ESP32 RC FLIGHT CONTROLLER",
-    subtitle: "WEB-BASED FLY-BY-WIRE TELEMETRY & CONTROL SYSTEM",
+    title: "ESP32 RC PLANE CONTROLLER",
+    subtitle: "WI-FI WEB-JOYSTICK CONTROL FOR A TWIN-MOTOR RC PLANE",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["ESP32", "C++", "WEBSOCKETS", "IMU-MPU6050", "FLY-BY-WIRE", "TELEMETRY"],
+    tags: ["ESP32", "C++", "HTTP", "IMU", "RC-PLANE"],
     year: "2024",
-    status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Avionics flight controller built on ESP32 running an asynchronous WebSocket server for real-time smartphone browser joystick control, MPU6050 6-axis attitude horizon display, and dual ESC steering.",
-    detailedDescription: "Designed an open-source flight control system (`RCPlaneESP23`) for lightweight RC aircraft, eliminating traditional radio transmitters in favor of direct high-speed Wi-Fi telemetry. The ESP32 acts as an autonomous Access Point running an asynchronous HTTP/WebSocket server that serves an interactive dual-axis virtual joystick web interface. Streams live 6-axis IMU attitude telemetry (MPU6050 accelerometer and gyroscope) displaying a real-time artificial horizon, Wi-Fi RSSI signal strength, and battery voltage. Computes differential thrust mixer algorithms to drive dual brushless ESCs and servo control surfaces with sub-20ms latency.",
+    status: "PROTOTYPE",
+    shortDescription: "ESP32-based RC plane controller: the ESP32 (Seeed XIAO ESP32-S3) hosts its own Wi-Fi network and a web page with a virtual joystick for two DC motors, plus live IMU data, signal strength and an event log.",
+    detailedDescription: "An ESP32 (Seeed XIAO ESP32-S3) controller for a twin-motor RC plane. The board runs a Wi-Fi access point and an embedded web server that serves a virtual-joystick page; joystick positions are posted to the board every 100 ms. Two DC motors are driven through a DRV8835 driver with 5 kHz, 8-bit PWM, and the page shows live accelerometer/gyro data (Adafruit ICM20948 library over I2C), Wi-Fi signal strength and an event log, with per-motor direction-reverse toggles. Built with PlatformIO on the Arduino framework.",
     technicalSpecs: [
-      { label: "Core Microcontroller", value: "ESP32 Dual-Core Xtensa LX6 @ 240MHz" },
-      { label: "Communication", value: "WebSocket Server over 802.11 b/g/n Wi-Fi AP" },
-      { label: "Sensors", value: "MPU6050 6-DOF IMU (I2C 400kHz DMP filter)" },
-      { label: "Actuator Outputs", value: "Dual PWM ESC Thrusters + Servo PWM Channels" },
-      { label: "User Interface", value: "HTML5/JavaScript Virtual Joystick with Artificial Horizon" },
-      { label: "Latency", value: "< 20ms round-trip control latency" }
+      { label: "MCU", value: "Seeed XIAO ESP32-S3" },
+      { label: "Link", value: "Wi-Fi AP + Embedded Web Server (HTTP)" },
+      { label: "Control", value: "Web Virtual Joystick (100 ms updates)" },
+      { label: "Motors", value: "2x DC via DRV8835, 5 kHz 8-bit PWM" },
+      { label: "IMU", value: "ICM-20948-class over I2C (Adafruit ICM20948)" },
+      { label: "Telemetry", value: "IMU Data, RSSI, Event Log" }
     ],
     highlights: [
-      "Zero transmitter required: fly aircraft directly from any smartphone or tablet browser.",
-      "Real-time sensor telemetry streaming (pitch, roll, yaw, battery voltage, RSSI).",
-      "Differential motor thrust mixer for high-agility rudder-less steering.",
-      "Fail-safe auto-throttle cut upon packet timeout or Wi-Fi disconnection."
+      "Fly from any phone browser - no radio transmitter.",
+      "Live IMU and signal-strength readout in the web UI.",
+      "Per-motor direction-reverse toggles."
     ],
     schematicType: "rc-esp32",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/RCPlaneESP23", type: "github" }
     ]
   },
   {
     id: "SYS_13",
-    title: "3D-PRINTED AERODYNAMIC RC PLANE",
-    subtitle: "LIGHTWEIGHT LW-PLA AIRFRAME WITH GYROID INTERNAL LATTICE",
+    title: "3D-PRINTED TWIN-MOTOR RC PLANE",
+    subtitle: "DIY PRINTED AIRFRAME",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["3D-PRINTING", "LW-PLA", "AERODYNAMICS", "BRUSHLESS-MOTOR", "CAD"],
+    tags: ["3D-PRINTING", "RC-PLANE", "TWIN-MOTOR"],
     year: "2023",
     status: "FLIGHT_TESTED",
-    shortDescription: "Fully 3D-printed radio-controlled aircraft featuring active foaming LW-PLA thin-wall construction, internal gyroid spars, interlocking bayonet joints, and high-speed parkjet aerodynamics.",
-    detailedDescription: "Engineered and flight-tested a high-performance fixed-wing aircraft constructed entirely from 3D-printed lightweight PLA (LW-PLA). Sliced with single-perimeter 0.4mm continuous extrusion with foaming temperature tuned to 235°C, reducing material density by 45% compared to standard PLA. Designed internal gyroid and geodesic structural spars directly into CAD to resist high-G aerodynamic bending and torsional flutter. Features interlocking fuselage bayonets reinforced with carbon fiber pultruded rods, integrated micro-servo bays for elevons, and an aerodynamic pusher motor nacelle.",
+    shortDescription: "A DIY 3D-printed RC plane with twin pusher motors and winglets, designed, printed and flown.",
+    detailedDescription: "A DIY 3D-printed RC plane: a printed airframe with twin pusher motors and winglets, built and flown.",
     technicalSpecs: [
-      { label: "Wingspan", value: "850 mm" },
-      { label: "Flying Weight", value: "480 g (AUW with 3S 1300mAh LiPo)" },
-      { label: "Material", value: "Active Foaming LW-PLA (0.55 g/cm³ density)" },
-      { label: "Internal Structure", value: "CAD-Integrated Gyroid Ribs + Carbon Spar Tube" },
-      { label: "Propulsion", value: "2205 2300KV Brushless Motor + 5045 Propeller" },
-      { label: "Flight Speed", value: "30 - 110 km/h" }
+      { label: "Airframe", value: "3D-Printed" },
+      { label: "Propulsion", value: "Twin Pusher Motors" }
     ],
     highlights: [
-      "Optimized thin-wall single-perimeter slicing for exceptional rigidity-to-weight ratio.",
-      "Carbon fiber spar integration prevents wing fold during high-speed pull-outs.",
-      "Modular interlocking sections allow rapid field replacement of damaged nose or wing tips.",
-      "Extensive flight testing verified stall speed and roll rate stability."
+      "Printed airframe, built and flown."
     ],
     schematicType: "rc-3dprint",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
-      { src: "/assets/projects/sys_13/img14.jpg", caption: "TWIN-MOTOR LW-PLA WING - TOP PROFILE" },
+        images: [
+      { src: "/assets/projects/sys_13/img14.jpg", caption: "TWIN-MOTOR PRINTED WING - TOP PROFILE" },
       { src: "/assets/projects/sys_13/img15.jpg", caption: "WING UNDERSIDE - TWIN MOTOR PODS & HATCH" },
       { src: "/assets/projects/sys_13/img23.jpg", caption: "REAR VIEW - TWIN PUSHER MOTORS & WINGLETS" },
       { src: "/assets/projects/sys_13/img25.jpg", caption: "LOW ANGLE - TWO-TONE PRINT FINISH" },
-      { src: "/assets/projects/sys_13/img95.jpg", caption: "LW-PLA 3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
+      { src: "/assets/projects/sys_13/img95.jpg", caption: "3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
     ]
   },
   {
@@ -558,30 +502,29 @@ export const PROJECTS: Project[] = [
     title: "DEEP CONVOLUTIONAL FACE SYNTHESIZER",
     subtitle: "DCGAN & CGAN FACIAL GENERATION & ATTRIBUTE MORPHING",
     category: "SOFTWARE & SYSTEMS",
-    tags: ["KERAS", "DCGAN", "TENSORFLOW", "OPENCV", "HAAR-CASCADES", "LATENT-SPACE"],
-    year: "2021",
+    tags: ["TENSORFLOW", "DCGAN", "CGAN", "OPENCV", "LATENT-SPACE"],
+    year: "2020",
     status: "COMPLETED",
-    shortDescription: "Deep learning generative modeling system in Keras/TensorFlow using Deep Convolutional GAN (DCGAN) and Conditional GAN architectures to synthesize realistic human faces and morph facial attributes.",
-    detailedDescription: "Developed an end-to-end computer vision generative system in Python using Keras and TensorFlow (`Face-DCGAN---Keras`). Built a deep convolutional generative adversarial network (DCGAN) with transposed convolutions, LeakyReLU activations, and batch normalization in the generator, pitted against a discriminator network with strided convolutions. Integrated OpenCV Haar Cascade classifiers to automatically detect, align, and crop facial datasets to uniform dimensions. Implemented latent space vector arithmetic, enabling smooth interpolation between synthetic identities and vector addition/subtraction to morph attributes (e.g. smiling, sunglasses, age).",
+    shortDescription: "Deep learning generative modeling system using a conditional deep convolutional GAN to synthesize and edit faces by attributes (gender, hair, hat, eyeglasses, smiling), with a small desktop app.",
+    detailedDescription: "A conditional deep convolutional GAN implemented in TensorFlow: a generator and discriminator trained with attribute condition vectors, with OpenCV Haar-cascade face detection and alignment in the data pipeline and latent-space interpolation between generated identities. A Kivy desktop app provides random-face, sketch and face-manipulation screens. Repo examples: 128x128 faces at 150 epochs (female, male, hat, bald, eyeglasses, blond, anime).",
     technicalSpecs: [
-      { label: "Framework", value: "Keras, TensorFlow, Python" },
-      { label: "Model Architectures", value: "DCGAN (Deep Convolutional GAN) & CGAN (Conditional GAN)" },
-      { label: "Preprocessing", value: "OpenCV Haar Cascades automated face detection and normalization" },
-      { label: "Latent Dimension", value: "100-dimensional continuous normal vector space z" },
-      { label: "Optimization", value: "Adam Optimizer with tuned beta1=0.5 and learning rate scheduling" },
-      { label: "Capabilities", value: "Facial synthesis, latent space interpolation, attribute arithmetic" }
+      { label: "Framework", value: "TensorFlow" },
+      { label: "Architecture", value: "Conditional DCGAN (BatchNorm + LeakyReLU)" },
+      { label: "Conditioning", value: "Attribute Vectors (Bald, Blond, Eyeglasses, Hat, Smiling, ...)" },
+      { label: "Preprocessing", value: "OpenCV Haar-Cascade Face Detection & Alignment" },
+      { label: "Latent Dimension", value: "100" },
+      { label: "App", value: "Kivy Desktop UI" }
     ],
     highlights: [
-      "Engineered stable DCGAN training loop preventing mode collapse without gradient penalties.",
-      "Automated facial extraction pipeline using OpenCV Haar Cascades.",
-      "Demonstrated latent vector math: smiling vector + neutral face = synthesized smiling face.",
-      "Published complete open-source codebase on GitHub."
+      "Attribute-conditioned face generation and morphing.",
+      "Haar-cascade face alignment pipeline.",
+      "Latent-space interpolation between identities."
     ],
     schematicType: "face-dcgan",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Face-DCGAN---Keras", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_16/faces-female.jpg", caption: "DCGAN SYNTHESIS GRID, FEMALE LATENT SAMPLES" },
       { src: "/assets/projects/sys_16/faces-male.jpg", caption: "DCGAN SYNTHESIS GRID, MALE LATENT SAMPLES" },
       { src: "/assets/projects/sys_16/faces-anime.jpg", caption: "ANIME-DOMAIN TRANSFER SAMPLES" }
@@ -590,32 +533,27 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_17",
     title: "CUSTOM FPV RACER DRONES",
-    subtitle: "HIGH-THRUST 5-INCH BETAFLIGHT FREESTYLE & RACING PLATFORMS",
+    subtitle: "BETAFLIGHT FREESTYLE & RACING PLATFORMS",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["BETAFLIGHT", "FPV", "6S-LIPO", "BRUSHLESS-MOTORS", "DSHOT600", "CARBON-FIBER"],
+    tags: ["FPV", "DRONE", "BETAFLIGHT"],
     year: "2023",
     status: "FLIGHT_VERIFIED",
-    shortDescription: "Custom 5-inch FPV racing quadcopters featuring carbon fiber X-frames, 6S power architecture, 2207 brushless motors, Betaflight 8kHz PID loops, and low-latency 5.8GHz video transmission.",
-    detailedDescription: "Designed and built high-performance 5-inch FPV racing and acrobatic quadcopters. Assembled on 5mm 3K carbon fiber unibody frames with CNC aluminum camera cages. Outfitted with high-power 2207 1950KV brushless motors, 4-in-1 45A ESCs running BLHeli_32 and DShot600 protocol with bidirectional DShot RPM filtering. Powered by an STM32F7 flight controller running Betaflight with an 8kHz/8kHz gyro PID loop, delivering razor-sharp acro authority. Video subsystem features a 1200TVL low-latency camera paired with an adjustable 800mW 5.8GHz VTX and circularly polarized cloverleaf antennas.",
+    shortDescription: "Custom-built FPV racing and freestyle quadcopters, assembled from individual components and tuned in Betaflight.",
+    detailedDescription: "Built and flew custom FPV quadcopters: frame, motors, ESCs, flight controller, video transmitter and FPV camera assembled from individual components, wired, and tuned in Betaflight for freestyle and racing.",
     technicalSpecs: [
-      { label: "Frame Architecture", value: "5-inch True-X 3K Carbon Fiber (5mm chamfered arms)" },
-      { label: "Power Train", value: "2207 1950KV Brushless Motors on 6S 1300mAh 120C LiPo" },
-      { label: "Thrust-to-Weight", value: "> 12:1 power-to-weight ratio (top speed 140+ km/h)" },
-      { label: "Flight Controller", value: "STM32F722 + MPU6000 running Betaflight 4.4" },
-      { label: "ESC & Protocol", value: "45A 4-in-1 BLHeli_32 with Bi-directional DShot600 RPM Filtering" },
-      { label: "Video Subsystem", value: "1200TVL Micro FPV Cam + 5.8GHz 800mW VTX + Pagoda Antenna" }
+      { label: "Type", value: "FPV Racing / Freestyle Quadcopter" },
+      { label: "Firmware", value: "Betaflight" },
+      { label: "Build", value: "Component-Level Assembly" }
     ],
     highlights: [
-      "Custom PID tuning and dynamic notch filtering for locked-in, propwash-free flight.",
-      "12:1 thrust-to-weight ratio enables instantaneous vertical punchouts and acrobatic maneuvers.",
-      "Soldered custom wiring harnesses with low-ESR capacitors to suppress inductive voltage spikes.",
-      "Extensive acrobatic and race-track flight experience."
+      "Component-level quad builds.",
+      "Betaflight tuning."
     ],
     schematicType: "fpv",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM 5-INCH FPV FREESTYLE QUAD - CARBON FRAME" },
       { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED 3-INCH FPV, TOP VIEW" },
       { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
@@ -627,30 +565,24 @@ export const PROJECTS: Project[] = [
     title: "ARDUCOPTER GPS DRONE",
     subtitle: "AUTONOMOUS WAYPOINT MISSION MULTIROTOR & TELEMETRY",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["ARDUCOPTER", "PIXHAWK", "GPS-NAVIGATION", "MAVLINK", "MISSION-PLANNER"],
+    tags: ["ARDUCOPTER", "GPS", "DRONE", "TELEMETRY"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Autonomous multirotor drone built on a 32-bit Pixhawk flight controller running ArduCopter firmware, equipped with GPS/compass mast, MAVLink telemetry radio, and autonomous mission planning.",
-    detailedDescription: "Engineered an autonomous aerial robotics platform for waypoint navigation and aerial surveying. Centered around a Pixhawk 32-bit autopilot running ArduCopter firmware. Employs a U-blox M8N GPS receiver with an integrated digital compass elevated on a carbon fiber mast to isolate it from motor electromagnetic interference. Configured a 433MHz 500mW MAVLink telemetry radio transceiver linking the drone to a ground control station running QGroundControl and Mission Planner, executing fully automated takeoff, multi-point coordinate waypoint routes, geofenced boundaries, and failsafe Return-To-Launch (RTL).",
+    shortDescription: "ArduCopter-based GPS drone flying autonomous waypoint missions with ground-station telemetry.",
+    detailedDescription: "Built a multirotor running the ArduCopter firmware: autonomous waypoint mission planning, GPS positioning and live telemetry to a ground station.",
     technicalSpecs: [
-      { label: "Autopilot", value: "Pixhawk 2.4.8 (STM32F427 32-bit ARM Cortex-M4)" },
-      { label: "Firmware", value: "ArduCopter V4.x with EKF3 state estimation" },
-      { label: "Navigation Subsystem", value: "U-blox NEO-M8N GNSS + QMC5883L Triple-Axis Magnetometer" },
-      { label: "Telemetry Link", value: "433MHz 500mW 3DR Radio (MAVLink protocol, 2km range)" },
-      { label: "Autonomous Modes", value: "Auto-Waypoint, Guided, Loiter, RTL, Position Hold, Circle" },
-      { label: "Power Subsystem", value: "4S 5000mAh LiPo + High-Precision Hall-Effect Current Sensor" }
+      { label: "Firmware", value: "ArduCopter" },
+      { label: "Modes", value: "Autonomous Waypoint Missions" },
+      { label: "Telemetry", value: "Ground-Station Link" }
     ],
     highlights: [
-      "Configured EKF3 sensor fusion integrating accelerometer, gyro, barometer, and GPS data.",
-      "Executed autonomous GPS waypoint survey grids with sub-meter position hold accuracy.",
-      "Programmed automated battery voltage and RSSI fail-safes with return-to-launch procedures.",
-      "Live ground station HUD displaying airspeed, heading, altitude, and artificial horizon."
+      "Autonomous waypoint flights."
     ],
     schematicType: "drone",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" }
     ]
   },
@@ -659,30 +591,23 @@ export const PROJECTS: Project[] = [
     title: "FLYSKY FS-I6 FIRMWARE MOD",
     subtitle: "10-CHANNEL OPEN-SOURCE TRANSMITTER & TELEMETRY MODIFICATION",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["FLYSKY", "SWD-FLASHING", "ST-LINK", "OPEN-SOURCE", "TELEMETRY", "AFHDS-2A"],
+    tags: ["FLYSKY", "FIRMWARE", "RC", "MOD"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Hardware reverse engineering and SWD firmware upgrade of the FlySky FS-i6 radio transmitter, unlocking 10 full proportional channels, flight timers, and iBus/sBus telemetry streams.",
-    detailedDescription: "Upgraded the capabilities of the budget FlySky FS-i6 2.4GHz AFHDS 2A transmitter through embedded firmware modding. Connected an ST-Link V2 programmer directly to the transmitter mainboard SWD (Serial Wire Debug) header to flash an open-source patched firmware. Expanded the stock 6-channel limitation to 10 fully proportional channels mapped to auxiliary switches and potentiometers. Enabled digital RSSI error rate reporting on the primary LCD, multi-stage flight timer alarms, and configured FS-iA6B/iA10B receivers to stream single-wire digital iBus telemetry directly into flight controller UART ports.",
+    shortDescription: "FlySky FS-i6 transmitter modified with community open-source firmware for extra channels and telemetry.",
+    detailedDescription: "Modified a FlySky FS-i6 radio transmitter with community open-source firmware, extending its channel count and enabling telemetry display.",
     technicalSpecs: [
-      { label: "Transmitter Hardware", value: "FlySky FS-i6 (STM32 / ARM Cortex-M architecture)" },
-      { label: "Flashing Tool", value: "ST-Link V2 Programmer via SWD (SWDIO / SWCLK / GND)" },
-      { label: "Firmware Mod", value: "Open-source FS-i6 10-channel Modded Firmware" },
-      { label: "Channel Count", value: "Expanded from 6 to 10 Proportional Channels" },
-      { label: "Telemetry Protocol", value: "AFHDS 2A with digital iBus and sBus output" },
-      { label: "Display Features", value: "Custom LCD screens: RSSI, SNR, pack voltage, dual flight timers" }
+      { label: "Radio", value: "FlySky FS-i6" },
+      { label: "Mod", value: "Community Open-Source Firmware" }
     ],
     highlights: [
-      "Overrode factory manufacturer channel restrictions without buying expensive transmitters.",
-      "Enabled single-wire serial iBus protocol to eliminate cable clutter to drone flight controllers.",
-      "Configured audio alarms for real-time radio link quality degradation.",
-      "Fully documented wiring pinouts and flashing steps for the maker community."
+      "Extended a budget transmitter's capabilities."
     ],
     schematicType: "flysky",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_19/img18.jpg", caption: "FLYSKY FS-I6 - FIRMWARE-MODDED TRANSMITTER" },
       { src: "/assets/projects/sys_19/img19.jpg", caption: "FS-I6 FACEPLATE & GIMBAL CONTROLS" },
       { src: "/assets/projects/sys_19/img20.jpg", caption: "MODDED FS-I6 PAIR WITH TRAINER LINK" },
@@ -695,27 +620,21 @@ export const PROJECTS: Project[] = [
     title: "PWNAGOTCHI: AI WPA AUDITOR",
     subtitle: "REINFORCEMENT LEARNING HANDSHAKE HARVESTER & E-PAPER RIG",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["RPI-ZERO-W", "A2C-RL", "E-PAPER", "BETTERCAP", "WPA-HANDSHAKES", "PMKID"],
+    tags: ["PWNAGOTCHI", "RASPBERRY-PI", "WIFI-SECURITY", "E-PAPER"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Autonomous cybernetic Wi-Fi auditing companion built on Raspberry Pi Zero W and a Waveshare e-paper display, powered by deep reinforcement learning (A2C) to harvest WPA/WPA2 handshakes.",
-    detailedDescription: "Constructed and deployed a dedicated Pwnagotchi wireless security appliance. Built on a Raspberry Pi Zero W paired with a Waveshare 2.13-inch tri-color E-Paper display and a PiSugar LiPo battery management unit. Operates Bettercap in monitor mode while running an Advantage Actor-Critic (A2C) neural network algorithm that explores Wi-Fi channels, learns environmental channel occupancy, and selectively injects deauthentication association frames. Captures full WPA/WPA2 4-way handshakes and client-less PMKID frames into PCAP logs for offline Hashcat dictionary audits, while rendering emotive facial expressions based on internal neural reward states.",
+    shortDescription: "A Pwnagotchi build: the open-source, AI-driven WPA handshake-capture rig on a Raspberry Pi Zero with an e-paper display.",
+    detailedDescription: "Built a Pwnagotchi - the open-source project that uses a neural network to drive Wi-Fi handshake capture for WPA security auditing - on a Raspberry Pi Zero with an e-paper face display.",
     technicalSpecs: [
-      { label: "Host Hardware", value: "Raspberry Pi Zero W (Broadcom BCM2835 @ 1GHz, 512MB RAM)" },
-      { label: "Display Subsystem", value: "Waveshare 2.13\" V2 Tri-Color E-Paper Display (SPI interface)" },
-      { label: "Power Subsystem", value: "PiSugar 1200mAh LiPo UPS with I2C battery telemetry" },
-      { label: "AI Engine", value: "A2C (Advantage Actor-Critic) Reinforcement Learning" },
-      { label: "Wireless Stack", value: "Nexmon firmware patch enabling monitor mode & frame injection" },
-      { label: "Capture Output", value: "PCAP handshake packets with 22000 Hashcat PMKID format" }
+      { label: "Platform", value: "Raspberry Pi Zero" },
+      { label: "Display", value: "E-Paper" },
+      { label: "Software", value: "Pwnagotchi (Open-Source)" }
     ],
     highlights: [
-      "Trained reinforcement learning agent in real-world RF environments to maximize handshake yield.",
-      "Implemented Nexmon low-level driver patch for 802.11 monitor mode on Broadcom silicon.",
-      "Designed custom 3D-printed snap-fit protective enclosure with battery power pass-through.",
-      "Automated automated conversion of captured PCAP files for GPU Hashcat cluster cracking."
+      "Portable WPA security-auditing rig."
     ],
     schematicType: "pwnagotchi",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
@@ -724,56 +643,42 @@ export const PROJECTS: Project[] = [
     title: "ESP8266/ESP32 WIFI DEAUTHER",
     subtitle: "802.11 RAW FRAME INJECTION & SECURITY AUDITING PLATFORM",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["ESP8266", "ESP32", "802.11", "PACKET-INJECTION", "PENETRATION-TESTING"],
+    tags: ["ESP32", "WIFI-SECURITY", "802.11"],
     year: "2022",
     status: "OPERATIONAL",
-    shortDescription: "Embedded wireless penetration testing hardware leveraging raw 802.11 frame injection on Espressif microcontrollers to conduct deauthentication attacks, beacon spamming, and rogue AP detection.",
-    detailedDescription: "Programmed and deployed dedicated 802.11 wireless penetration testing devices on ESP8266 and ESP32 silicon. Exploited the low-level SDK capability to craft and broadcast raw 802.11 management frames (subtype 0x000C Deauthentication). Configured automated security audit routines including targeted client-AP deauth testing (evaluating 802.11w Protected Management Frame adoption), beacon frame flood testing to benchmark smartphone Wi-Fi scanning performance, and probe request logging to monitor client MAC randomization behaviors in public spaces.",
+    shortDescription: "ESP8266/ESP32 Wi-Fi deauther build for 802.11 security research - raw frame injection and deauthentication testing.",
+    detailedDescription: "Built a Wi-Fi deauther on ESP8266/ESP32: raw 802.11 frame injection for deauthentication and security-auditing experiments in a controlled environment.",
     technicalSpecs: [
-      { label: "Target Microcontroller", value: "Espressif ESP8266 / ESP32 with custom antenna mod" },
-      { label: "RF Band", value: "2.4GHz ISM Band (Channels 1 - 14)" },
-      { label: "Frame Capabilities", value: "Raw 802.11 Management Frame Transmission (Deauth, Disassoc, Beacon)" },
-      { label: "Interface", value: "Captive Portal Web UI + 0.96\" I2C OLED Display + Rotary Encoder" },
-      { label: "Packet Rate", value: "Up to 1000 injected frames per second" },
-      { label: "Power Draw", value: "80mA idle / 170mA transmitting (portable LiPo powered)" }
+      { label: "Platform", value: "ESP8266 / ESP32" },
+      { label: "Focus", value: "802.11 Frame Injection & Deauth Testing" }
     ],
     highlights: [
-      "Demonstrated the vulnerability of legacy 802.11b/g/n networks lacking 802.11w PMF protection.",
-      "Engineered portable pocket form-factor with integrated OLED screen and LiPo battery.",
-      "Performed controlled wireless resilience testing for local network infrastructures.",
-      "Analyzed MAC address tracking and probed SSIDs emitted by modern smartphones."
+      "Hands-on 802.11 protocol security research."
     ],
     schematicType: "deauther",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
   {
     id: "SYS_22",
     title: "LOCAL HOME ASSISTANT HUB",
-    subtitle: "AIR-GAPPED SMART HOME AUTOMATION & TELEMETRY HUB",
+    subtitle: "LOCAL-FIRST SMART HOME AUTOMATION & TELEMETRY HUB",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["HOME-ASSISTANT", "ZIGBEE2MQTT", "RPI4", "ESPHOME", "LOCAL-FIRST", "PRIVACY"],
+    tags: ["HOME-ASSISTANT", "AUTOMATION", "SELF-HOSTED"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Air-gapped, privacy-focused home automation server on Raspberry Pi 4 with a CC2652P Zigbee 3.0 coordinator, Zigbee2MQTT, local MQTT message bus, and ESPHome custom sensor nodes.",
-    detailedDescription: "Architected a local-first, zero-cloud home automation and environmental telemetry infrastructure running Home Assistant OS on a dedicated Raspberry Pi 4. Integrated an external Texas Instruments CC2652P Zigbee 3.0 USB coordinator with high-gain dipole antenna, running Zigbee2MQTT to orchestrate over 40 wireless sensors (temperature, humidity, millimeter-wave human presence, door contacts, and power meters). Deployed custom ESP32/ESP8266 microcontrollers running ESPHome over an isolated IoT VLAN communicating via an encrypted local MQTT broker, logging all environmental telemetry into InfluxDB and Grafana with zero external cloud dependencies.",
+    shortDescription: "Self-hosted Home Assistant hub running the home's automation and telemetry - local-first, no cloud dependence.",
+    detailedDescription: "Set up a local Home Assistant server for smart-home automation: devices, automations and telemetry dashboards running on-premises.",
     technicalSpecs: [
-      { label: "Host Hardware", value: "Raspberry Pi 4 Model B (4GB RAM) + Kingston SSD Boot" },
-      { label: "Coordinator Hardware", value: "TI CC2652P Zigbee 3.0 USB Dongle (+20dBm amplifier)" },
-      { label: "Protocol Stack", value: "Zigbee2MQTT, Mosquitto MQTT Broker, ESPHome, Z-Wave JS" },
-      { label: "Custom Nodes", value: "ESP32 mmWave Radar (LD2410) + BME280 Environmental Sensors" },
-      { label: "Network Topology", value: "Isolated IoT VLAN with blocked WAN egress, local DNS" },
-      { label: "Automation Engine", value: "Native Home Assistant Automations + Node-RED Flows" }
+      { label: "Platform", value: "Home Assistant" },
+      { label: "Scope", value: "Home Automation & Telemetry" }
     ],
     highlights: [
-      "100% offline functionality: all lights, climate control, and security run locally.",
-      "Sub-meter millimeter-wave radar human presence detection eliminating PIR timeouts.",
-      "Real-time power monitoring across appliances with automated peak-tariff shifting.",
-      "Long-term telemetry logging with InfluxDB and custom Grafana dashboards."
+      "Local-first smart home."
     ],
     schematicType: "homeassistant",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
@@ -782,30 +687,23 @@ export const PROJECTS: Project[] = [
     title: "HEADLESS OCTOPRINT SERVERS",
     subtitle: "DISTRIBUTED 3D PRINT FARM MANAGEMENT & G-CODE TELEMETRY",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["OCTOPRINT", "RASPBERRY-PI", "PRINT-FARM", "WEBCAM-STREAMING", "SERIAL-CDC"],
+    tags: ["OCTOPRINT", "3D-PRINTING", "HEADLESS"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Headless Raspberry Pi print server network providing remote G-code telemetry, 1080p camera inspection, bed mesh visualization, and automated thermal runaway cutoff for 3D printers.",
-    detailedDescription: "Deployed a distributed print management network utilizing headless Raspberry Pi servers running OctoPrint to control multiple 3D printers. Connected to printer mainboards via high-speed USB CDC serial at 250,000 baud. Integrated wide-angle 1080p USB camera streams for real-time visual inspection, spaghetti-detection computer vision plugins, bed leveling visualizer meshes derived from inductive/BLTouch probes, and remote smart plug relays that automatically disconnect AC power if temperature deviations indicate a thermal runaway hazard.",
+    shortDescription: "Headless OctoPrint servers for remote 3D-print management and monitoring.",
+    detailedDescription: "Run headless OctoPrint servers to manage, queue and monitor 3D printers remotely.",
     technicalSpecs: [
-      { label: "Server Platform", value: "Raspberry Pi 3B+ / Pi 4 running OctoPi Linux" },
-      { label: "Printer Interface", value: "Direct USB Serial (CH340 / CP2102) @ 250,000 baud" },
-      { label: "Camera Stream", value: "1080p 30fps MJPEG WebRTC low-latency stream" },
-      { label: "Safety Features", value: "Smart Relay GPIO cut-off on thermal runaway alarm" },
-      { label: "Analysis Tools", value: "Bed Level Visualizer, Print Time Genius, G-Code Viewer" },
-      { label: "API Integration", value: "REST API & WebSockets for multi-printer dashboard monitoring" }
+      { label: "Software", value: "OctoPrint" },
+      { label: "Use", value: "Remote Print Management" }
     ],
     highlights: [
-      "Eliminated SD card swapping with direct network-sliced G-code uploading.",
-      "Engineered automated thermal runaway emergency relay power cutoff.",
-      "Streamed high-definition print progress and automated layer-lapse time-lapse generation.",
-      "Centralized multi-printer operational status in a single unified dashboard."
+      "Remote management of the print fleet."
     ],
     schematicType: "octoprint",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_23/img2.jpg", caption: "OCTOPRINT WEB INTERFACE - LIVE JOB TELEMETRY" }
     ]
   },
@@ -814,59 +712,44 @@ export const PROJECTS: Project[] = [
     title: "RESONANT AIR-CORE TESLA COIL",
     subtitle: "SPARK-GAP HIGH-FREQUENCY HIGH-VOLTAGE GENERATOR",
     category: "HARDWARE & FABRICATION",
-    tags: ["TESLA-COIL", "HIGH-VOLTAGE", "RESONANCE", "SPARK-GAP", "CORONA-DISCHARGE"],
+    tags: ["TESLA-COIL", "HIGH-VOLTAGE"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Classic spark-gap resonant air-core Tesla coil featuring a flat spiral copper primary, high-voltage pulse capacitor tank, 1000-turn secondary, and toroidal top load producing 30cm+ corona discharges.",
-    detailedDescription: "Engineered a classic Spark Gap Tesla Coil (SGTC) to study high-frequency resonant transformers. Powered by a high-voltage neon sign transformer (NST) charging a custom polypropylene plate pulse capacitor bank. The primary circuit features a flat pancake spiral wound from heavy 6mm copper tubing and an adjustable multi-segment quenched spark gap with forced fan cooling. The secondary resonant coil consists of over 1,000 turns of 32 AWG enameled copper wire wound around a 110mm PVC cylinder, terminated with a spun aluminum toroid capacitor. At resonance (~250kHz), the system generates brilliant 30cm+ electrical corona breakout arcs and wirelessly lights gas-discharge tubes.",
+    shortDescription: "A spark-gap air-core Tesla coil built around a hand-wound secondary.",
+    detailedDescription: "Built a spark-gap Tesla coil: a hand-wound air-core secondary, a primary tank circuit and a spark gap, generating high-voltage, high-frequency discharges.",
     technicalSpecs: [
-      { label: "Resonant Frequency", value: "~250 kHz (calculated and tuned)" },
-      { label: "Input Power Source", value: "High-Voltage Transformer (9kV @ 30mA)" },
-      { label: "Primary Tank", value: "Heavy 6mm Copper Tubing Spiral + Multi-Mini-Cap (MMC) Tank" },
-      { label: "Secondary Winding", value: "1,000 turns 32 AWG Enameled Copper Wire on 110mm PVC" },
-      { label: "Top Load", value: "Spun Aluminum Toroid (high capacitance, breakout point)" },
-      { label: "Spark Discharge", value: "> 30 cm (12+ inches) branching air discharges" }
+      { label: "Type", value: "Spark-Gap Air-Core Tesla Coil" },
+      { label: "Secondary", value: "Hand-Wound" }
     ],
     highlights: [
-      "Precisely tuned primary and secondary LC tanks to exact quarter-wave resonance.",
-      "Engineered quenched multi-gap spark array with forced air cooling to prevent arc latching.",
-      "Demonstrated wireless electromagnetic energy transmission lighting fluorescent tubes 2m away.",
-      "Constructed RF strike rail ground to protect primary components from flashovers."
+      "High-voltage resonant discharges."
     ],
     schematicType: "tesla-coil",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
   {
     id: "SYS_25",
     title: "ELECTROLYSIS METAL PLATING",
-    subtitle: "ELECTROCHEMICAL COPPER, NICKEL & ZINC SURFACE COATING",
+    subtitle: "ELECTROCHEMICAL NICKEL PLATING & RUST REMOVAL",
     category: "HARDWARE & FABRICATION",
-    tags: ["ELECTROPLATING", "CHEMISTRY", "CONDUCTIVE-GRAPHITE", "SURFACE-FINISHING"],
+    tags: ["ELECTROCHEMISTRY", "PLATING", "RESTORATION"],
     year: "2023",
     status: "OPERATIONAL",
-    shortDescription: "Electrochemical plating bath depositing uniform copper, nickel, and zinc metallic coatings onto metallic objects and 3D printed plastic parts pre-treated with conductive graphite spray.",
-    detailedDescription: "Constructed an electrochemical plating setup for surface functionalization of metals and 3D prints. Formulated copper sulfate acid baths, Watts nickel electrolyte baths, and zinc solutions with organic brightening additives. To plate non-conductive plastic 3D prints (PLA/resin), developed a surface preparation technique using ultra-fine conductive colloidal graphite spray to establish electrical continuity. Implemented a temperature-controlled, magnetically stirred plating tank powered by a precision constant-current DC power supply to ensure uniform ion migration and dense, mirror-bright metallic coatings.",
+    shortDescription: "Electrochemistry bench work: nickel plating and electrolysis-based rust removal.",
+    detailedDescription: "Electrochemical surface work: nickel plating of metal parts and electrolysis rust removal, with home-built bath setups.",
     technicalSpecs: [
-      { label: "Plating Chemistries", value: "Acid Copper (CuSO4 + H2SO4), Watts Nickel, Zinc Sulfate" },
-      { label: "Substrates Plated", value: "Steel, Brass, Copper, and 3D Printed Plastics (PLA/Resin)" },
-      { label: "Conductive Pre-Treatment", value: "Colloidal Graphite Aerosol Dispersion (<50 ohms/sq)" },
-      { label: "Power Regulation", value: "Precision CC (Constant Current) DC Bench Supply (0.1 - 5A)" },
-      { label: "Tank Environment", value: "Magnetic Impeller Stirrer + Constant 45°C Thermal Bath" },
-      { label: "Coating Thickness", value: "15 - 50 microns (controllable via Faraday deposition time)" }
+      { label: "Processes", value: "Nickel Plating, Electrolysis Rust Removal" }
     ],
     highlights: [
-      "Engineered reliable electroplating on 3D printed parts for metallic appearance and EMI shielding.",
-      "Calibrated current density (mA/cm²) to eliminate dendritic nodules and burning.",
-      "Achieved high-adhesion mirror-finish chrome-like nickel coatings on functional prototypes.",
-      "Safely managed chemical neutralisation, wastewater filtering, and ventilation."
+      "Plated and restored metal parts."
     ],
     schematicType: "electrolysis",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_25/img103.jpg", caption: "NICKEL ELECTROPLATING BATH IN PROGRESS" },
       { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" }
     ]
@@ -876,30 +759,22 @@ export const PROJECTS: Project[] = [
     title: "CUSTOM MULTI-RAIL BENCH LAB PSU",
     subtitle: "REGULATED HIGH-PRECISION CC/CV LABORATORY POWER SUPPLY",
     category: "HARDWARE & FABRICATION",
-    tags: ["BENCHTOP-PSU", "CC-CV", "LINEAR-REGULATOR", "BUCK-BOOST", "LAB-INSTRUMENT"],
+    tags: ["PSU", "ELECTRONICS", "BENCH"],
     year: "2022",
     status: "OPERATIONAL",
-    shortDescription: "Custom multi-rail electronics bench power supply combining linear low-noise rails (3.3V, 5V, ±12V) with variable 0-30V / 0-10A CC/CV buck-boost regulation and digital metering.",
-    detailedDescription: "Designed and fabricated a permanent laboratory bench power supply tailored for electronics prototyping. Integrated a heavy toroidal step-down transformer followed by low-noise linear regulators providing fixed reference rails (+3.3V, +5V, ±12V) with ultra-low ripple for sensitive analog and RF circuits. Added dual high-efficiency DC-DC buck-boost converters with ten-turn precision wirewound potentiometers delivering 0-30V continuously variable outputs with adjustable current limits (0-10A). Equipped with bright 4-digit LED volt/amp displays, short-circuit crowbar protection, and thermal fan speed controllers in a ventilated grounded steel chassis.",
+    shortDescription: "Custom multi-rail bench power supply built for the electronics workbench.",
+    detailedDescription: "Built a multi-output bench power supply for lab electronics work.",
     technicalSpecs: [
-      { label: "Variable Output", value: "0 - 30.0 V DC, 0 - 10.0 A (Continuously Variable CC/CV)" },
-      { label: "Fixed Reference Rails", value: "+3.3V (2A), +5.0V (3A), +12.0V (2A), -12.0V (1A Linear)" },
-      { label: "Primary Transformer", value: "250VA Low-Flux Toroidal Isolation Transformer" },
-      { label: "Ripple & Noise", value: "< 2mV RMS on linear rails, < 25mV on switching rails" },
-      { label: "Protection", value: "Short-Circuit Crowbar, Thermal Cutoff, Reverse Polarity Diodes" },
-      { label: "Metering", value: "Independent 4-digit dual LED readouts with 10mA resolution" }
+      { label: "Type", value: "Multi-Rail Bench PSU" }
     ],
     highlights: [
-      "Combines ultra-low-noise linear rails for audio/RF with high-power switching outputs.",
-      "Fine ten-turn potentiometers allow micro-volt precision voltage adjustments.",
-      "Heavy-duty banana binding posts with chassis safety grounding.",
-      "Reliable daily workhorse powering all embedded microcontrollers and motor tests."
+      "Powers the electronics workbench."
     ],
     schematicType: "psu",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_26/img77.jpg", caption: "FRONT PANEL LAYOUT - OUTPUT POSTS & METER CUTOUT" },
       { src: "/assets/projects/sys_26/img79.jpg", caption: "ENCLOSURE ASSEMBLY - TOP CONTROLS" },
       { src: "/assets/projects/sys_26/img80.jpg", caption: "ATX DONOR SUPPLY & WIRING HARNESS - BUILD BENCH" },
@@ -911,59 +786,49 @@ export const PROJECTS: Project[] = [
     title: "CRT TV VECTOR OSCILLOSCOPE",
     subtitle: "MAGNETIC YOKE ANALOG X-Y VECTOR MONITOR",
     category: "HARDWARE & FABRICATION",
-    tags: ["CRT-TV", "HIGH-VOLTAGE", "VECTOR-GRAPHICS", "LISSAJOUS", "ANALOG-ELECTRONICS"],
+    tags: ["CRT", "ANALOG", "VECTOR-DISPLAY"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
-    shortDescription: "Repurposed vintage CRT television converted into an X-Y magnetic vector monitor, driven by dual high-power audio amplifiers to display real-time analog Lissajous curves and audio vector waveforms.",
-    detailedDescription: "Converted a discarded cathode ray tube (CRT) color television into an analog X-Y vector oscilloscope. Safely discharged the 25kV anode button, disconnected the stock horizontal line-sweep flyback circuit, and separated the vertical and horizontal magnetic deflection yoke coils. Designed an impedance-matching interface feeding both yoke coils through dual Class-AB high-current audio power amplifiers. Feeding stereo audio signals or function generator outputs into the channels directly deflects the electron beam in two axes, painting brilliant green/white Lissajous figures, vector music synthesizers, and real-time audio waveforms directly onto the phosphor faceplate.",
+    shortDescription: "CRT television converted into an X-Y vector display by driving its deflection yoke directly.",
+    detailedDescription: "Converted a CRT television into an analog X-Y vector monitor: custom drive circuitry feeds the magnetic deflection yoke to draw vector graphics on the tube.",
     technicalSpecs: [
-      { label: "Display Tube", value: "Salvaged Color/Monochrome Cathode Ray Tube (CRT)" },
-      { label: "Acceleration Anode", value: "~20kV High Voltage Flyback (retained with safety limits)" },
-      { label: "Deflection Method", value: "Magnetic Deflection Yoke Coils (Direct X-Y Audio Drive)" },
-      { label: "Amplifier Drive", value: "Dual 50W TDA7297 / LM3886 Class-AB Audio Amplifiers" },
-      { label: "Bandwidth", value: "DC to ~20 kHz (acoustic & ultrasonic vector range)" },
-      { label: "Inputs", value: "Standard 3.5mm Stereo RCA / Dual BNC signal generators" }
+      { label: "Display", value: "Salvaged CRT (Magnetic Deflection)" },
+      { label: "Drive", value: "Custom X-Y Deflection Circuit" }
     ],
     highlights: [
-      "Safely modified high-voltage CRT chassis without triggering EHT shutdown circuits.",
-      "Transformed standard television raster into smooth, continuous analog vector beam.",
-      "Displayed mesmerizing Lissajous curves, music visualizations, and vector graphics.",
-      "Installed safety bleeder circuits and isolated input transformer stages."
+      "Vector graphics on a salvaged tube."
     ],
     schematicType: "crt-vector",
-    links: [
+        links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
   {
     id: "SYS_28",
-    title: "REAL-TIME HAZARD & FIRE DETECTION CNN",
-    subtitle: "DEEP CONVOLUTIONAL COMPUTER VISION SAFETY PIPELINE",
+    title: "FIRE & SMOKE DETECTION CNN",
+    subtitle: "VGG16 TRANSFER-LEARNING IMAGE CLASSIFIER",
     category: "SOFTWARE & SYSTEMS",
-    tags: ["CNN", "TENSORFLOW", "OPENCV", "FIRE-DETECTION", "REAL-TIME", "VGG16"],
-    year: "2021",
+    tags: ["DEEP-LEARNING", "KERAS", "VGG16", "COMPUTER-VISION"],
+    year: "2019",
     status: "COMPLETED",
-    shortDescription: "Real-time computer vision hazard detection system using deep convolutional neural networks (custom CNN / fine-tuned VGG16) in TensorFlow/OpenCV to detect flame and smoke in video feeds.",
-    detailedDescription: "Engineered an autonomous real-time visual safety monitoring system (`Real-Time-Fire-Detection-CNN`) in Python with TensorFlow, Keras, and OpenCV. Curated and pre-processed a comprehensive image dataset containing diverse indoor and outdoor fire, smoke, and non-fire industrial scenes. Fine-tuned deep convolutional networks (including VGG16 backbones and lightweight CNNs) with spatial dropout and data augmentation. Implemented a real-time OpenCV video stream inference pipeline with dynamic bounding-box localization, confidence thresholding, and false-positive suppression against incandescent bulbs and sunsets for surveillance cameras and drone inspection.",
+    shortDescription: "A Keras image classifier that detects fire and smoke in images, using transfer learning on a VGG16 base.",
+    detailedDescription: "A fire and smoke image classifier built in Keras: a frozen ImageNet-pretrained VGG16 base with a dense head, trained on a fire/smoke dataset in three classes (fire, neutral, smoke) at 150x150 input with data augmentation, early stopping and checkpointing. The repo includes training, continued-training, augmentation and test scripts.",
     technicalSpecs: [
-      { label: "Deep Learning Stack", value: "Python, TensorFlow, Keras, OpenCV" },
-      { label: "Model Backbones", value: "Custom CNN + Fine-Tuned VGG16 Transfer Learning" },
-      { label: "Dataset", value: "Curated Fire & Smoke Multi-Class Dataset with Augmented Lighting" },
-      { label: "Inference Latency", value: "< 25ms per frame on GPU / 40+ FPS on edge hardware" },
-      { label: "Capabilities", value: "Real-time video classification, bounding-box localization, alarm triggers" },
-      { label: "Evaluation", value: "> 94% validation accuracy with high recall on subtle smoke plumes" }
+      { label: "Framework", value: "Keras" },
+      { label: "Base", value: "VGG16 (ImageNet, Frozen) + Dense Head" },
+      { label: "Classes", value: "Fire / Neutral / Smoke" },
+      { label: "Input", value: "150x150" },
+      { label: "Training", value: "Augmentation, Early Stopping, Checkpointing" }
     ],
     highlights: [
-      "Trained model to discern true flame flickering from deceptive bright light sources.",
-      "Optimized model inference pipeline for high framerate processing on live camera streams.",
-      "Engineered automated audio alarm and event-logging triggers upon hazard detection.",
-      "Published complete open-source training and inference scripts on GitHub."
+      "Transfer learning on VGG16.",
+      "Three-class fire/smoke/neutral classifier."
     ],
     schematicType: "fire-cnn",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Real-Time-Fire-Detection-CNN", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_28/model-architecture.png", caption: "CNN ARCHITECTURE (KERAS PLOT)" },
       { src: "/assets/projects/sys_28/sample-fire.jpg", caption: "POSITIVE CLASS SAMPLE, FIRE" },
       { src: "/assets/projects/sys_28/sample-negative.jpg", caption: "NEGATIVE CLASS SAMPLE, NO FIRE" }
@@ -974,86 +839,75 @@ export const PROJECTS: Project[] = [
     title: "NEAT AUTONOMOUS GAMING AGENT",
     subtitle: "NEUROEVOLUTION OF AUGMENTING TOPOLOGIES IN ICY TOWER",
     category: "SOFTWARE & SYSTEMS",
-    tags: ["NEAT", "GENETIC-ALGORITHM", "PYGAME", "REINFORCEMENT-LEARNING", "GRAPHVIZ"],
+    tags: ["NEAT", "PYGAME", "NEUROEVOLUTION", "GAME-AI"],
     year: "2020",
     status: "COMPLETED",
-    shortDescription: "Recreated the classic game Icy Tower in Python/PyGame and trained an autonomous neural agent using Neuroevolution of Augmenting Topologies (NEAT) to master platform climbing.",
-    detailedDescription: "Engineered an artificial intelligence agent to master platform navigation without human hand-crafting (`Icy-Tower_NEAT_AI`). Rebuilt the mechanics of Icy Tower from scratch in Python using PyGame, including player momentum, gravity, dynamic camera scrolling, and procedural platform placement. Integrated the NEAT (Neuroevolution of Augmenting Topologies) genetic algorithm, exposing sensory inputs (relative platform distances, player velocities, screen bounds). Evaluated populations across hundreds of generations, allowing complex network topologies (nodes and recurrent connections) to evolve naturally while visualizing speciation and fitness progress via Graphviz.",
+    shortDescription: "An Icy Tower clone built in PyGame, with a bot trained using the NEAT neuroevolution algorithm - play, train and test modes.",
+    detailedDescription: "A clone of the Icy Tower game built in PyGame, written as a platform for developing an AI bot: the bot is trained with NEAT (NeuroEvolution of Augmenting Topologies), and the game has play, train-bot and test-bot modes.",
     technicalSpecs: [
-      { label: "Game Engine", value: "Custom Python & PyGame implementation of Icy Tower" },
-      { label: "AI Algorithm", value: "NEAT (Neuroevolution of Augmenting Topologies)" },
-      { label: "Input Telemetry", value: "Player (X, Y, Vx, Vy), Nearest 4 Platform (X, Y, Width, Type)" },
-      { label: "Outputs", value: "Action probabilities (Move Left, Move Right, Jump)" },
-      { label: "Population Parameters", value: "100 genomes per generation, dynamic speciation threshold" },
-      { label: "Visualization", value: "Graphviz SVG real-time network topology visualizer" }
+      { label: "Game", value: "PyGame Icy Tower Clone" },
+      { label: "AI", value: "NEAT (python-neat)" },
+      { label: "Modes", value: "Play / Train Bot / Test Bot" }
     ],
     highlights: [
-      "Rebuilt complete physics and collision system of the classic game in PyGame.",
-      "NEAT agents discovered wall-bouncing and momentum combo jumps autonomously.",
-      "Graphviz visualizers tracked the evolution of simple networks into complex brain topologies.",
-      "Published complete open-source codebase on GitHub."
+      "Neuroevolved game bot."
     ],
     schematicType: "icy-tower-neat",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Icy-Tower_NEAT_AI", type: "github" }
     ],
-    images: [
+        images: [
       { src: "/assets/projects/sys_29/gameplay.png", caption: "NEAT AGENT POPULATION TRAINING RUN" }
     ]
   },
   {
     id: "SYS_30",
-    title: "TORSO RADIOGRAPHY PULMONARY CLASSIFIER",
-    subtitle: "DEEP LEARNING PNEUMONIA DETECTION FROM CHEST X-RAYS",
+    title: "PNEUMONIA X-RAY CLASSIFIER",
+    subtitle: "KERAS VGG16 TRANSFER LEARNING ON CHEST X-RAYS",
     category: "SOFTWARE & SYSTEMS",
-    tags: ["DEEP-LEARNING", "PYTORCH", "KERAS", "MEDICAL-IMAGING", "TRANSFER-LEARNING"],
-    year: "2021",
+    tags: ["DEEP-LEARNING", "KERAS", "MEDICAL-IMAGING", "TRANSFER-LEARNING"],
+    year: "2020",
     status: "COMPLETED",
-    shortDescription: "Biomedical computer vision diagnostic system using deep convolutional transfer learning in Keras/TensorFlow to detect bacterial and viral pneumonia in chest X-ray radiographs.",
-    detailedDescription: "Developed an automated medical image diagnostic classifier (`Pneomonia-Detector`) to analyze chest radiography (anterior-posterior torso X-rays). Applied deep convolutional neural networks with transfer learning architectures, utilizing pre-trained image backbones fine-tuned on clinical chest X-ray datasets. Designed custom data augmentation strategies (affine rotations, random zooms, horizontal flips) to handle medical dataset imbalances. Evaluated sensitivity and specificity curves (ROC-AUC) to ensure high clinical recall for early pneumonia identification.",
+    shortDescription: "A Keras model (VGG16 with two added dense layers) that distinguishes a healthy chest X-ray from one with pneumonia. Reached 92% accuracy (author-reported; the test split is not documented in the repo). A learning project.",
+    detailedDescription: "A chest X-ray classifier built in Keras: a pretrained VGG16 with two added dense layers, trained to distinguish healthy torso X-rays from pneumonia. Reached 92% accuracy (author-reported; the dataset split is not documented in the repository). A learning project.",
     technicalSpecs: [
-      { label: "Framework", value: "Keras, TensorFlow, Python, Matplotlib, Scikit-learn" },
-      { label: "Architecture", value: "Deep Convolutional Neural Network with Transfer Learning Backbones" },
-      { label: "Dataset", value: "Curated Chest X-Ray Radiography Dataset (Normal vs. Pneumonia)" },
-      { label: "Evaluation Metrics", value: "Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC Curve" },
-      { label: "Image Preprocessing", value: "Adaptive histogram equalization & multi-scale normalization" }
+      { label: "Framework", value: "Keras" },
+      { label: "Architecture", value: "VGG16 + Two Dense Layers" },
+      { label: "Task", value: "Healthy vs Pneumonia Chest X-Ray" },
+      { label: "Accuracy", value: "92% (author-reported)" }
     ],
     highlights: [
-      "Engineered automated preprocessing pipeline for DICOM/JPEG chest radiographs.",
-      "Trained model with weighted loss functions to prioritize high recall and minimize false negatives.",
-      "Achieved >92% test accuracy on held-out clinical validation sets.",
-      "Published complete open-source training scripts on GitHub."
+      "92% accuracy (author-reported).",
+      "VGG16 transfer learning on chest X-rays."
     ],
     schematicType: "pneumonia-xray",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Pneomonia-Detector", type: "github" }
     ]
   },
   {
     id: "SYS_31",
     title: "RING-0 KERNEL DRIVER & MEMORY EXPLOITATION",
-    subtitle: "WINDOWS KMDF DRIVER, MEMORY HOOKING & HEAP EXPLOITATION",
+    subtitle: "WINDOWS KERNEL DRIVER, PROCESS MEMORY ACCESS & HEAP EXPLOITATION",
     category: "RF, EMBEDDED & SECURITY",
-    tags: ["KERNEL-MODE", "KMDF", "C++", "CR3-PAGING", "REVERSE-ENGINEERING", "HEAPLAB"],
+    tags: ["KERNEL-MODE", "C++", "REVERSE-ENGINEERING", "HEAPLAB", "DLL-INJECTION"],
     year: "2023",
     status: "VERIFIED",
-    shortDescription: "Windows Kernel-Mode Driver (KMDF) operating at Ring 0 for virtual memory manipulation, CR3 control register translation, usermode API hook bypasses, and heap exploitation.",
-    detailedDescription: "Conducted deep research into operating system internals, binary reverse engineering, and low-level memory exploitation. Developed custom Windows Kernel-Mode Drivers (KMDF) operating at Ring 0 (`KernelCheat`) that manipulate physical memory by directly translating page directories via the CR3 control register, reading and writing virtual memory without invoking usermode Win32 API hooks. Engineered dynamic DLL injectors, process memory monitors (`AC-hack`), and completed hands-on binary exploitation challenges in `HeapLab` spanning heap memory corruption, unsafe unlinking, and fastbin duplication.",
+    shortDescription: "Windows kernel-mode driver serving memory read/write to a usermode client through a hooked dispatch routine, plus DLL-injection game hacks and glibc heap-exploitation challenges.",
+    detailedDescription: "Low-level Windows security research in three parts. KernelCheat: a kernel-mode driver that hooks a driver dispatch routine to serve custom control codes, reading and writing process memory from Ring 0 with MmCopyVirtualMemory, with a usermode client. AC-hack: an internal Assault Cube hack built as an injected DLL, alongside a collection of DLL and shellcode injection techniques. HeapLab: hands-on glibc heap exploitation course challenges - house of force, fastbin duplication and one-byte overflow.",
     technicalSpecs: [
-      { label: "Driver Framework", value: "Windows Driver Kit (WDK) / KMDF in C and C++" },
-      { label: "Privilege Level", value: "Ring 0 (Kernel Mode Execution)" },
-      { label: "Memory Technique", value: "CR3 Page Table Directory Traversal & MmMapIoSpace mapping" },
-      { label: "Bypass Capabilities", value: "Bypasses usermode API hooks and process handle restrictions" },
-      { label: "Exploitation Research", value: "DLL injection, shellcode loaders, heap manipulation (HeapLab)" }
+      { label: "Driver", value: "Windows Kernel-Mode (Ring 0), Hooked Dispatch + Control Codes" },
+      { label: "Memory", value: "MmCopyVirtualMemory Process Read/Write" },
+      { label: "Usermode", value: "Client + DLL Injection (AC-hack)" },
+      { label: "Exploitation", value: "HeapLab (House of Force, Fastbin Dup, One-Byte)" }
     ],
     highlights: [
-      "Built custom Ring-0 kernel drivers communicating with usermode applications via IOCTL.",
-      "Bypassed usermode memory protections via direct physical page mapping.",
-      "Authored internal and external memory manipulation utilities for game engines.",
-      "Published research code and CTF exploitation writeups on GitHub."
+      "Ring-0 memory access served to usermode.",
+      "Injected-DLL game hack.",
+      "Completed glibc heap-exploitation challenges."
     ],
     schematicType: "kernel",
-    links: [
+        links: [
       { label: "GITHUB_KERNEL_CHEAT", url: "https://github.com/lidorshimoni/KernelCheat", type: "github" },
       { label: "GITHUB_AC_HACK", url: "https://github.com/lidorshimoni/AC-hack", type: "github" },
       { label: "GITHUB_HEAPLAB", url: "https://github.com/lidorshimoni/HeapLab", type: "github" }
@@ -1062,57 +916,23 @@ export const PROJECTS: Project[] = [
   {
     id: "SYS_32",
     title: "AUTOMOTIVE REPAIR ERP PLATFORM",
-    subtitle: "SPECIALIZED REPAIR SHOP ENTERPRISE RESOURCE PLANNING",
+    subtitle: "ERP SOFTWARE FOR TIRE & AUTO REPAIR SHOPS",
     category: "SOFTWARE & SYSTEMS",
-    tags: ["ERP", "FULL-STACK", "DATABASE-DESIGN", "AUTOMOTIVE", "INVENTORY"],
-    year: "2021",
+    tags: ["ERP", "AUTOMOTIVE"],
+    year: "N/A",
     status: "COMPLETED",
-    shortDescription: "Full-stack Enterprise Resource Planning (ERP) platform (`tirERP`) engineered for automotive tire and repair shops, managing inventory tracking, repair work orders, and billing.",
-    detailedDescription: "Architected and built a specialized full-stack Enterprise Resource Planning (ERP) software system (`tirERP`) designed specifically for automotive tire replacement centers and repair garages. Implemented a relational database schema supporting complex vehicle VIN lookups, tire specification cataloging (width, aspect ratio, diameter, load index), real-time warehouse inventory synchronization across multi-brand stock, repair work order creation, technician bay scheduling, and automated invoice calculation.",
+    shortDescription: "ERP software for tire and auto repair shops.",
+    detailedDescription: "tirERP - an Enterprise Resource Planning software project for tire and auto repair shops. The public repository currently contains the project description only.",
     technicalSpecs: [
-      { label: "System Type", value: "Enterprise Resource Planning (ERP) Application" },
-      { label: "Domain", value: "Automotive Tire Centers, Alignment & Repair Garages" },
-      { label: "Core Modules", value: "Inventory Management, VIN Lookup, Work Orders, Invoicing" },
-      { label: "Data Architecture", value: "Relational schema with normalized tire dimensions & parts catalogs" },
-      { label: "Business Workflows", value: "Point-of-Sale (POS), multi-bay scheduling, automated ledger" }
+      { label: "Domain", value: "Tire & Auto Repair Shops" },
+      { label: "Type", value: "ERP Software" }
     ],
     highlights: [
-      "Built tailored enterprise software addressing specific logistical bottlenecks in tire repair.",
-      "Designed database schema supporting parameterized searches across tire size combinations.",
-      "Integrated end-to-end customer workflow from vehicle check-in to automated invoicing.",
-      "Published open-source repository on GitHub."
+      "Purpose-built for repair-shop workflows."
     ],
     schematicType: "tir-erp",
-    links: [
+        links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/tirERP", type: "github" }
-    ]
-  },
-  {
-    id: "SYS_33",
-    title: "ENTERPRISE AI ADOPTION",
-    subtitle: "ORGANIZATION-WIDE AGENTIC SYSTEMS & SECURE RAG PIPELINES",
-    category: "SOFTWARE & SYSTEMS",
-    tags: ["AGENTIC-SYSTEMS", "RAG", "LLM-ORCHESTRATION", "AIR-GAPPED", "DEVEX"],
-    year: "2024",
-    status: "IN_PRODUCTION",
-    shortDescription: "Leading the architectural design and deployment of generative AI and autonomous agentic coding systems across large engineering teams, scaling automated code review and RAG systems.",
-    detailedDescription: "Leading organizational AI transformation and adoption across a large, security-focused engineering organization. Architected secure, air-gapped agentic infrastructure that powers automated multi-repository code reviews, contextual semantic codebase search via vector embeddings, and autonomous coding assistants. Established evaluation benchmarks, automated test generation agents, and privacy-preserving inference pipelines that boosted developer delivery velocity across diverse technical teams.",
-    technicalSpecs: [
-      { label: "Domain", value: "Enterprise AI Engineering & Developer Productivity" },
-      { label: "Architecture", value: "Air-Gapped Multi-Agent Orchestration & Vector Semantic RAG" },
-      { label: "Tooling", value: "Automated Code Review Agents, Test Synthesizers, Context Indexers" },
-      { label: "Compliance", value: "Zero external egress, air-gapped inference clusters" },
-      { label: "Impact", value: "Scaled developer adoption and velocity across multi-disciplinary teams" }
-    ],
-    highlights: [
-      "Directed organization-wide rollout of coding agent workflows and semantic documentation RAG.",
-      "Established strict benchmarking and security validation for on-premise model deployment.",
-      "Built automated code review systems accelerating PR reviews and vulnerability scans.",
-      "Bridged cutting-edge LLM agent research with mission-critical operational standards."
-    ],
-    schematicType: "ai-enterprise",
-    links: [
-      { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ]
   },
   {
@@ -1122,11 +942,11 @@ export const PROJECTS: Project[] = [
     category: "ROBOTICS & AEROSPACE",
     tags: ["MICRO-SERVOS", "3D-PRINTING", "ESP32", "PARAMETRIC-CAD", "MINIATURIZATION"],
     year: "2026",
-    status: "APPLICATION_FILED",
+    status: "WORK_IN_PROGRESS",
     featured: true,
-    shortDescription: "A 35mm robot arm designed to challenge the Guinness World Record for the world's smallest robot arm (current record: 39.25mm, as of October 2026). Application filed October 2026; build and verification in progress.",
-    detailedDescription: "MicroArm-35 is an active Guinness World Record attempt for the smallest robot arm. The parametric CAD design targets a 35mm maximum dimension - measured on the arm itself, independently of its controller and base - using 2g sub-micro servos carried over from the Tiny Titan build and resin 3D printing for sub-millimeter assembly tolerances. The Guinness application was filed in October 2026. This is an attempt in progress: no record is held or claimed.",
-    technicalSpecs: [
+    shortDescription: "A 35mm robot arm designed to challenge the Guinness World Record for the world's smallest robot arm (current record: 39.25mm, as of October 2026). Application filed October 2026. Work in progress: the arm is not built yet, and no record is held or claimed.",
+    detailedDescription: "Work in progress - the arm has not been built yet. MicroArm-35 is an active Guinness World Record attempt for the smallest robot arm. The parametric CAD design targets a 35mm maximum dimension - measured on the arm itself, independently of its controller and base - using 2g sub-micro servos carried over from the Tiny Titan build and resin 3D printing for sub-millimeter assembly tolerances. The Guinness application was filed in October 2026. This is an attempt in progress: no record is held or claimed.",
+        technicalSpecs: [
       { label: "Target Max Dimension", value: "35 mm (current design: 34.3 mm)" },
       { label: "Current Record", value: "39.25 mm (as of October 2026)" },
       { label: "Actuators", value: "2g Sub-Micro Servos" },
@@ -1134,13 +954,13 @@ export const PROJECTS: Project[] = [
       { label: "Fabrication", value: "Resin 3D printing, sub-mm tolerances" },
       { label: "Status", value: "Guinness application filed Oct 2026; verification pending" }
     ],
-    highlights: [
+        highlights: [
       "Guinness World Record application filed October 2026 for smallest robot arm - an attempt, not a held record.",
       "Parametric CAD designed around 2g micro servos proven in the Tiny Titan build.",
       "Resin-printed structure with sub-millimeter assembly tolerances."
     ],
     schematicType: "robot-arm",
-    links: []
+        links: []
   },
   {
     id: "SYS_35",
@@ -1182,8 +1002,8 @@ export const PROJECTS: Project[] = [
     year: "2025",
     status: "DATA_RECOVERED",
     shortDescription: "Recovered data from a failed WD 2TB portable HDD by swapping the controller PCB and transferring the original flash ROM chip so the donor board kept the drive's unique adaptive parameters.",
-    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and transferred the original flash ROM chip - which stores drive-unique adaptive data - onto the donor PCB before imaging the volume. The teardown covered head-stack and platter inspection, corrosion found under the EMI shield, and the ROM transplant itself.",
-    technicalSpecs: [
+    detailedDescription: "A WD 2TB portable drive with a soldered USB interface (no native SATA) stopped enumerating. Diagnosed a failed controller PCB, sourced a matching donor board, and transferred the original flash ROM chip - which stores drive-unique adaptive data - onto the donor PCB. The teardown covered head-stack and platter inspection and the ROM transplant itself.",
+        technicalSpecs: [
       { label: "Drive", value: "WD 2TB 2.5\" USB Portable (WD20SMZW family)" },
       { label: "Fault", value: "Dead controller PCB" },
       { label: "Method", value: "Donor PCB swap + original flash ROM transfer" },
@@ -1192,11 +1012,11 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Flash ROM transfer preserved drive-unique adaptive data across the board swap.",
       "Worked around the soldered USB-only interface with no native SATA fallback.",
-      "Full teardown documented: head stack, platters, corrosion site, ROM transplant."
+      "Full teardown documented: head stack, platters, ROM transplant."
     ],
     schematicType: "hdd",
-    links: [],
-    images: [
+        links: [],
+        images: [
       { src: "/assets/projects/sys_36/img5.jpg", caption: "OPENED HDD - HEAD STACK & PLATTER INSPECTION" },
       { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - DONOR PCB FIT CHECK" },
       { src: "/assets/projects/sys_36/img63.jpg", caption: "PCB CORROSION UNDER EMI SHIELD - FAULT SITE" },
@@ -1209,51 +1029,49 @@ export const PROJECTS: Project[] = [
     title: "MECHANICAL FEATHER WINGS",
     subtitle: "WEARABLE ARTICULATING WING COSTUME - PURIM BUILD",
     category: "HARDWARE & FABRICATION",
-    tags: ["MECHANISM", "3D-PRINTING", "COSTUME", "LINKAGE"],
+    tags: ["MECHANISM", "COSTUME"],
     year: "2015",
     status: "COMPLETE",
-    shortDescription: "Wearable articulating costume wings built for Purim - mechanical wing sets in feather and bat styles mounted on a backpack harness.",
-    detailedDescription: "Built for a Purim costume: two mechanical wing sets - white feather wings and black bat wings - carried on a backpack-style harness. The frames combine 3D-printed structure with layered feather and membrane surfaces, sized to spread and fold with the wearer.",
+    shortDescription: "Wearable articulating costume wings built for Purim - white feather wings and black bat wings on a backpack harness; lowering the hands raises the wings.",
+    detailedDescription: "Built for a Purim costume: two mechanical wing sets - white feather wings and black bat wings - worn on a backpack-style harness. A hand-operated mechanism articulates the wings: lowering the hands raises them.",
     technicalSpecs: [
-      { label: "Occasion", value: "Purim costume" },
-      { label: "Structure", value: "3D-printed wing frames" },
-      { label: "Surfaces", value: "Feather + bat membrane styles" },
-      { label: "Mount", value: "Backpack harness" }
+      { label: "Occasion", value: "Purim Costume" },
+      { label: "Wing Sets", value: "White Feather + Black Bat" },
+      { label: "Mount", value: "Backpack Harness" },
+      { label: "Actuation", value: "Hand-Operated Mechanism" }
     ],
     highlights: [
-      "Two interchangeable wing styles on one wearable harness platform.",
-      "3D-printed frame structure with layered cosmetic surfaces."
+      "Two wing styles on one wearable harness.",
+      "Hand-operated articulation."
     ],
     schematicType: "wings",
-    links: [],
-    images: [
+        links: [],
+        images: [
       { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" },
       { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" }
     ]
   },
   {
     id: "SYS_38",
-    title: "ARDUINO SLAM ROBOT CAR",
-    subtitle: "AUTONOMOUS NAVIGATION & MAPPING MOBILE ROBOT",
+    title: "ARDUINO ROBOT CAR",
+    subtitle: "MAPPING & NAVIGATION EXPERIMENTS",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["ARDUINO", "SLAM", "EMBEDDED", "MOTOR-CONTROL", "SENSORS"],
+    tags: ["ARDUINO", "EMBEDDED", "NAVIGATION", "SENSORS"],
     year: "2019",
     status: "PROTOTYPE",
-    shortDescription: "Arduino-based robot car built for autonomous navigation and SLAM experiments - a 4WD chassis with motor driver and distance sensing.",
-    detailedDescription: "A mobile robot platform built around an Arduino: four-motor chassis with a driver board and sensor suite for autonomous navigation and SLAM mapping experiments. It served as a hands-on testbed for localization, obstacle avoidance and mapping logic on constrained embedded hardware.",
+    shortDescription: "An Arduino-based robot car built for mapping and navigation experiments with distance sensing.",
+    detailedDescription: "An Arduino-based robot car for hands-on mapping and navigation experiments using distance sensing (ToF/ultrasonic) - a testbed for navigation and obstacle-avoidance logic on constrained embedded hardware.",
     technicalSpecs: [
       { label: "Controller", value: "Arduino" },
-      { label: "Chassis", value: "4WD robot car platform" },
-      { label: "Focus", value: "Navigation + SLAM" },
-      { label: "Sensors", value: "Distance sensing array" }
+      { label: "Focus", value: "Mapping & Navigation" },
+      { label: "Sensing", value: "Distance (ToF / Ultrasonic)" }
     ],
     highlights: [
-      "Embedded SLAM and obstacle-avoidance experiments on an Arduino-class controller.",
-      "Self-contained 4WD platform with motor driver and sensing suite."
+      "Navigation and obstacle-avoidance experiments on an Arduino-class controller."
     ],
     schematicType: "rover",
-    links: [],
-    images: [
+        links: [],
+        images: [
       { src: "/assets/projects/sys_38/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
     ]
   },

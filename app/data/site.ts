@@ -10,15 +10,15 @@ export const SITE = {
   domain: "https://lidorshimoni.com",
 
   // Public positioning. Kept generic on purpose; adjust freely.
-  headline: "R&D Team Lead | Cybersecurity & AI",
-  roles: ["R&D TEAM LEAD", "PROJECT LEAD", "AI ADOPTION LEAD"],
+  headline: "AI Adoption Lead | Cybersecurity & AI",
+  roles: ["AI ADOPTION LEAD", "R&D TEAM LEAD", "PROJECT LEAD"],
   domains: "HARDWARE • RF • ROBOTICS • SOFTWARE",
 
-  metaTitle: "Lidor Shimoni | R&D Team Lead | Cybersecurity & AI",
+  metaTitle: "Lidor Shimoni | AI Adoption Lead | Cybersecurity & AI",
   metaDescription:
-    "R&D Team Lead working in cybersecurity and AI. Project Lead and AI Adoption Lead. " +
+    "AI Adoption Lead working in cybersecurity and AI. " +
     "Builder of 30+ documented hardware and software systems, from micro-robotics " +
-    "(Tiny Titan humanoid, MicroArm-35 world-record attempt) to agentic AI infrastructure.",
+    "(Tiny Titan humanoid, MicroArm-35 world-record application) to a self-trained autonomous robot arm.",
 
   location: "Kiryat Gat, Israel",
   languages: ["Hebrew", "English"],
@@ -31,12 +31,11 @@ export const SITE = {
 
 export const BIO = {
   short:
-    "R&D Team Lead working across cybersecurity and AI: agentic coding systems, " +
-    "automated code review, and secure AI infrastructure at organizational scale. " +
-    "Project Lead and AI Adoption Lead driving evaluation benchmarks and developer tooling.",
+    "AI Adoption Lead working across cybersecurity and AI. " +
+    "Previously R&D Team Lead. Builder of 30+ documented hardware and software systems.",
   long: [
-    "I lead R&D teams in cybersecurity and AI, and drive organization-wide adoption of " +
-      "agentic coding systems, automated code review, and secure, air-gapped AI infrastructure. " +
+    "I work in cybersecurity and AI - currently driving organization-wide AI adoption, " +
+      "previously leading an R&D team. " +
       "Alongside that, I build: 30+ documented systems spanning micro-robotics, high-voltage " +
       "electronics, RF, and applied machine learning.",
     "Previously a robotics developer at RoboTiCan (real-time robotic control and perception, " +
@@ -64,15 +63,27 @@ export interface TimelineItem {
 
 export const TIMELINE: TimelineItem[] = [
   {
-    role: "R&D TEAM LEAD & AI ADOPTION LEAD",
+    role: "AI ADOPTION LEAD",
     org: "ENTERPRISE R&D ORGANIZATION",
-    period: "2024 - PRESENT",
-    desc: "Leading an engineering team. Scaling organization-wide agentic coding systems, automated code review, and evaluation pipelines.",
+    period: "JAN 2026 - PRESENT",
+    desc: "Driving organization-wide adoption of AI tooling and workflows.",
+  },
+  {
+    role: "R&D TEAM LEAD",
+    org: "ENTERPRISE R&D ORGANIZATION",
+    period: "AUG 2024 - JUN 2026",
+    desc: "Led an engineering R&D team.",
+  },
+  {
+    role: "CYBER SECURITY RESEARCHER",
+    org: "ENTERPRISE R&D ORGANIZATION",
+    period: "MAR 2021 - JUL 2024",
+    desc: "Security research.",
   },
   {
     role: "ROBOTICS DEVELOPER",
     org: "ROBOTICAN LTD.",
-    period: "2020 - 2021",
+    period: "JUL 2020 - MAR 2021",
     desc: "Real-time robotic control and perception, computer vision and ML, ROS.",
   },
 ];
@@ -203,7 +214,7 @@ export const CERTIFICATES: Achievement[] = [
   {
     title: 'BGU/ATIDIM "MITAR" MECHANICAL ENGINEERING EXCELLENCE TRACK',
     date: "2019",
-    desc: "Youth mechanical engineering excellence track (studies 2017-2020).",
+    desc: "Youth mechanical engineering excellence program (studies 2017-2020): robotics, statics, CAD, engine labs, heat exchangers, transmissions and similar.",
   },
   {
     title: "YOUNG SCIENTISTS & DEVELOPERS COMPETITION — PARTICIPATION",
