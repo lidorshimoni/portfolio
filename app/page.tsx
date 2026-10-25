@@ -725,6 +725,13 @@ export default function Home() {
               <span className="text-xs">↗</span>
             </a>
             <a
+              href="/credits/"
+              className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
+            >
+              <span>3D_CREDITS</span>
+              <span className="text-xs">→</span>
+            </a>
+            <a
               href="/achievements/"
               className="hover:text-white transition-colors cursor-pointer min-h-[44px] flex items-center gap-1"
             >
