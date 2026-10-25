@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MODEL_CREDITS } from "../data/modelCredits";
 import { SITE } from "../data/site";
+import { SubpageNav } from "../components/SubpageNav";
 
 export const metadata: Metadata = {
   title: `3D Model Credits | ${SITE.name}`,
@@ -17,19 +18,13 @@ export default function CreditsPage() {
     <div className="min-h-screen bg-black text-white technical-grid font-mono">
       <main className="max-w-4xl mx-auto p-6 md:p-12 space-y-8 md:space-y-12">
         <header className="space-y-6">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-meta hover:text-white transition-colors border border-white/20 hover:border-white px-3 py-1.5"
-          >
-            <span>←</span>
-            <span>BACK_TO_HOME</span>
-          </a>
+          <SubpageNav current="credits" />
           <div className="border-b border-white/10 pb-4">
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <h1 className="text-2xl sm:text-3xl md:text-4xl italic">3D_MODEL_CREDITS</h1>
               <span className="text-meta text-[10px] opacity-40">// ATTRIBUTION</span>
             </div>
-            <p className="text-meta text-[11px] md:text-xs text-white/60 mt-3 leading-relaxed max-w-2xl">
+            <p className="font-sans text-sm md:text-base text-white/70 mt-3 leading-relaxed max-w-2xl">
               The turntable loops in the homepage hero are pre-rendered from
               third-party 3D models used as visual stand-ins. They are
               illustrations, not renders of Lidor&apos;s own builds. Each one
@@ -58,7 +53,7 @@ export default function CreditsPage() {
                   STAND-IN RENDER
                 </span>
               </div>
-              <div className="text-meta text-[11px] md:text-xs text-white/70">
+              <div className="font-mono text-xs md:text-sm text-white/70">
                 BY{" "}
                 <a
                   href={m.creatorUrl}
@@ -78,13 +73,13 @@ export default function CreditsPage() {
                   {m.licenseLabel}
                 </a>
               </div>
-              <div className="text-meta text-[10px] md:text-[11px] text-white/45">
+              <div className="font-sans text-xs md:text-sm text-white/55">
                 {m.note}
               </div>
               <div className="pt-1">
                 <a
                   href={m.projectHref}
-                  className="inline-block text-meta text-[10px] md:text-[11px] border border-white/25 hover:border-white px-3 py-1.5 transition-colors"
+                  className="inline-flex items-center min-h-[44px] font-mono text-xs md:text-sm border border-white/25 hover:border-white px-3 py-2 transition-colors"
                 >
                   LIDOR&apos;S PROJECT: {m.projectTitle} →
                 </a>
@@ -93,7 +88,7 @@ export default function CreditsPage() {
           ))}
         </ul>
 
-        <footer className="border-t border-white/10 pt-8 text-meta text-[10px] text-white/40">
+        <footer className="border-t border-white/10 pt-8 font-sans text-xs text-white/40">
           LICENSES VERIFIED AGAINST THE SKETCHFAB API AND GITHUB ON 2026-10-25.
         </footer>
       </main>

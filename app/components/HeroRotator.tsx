@@ -135,7 +135,7 @@ export function HeroRotator() {
       onTouchStart={interact}
       onFocus={interact}
     >
-      <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-[11px] tracking-widest flex justify-between gap-2">
+      <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-xs sm:text-[11px] tracking-widest flex justify-between gap-2">
         <span className="truncate">{s.exe}</span>
         <span className="hidden sm:inline">{paused ? "PAUSED" : "AUTO 5S"}</span>
       </div>
@@ -155,11 +155,11 @@ export function HeroRotator() {
       </div>
 
       <div className="border-t-4 border-[#fff6e0] px-3 py-2">
-        <div className="font-[family-name:var(--font-pixel)] text-[11px] tracking-widest text-white/85">
-          {s.label}{" "}
+        <div className="font-[family-name:var(--font-pixel)] text-xs sm:text-[11px] tracking-widest text-white/85 flex flex-wrap items-center gap-x-2">
+          <span>{s.label}</span>
           <a
             href={s.projectHref}
-            className="text-[var(--accent3)] hover:text-[var(--accent)] underline decoration-dotted underline-offset-4"
+            className="inline-flex items-center min-h-[44px] sm:min-h-0 text-[var(--accent3)] hover:text-[var(--accent)] underline decoration-dotted underline-offset-4"
           >
             {s.projectLinkLabel} →
           </a>
@@ -169,7 +169,7 @@ export function HeroRotator() {
             type="button"
             aria-label="Previous model"
             onClick={() => { interact(); setI((i + SLIDES.length - 1) % SLIDES.length); }}
-            className="px-3 py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-[10px] tracking-widest transition-colors"
+            className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest transition-colors"
           >
             ◀ PREV
           </button>
@@ -180,7 +180,7 @@ export function HeroRotator() {
               aria-label={`Show ${x.label}`}
               aria-current={k === i}
               onClick={() => { interact(); setI(k); }}
-              className={`px-2 py-1.5 font-[family-name:var(--font-pixel)] text-[10px] tracking-widest border transition-colors ${
+              className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2 py-2 sm:py-1.5 font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest border transition-colors ${
                 k === i
                   ? "bg-[var(--accent)] text-[#1a0f33] border-[var(--accent)]"
                   : "border-white/30 text-white/60 hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -193,11 +193,11 @@ export function HeroRotator() {
             type="button"
             aria-label="Next model"
             onClick={() => { interact(); setI((i + 1) % SLIDES.length); }}
-            className="px-3 py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-[10px] tracking-widest transition-colors"
+            className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest transition-colors"
           >
             NEXT ▶
           </button>
-          <span className="font-sans text-[11px] text-white/50 ml-auto">
+          <span className="font-sans text-xs sm:text-[11px] text-white/50 ml-auto">
             {paused ? "Paused while you interact" : "Switches every 5 s"}
           </span>
         </div>

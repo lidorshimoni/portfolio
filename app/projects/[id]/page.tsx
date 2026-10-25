@@ -4,6 +4,7 @@ import { PROJECTS, Project } from "../../data/projects";
 import { SITE } from "../../data/site";
 import { SchematicGraphic } from "../../components/SchematicGraphic";
 import { ProjectGallery } from "../../components/ProjectGallery";
+import { SubpageNav } from "../../components/SubpageNav";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id.toLowerCase() }));
@@ -45,13 +46,7 @@ export default async function ProjectPage({
     <div className="min-h-screen bg-black text-white technical-grid font-mono">
       <main className="max-w-4xl mx-auto p-6 md:p-12 space-y-10">
         <header className="space-y-6">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-meta hover:text-white transition-colors border border-white/20 hover:border-white px-3 py-1.5"
-          >
-            <span>←</span>
-            <span>BACK_TO_REGISTRY</span>
-          </a>
+          <SubpageNav current="projects" />
           <div className="flex items-center gap-3 text-[10px] text-white/50 tracking-widest uppercase">
             <span>{project.id}</span>
             <span className="text-white/20">|</span>

@@ -18,16 +18,16 @@ export function SchematicGraphic({ type, className = "" }: Props) {
       {renderBlueprint(type)}
 
       {/* Corner Technical Registration Marks */}
-      <div className="absolute top-2 left-2 text-[7px] text-white/30 tracking-widest uppercase">
+      <div className="absolute top-2 left-2 text-[7px] text-white/30 tracking-widest uppercase hidden sm:block">
         SYS_DIAG::{type.replace(/-/g, "_").toUpperCase()}
       </div>
-      <div className="absolute top-2 right-2 text-[7px] text-white/30 tracking-widest">
+      <div className="absolute top-2 right-2 text-[7px] text-white/30 tracking-widest hidden sm:block">
         SCALE: 1.0_VEC
       </div>
-      <div className="absolute bottom-2 left-2 text-[7px] text-white/20 tracking-wider">
+      <div className="absolute bottom-2 left-2 text-[7px] text-white/20 tracking-wider hidden sm:block">
         + [REF_DATUM_0,0]
       </div>
-      <div className="absolute bottom-2 right-2 text-[7px] text-white/30 flex items-center gap-1.5">
+      <div className="absolute bottom-2 right-2 text-[7px] text-white/30 hidden sm:flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 border border-white/40 rotate-45 inline-block"></span>
         <span>AUTH_SPEC</span>
       </div>

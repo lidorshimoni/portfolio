@@ -8,6 +8,7 @@ import {
   RECOMMENDATION,
   Achievement,
 } from "../data/site";
+import { SubpageNav } from "../components/SubpageNav";
 
 export const metadata: Metadata = {
   title: `Achievements & Recommendations | ${SITE.name}`,
@@ -47,13 +48,7 @@ export default function AchievementsPage() {
       <main className="max-w-5xl mx-auto p-6 md:p-12 lg:p-16 space-y-14">
         {/* Header */}
         <header className="space-y-6">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-meta hover:text-white transition-colors border border-white/20 hover:border-white px-3 py-1.5"
-          >
-            <span>←</span>
-            <span>BACK_TO_REGISTRY</span>
-          </a>
+          <SubpageNav current="achievements" />
           <div>
             <div className="text-meta mb-2">PERSONAL_RECORD // VERIFIED_SOURCES</div>
             <h1 className="text-4xl md:text-6xl italic tracking-tighter">ACHIEVEMENTS & RECOMMENDATIONS</h1>

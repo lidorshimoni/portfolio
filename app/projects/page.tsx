@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PROJECTS } from "../data/projects";
 import { SITE } from "../data/site";
 import { RegistryExplorer } from "../components/RegistryExplorer";
+import { SubpageNav } from "../components/SubpageNav";
 
 export const metadata: Metadata = {
   title: `Systems Registry | ${SITE.name}`,
@@ -18,13 +19,7 @@ export default function ProjectsIndexPage() {
     <div className="min-h-screen bg-black text-white technical-grid font-mono">
       <main className="max-w-7xl mx-auto p-6 md:p-12 space-y-8 md:space-y-12">
         <header className="space-y-6">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-meta hover:text-white transition-colors border border-white/20 hover:border-white px-3 py-1.5"
-          >
-            <span>←</span>
-            <span>BACK_TO_HOME</span>
-          </a>
+          <SubpageNav current="projects" />
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-4">
             <div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">

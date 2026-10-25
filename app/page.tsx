@@ -319,17 +319,17 @@ export default function Home() {
         {/* SECTION 2: Spotlight Showcase */}
         <section
           id="spotlight"
-          className="p-6 md:p-12 lg:p-16 space-y-12 md:space-y-16 relative border-b border-white/10"
+          className="p-6 md:p-12 lg:p-16 space-y-8 md:space-y-10 relative border-b border-white/10"
         >
           <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 gap-2">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <h2 className="text-3xl md:text-4xl italic">SPOTLIGHT_SYSTEMS</h2>
               <span className="text-meta text-[10px] opacity-40">// PRIMARY_DEEP_RESEARCH</span>
             </div>
             <span className="text-meta">INDEX/01</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-12 md:gap-20">
+          <div className="grid grid-cols-1 gap-8 md:gap-10">
             {spotlightProjects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -341,7 +341,7 @@ export default function Home() {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
                   {/* Schematic Blueprint Canvas */}
-                  <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[360px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
+                  <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[300px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
                     <SchematicGraphic type={project.schematicType} />
                     <div className="absolute bottom-3 left-3 text-[10px] font-mono text-white/40 bg-black/70 px-2 py-0.5 border border-white/10">
                       SYS_IDENT: {project.id} // {project.category}
@@ -349,7 +349,7 @@ export default function Home() {
                   </div>
 
                   {/* Specification Quick-Read Sidebar */}
-                  <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between space-y-6 bg-black/60 font-mono">
+                  <div className="lg:col-span-5 p-5 md:p-6 flex flex-col justify-between space-y-4 bg-black/60 font-mono">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between text-[10px] text-white/50">
                         <span>YEAR: {project.year}</span>
@@ -382,7 +382,7 @@ export default function Home() {
                     <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="flex-1 px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-[10px] tracking-widest uppercase font-bold text-center whitespace-nowrap"
+                        className="flex-1 min-h-[44px] px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-xs sm:text-[10px] tracking-widest uppercase font-bold text-center whitespace-nowrap"
                       >
                         FULL_SPECIFICATION →
                       </button>
@@ -391,7 +391,7 @@ export default function Home() {
                           href={project.links[0].url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-3 border border-white/20 hover:border-white transition-colors text-[10px] tracking-widest uppercase text-white/80 text-center flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
+                          className="min-h-[44px] px-4 py-3 border border-white/20 hover:border-white transition-colors text-xs sm:text-[10px] tracking-widest uppercase text-white/80 text-center flex items-center justify-center gap-1 whitespace-nowrap shrink-0"
                         >
                           <span>{project.links[0].label}</span>
                           <span>↗</span>
@@ -402,7 +402,7 @@ export default function Home() {
                 </div>
 
                 {/* Card Lower Detail Band */}
-                <div className="p-6 md:p-8 space-y-4 bg-black/40">
+                <div className="p-4 md:p-6 space-y-3 bg-black/40">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
