@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.domain}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE.domain}/achievements/`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.domain}/projects/`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE.domain}/credits/`, changeFrequency: "yearly", priority: 0.2 },
     ...PROJECTS.map((p) => ({
       url: `${SITE.domain}/projects/${p.id.toLowerCase()}/`,
       changeFrequency: "yearly" as const,

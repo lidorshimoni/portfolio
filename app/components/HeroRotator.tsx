@@ -6,22 +6,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Hero model rotator - approved behavior from the facelift demo (HeroRotator,
  * spec File gen 20 shown Oct 25): auto-advance every 5s, pause on hover /
  * touch / focus (resume after 12s idle), Prev/Next + per-model buttons,
- * per-model credit line, no auto-switch for reduced motion.
+ * per-model link to Lidor's related project, no auto-switch for reduced
+ * motion.
  *
- * Visuals are pre-rendered turntable loops of real 3D models. The SO-101 is
- * rendered from the official open-source CAD (Apache-2.0); the rest are
- * CC BY 4.0 stand-ins, credited per model and never presented as Lidor's
- * builds. Approvals: drone (jbabs) Oct 25 00:43; Ender 3 Pro + V8 candidates
- * Oct 25 01:45; telescope/Tesla/CRT/HackRF added per his "look at all my
- * projects" request and shown in the demo Oct 25 08:35.
+ * Visuals are pre-rendered turntable loops of third-party 3D models used as
+ * stand-ins. Per Lidor (Oct 25): no detailed creator caption under the
+ * render - each slide just links to his related project. Full attribution
+ * (creator, source, license, stand-in notes) lives on /credits/, linked from
+ * the footer, satisfying CC BY 4.0 / Apache-2.0 notice requirements.
  */
 type Slide = {
   id: string;
   exe: string;
   label: string;
   src: string;
-  credit: string;
-  href: string;
+  projectHref: string;
+  projectLinkLabel: string;
   alt: string;
 };
 
@@ -29,64 +29,64 @@ const SLIDES: Slide[] = [
   {
     id: "arm", exe: "SO101_ARM.EXE", label: "SO-101 ARM",
     src: "/assets/models/so101-loop.webp",
-    credit: "OFFICIAL OPEN-SOURCE CAD (THEROBOTSTUDIO, APACHE-2.0)",
-    href: "https://github.com/TheRobotStudio/SO-ARM100",
+    projectHref: "/projects/sys_39/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "SO-101 robot arm pick and place loop",
   },
   {
     id: "plane", exe: "SPITFIRE.EXE", label: "RC PLANE (SPITFIRE)",
     src: "/assets/models/plane-loop.webp",
-    credit: "STAND-IN BY MANILOV.AP, CC BY 4.0 - NOT LIDOR'S BUILD",
-    href: "https://sketchfab.com/3d-models/spitfire-3e20bf74f3d448d8ae53616a2f15c8d8",
+    projectHref: "/projects/sys_48/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "Spitfire fighter turntable",
   },
   {
     id: "printer", exe: "ENDER3PRO.EXE", label: "3D PRINTER",
     src: "/assets/models/printer-loop.webp",
-    credit: "ENDER 3 PRO STAND-IN BY AARIN1304, CC BY 4.0",
-    href: "https://sketchfab.com/3d-models/01-main-asm-ender-3-pro-25accd3c8aeb47f68f49dae693f049e0",
+    projectHref: "/projects/sys_10/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "Creality Ender 3 Pro 3D printer turntable",
   },
   {
     id: "engine", exe: "V8_ENGINE.EXE", label: "V8 ENGINE",
     src: "/assets/models/engine-loop.webp",
-    credit: "ANIMATED ENGINE V8 BY MEEWW, CC BY 4.0",
-    href: "https://sketchfab.com/3d-models/animated-engine-v8-b0dbf778b81e4afba4edf11336e2a099",
+    projectHref: "/projects/",
+    projectLinkLabel: "VIEW_ALL_PROJECTS",
     alt: "V8 engine with moving parts, turntable",
   },
   {
     id: "scope", exe: "TELESCOPE.EXE", label: "TELESCOPE",
     src: "/assets/models/scope-loop.webp",
-    credit: "REFLECTOR STAND-IN BY GHINKO, CC BY 4.0 - NOT LIDOR'S BUILD",
-    href: "https://sketchfab.com/3d-models/reflector-telescope-62549e8c60d24ee5adb2a01a2c226a03",
+    projectHref: "/projects/sys_06/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "Reflector telescope on a tripod turntable",
   },
   {
     id: "tesla", exe: "TESLA_COIL.EXE", label: "TESLA COIL",
     src: "/assets/models/tesla-loop.webp",
-    credit: "STAND-IN BY PRETEND LABS, CC BY 4.0 - ARCS ARE ILLUSTRATION",
-    href: "https://sketchfab.com/3d-models/tesla-coil-ebf82bbb494e43388fee954d8359011e",
+    projectHref: "/projects/sys_24/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "Tesla coil with animated arcs turntable",
   },
   {
     id: "crt", exe: "CRT_SCOPE.EXE", label: "CRT VECTOR SCOPE",
     src: "/assets/models/crt-loop.webp",
-    credit: "STAND-IN BY MEIPAL, CC BY 4.0 - SCREEN TRACE IS ILLUSTRATION",
-    href: "https://sketchfab.com/3d-models/retro-crt-tv-6bc462b233ce4c78904dfcadf5123e29",
+    projectHref: "/projects/sys_27/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "CRT TV showing a green vector trace turntable",
   },
   {
     id: "hackrf", exe: "HACKRF.EXE", label: "HACKRF + HELICAL",
     src: "/assets/models/hackrf-loop.webp",
-    credit: "STAND-IN BY ALEKSANDER BUZLAEV, CC BY 4.0 - ANTENNA IS ILLUSTRATION",
-    href: "https://sketchfab.com/3d-models/hack-rf-c6eafb5edd4040eaad2330a59294f859",
+    projectHref: "/projects/sys_07/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "HackRF One with a helical antenna turntable",
   },
   {
     id: "drone", exe: "FPV_DRONE.EXE", label: "FPV DRONE",
     src: "/assets/models/drone-loop.webp",
-    credit: "STAND-IN BY JBABS, CC BY 4.0 - NOT LIDOR'S BUILD",
-    href: "https://sketchfab.com/3d-models/fpv-racing-drone-22f2ba667d6a4b7eaebd05539cb9ffb9",
+    projectHref: "/projects/sys_17/",
+    projectLinkLabel: "VIEW_PROJECT",
     alt: "FPV racing drone turntable",
   },
 ];
@@ -135,7 +135,7 @@ export function HeroRotator() {
       onTouchStart={interact}
       onFocus={interact}
     >
-      <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-[11px] tracking-widest flex justify-between gap-2">
+      <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-xs sm:text-[11px] tracking-widest flex justify-between gap-2">
         <span className="truncate">{s.exe}</span>
         <span className="hidden sm:inline">{paused ? "PAUSED" : "AUTO 5S"}</span>
       </div>
@@ -155,15 +155,13 @@ export function HeroRotator() {
       </div>
 
       <div className="border-t-4 border-[#fff6e0] px-3 py-2">
-        <div className="font-[family-name:var(--font-pixel)] text-[11px] tracking-widest text-white/85">
-          {s.label}{" "}
+        <div className="font-[family-name:var(--font-pixel)] text-xs sm:text-[11px] tracking-widest text-white/85 flex flex-wrap items-center gap-x-2">
+          <span>{s.label}</span>
           <a
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent3)] hover:text-[var(--accent)] underline decoration-dotted underline-offset-4"
+            href={s.projectHref}
+            className="inline-flex items-center min-h-[44px] sm:min-h-0 text-[var(--accent3)] hover:text-[var(--accent)] underline decoration-dotted underline-offset-4"
           >
-            {s.credit}
+            {s.projectLinkLabel} →
           </a>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -171,7 +169,7 @@ export function HeroRotator() {
             type="button"
             aria-label="Previous model"
             onClick={() => { interact(); setI((i + SLIDES.length - 1) % SLIDES.length); }}
-            className="px-3 py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-[10px] tracking-widest transition-colors"
+            className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest transition-colors"
           >
             ◀ PREV
           </button>
@@ -182,7 +180,7 @@ export function HeroRotator() {
               aria-label={`Show ${x.label}`}
               aria-current={k === i}
               onClick={() => { interact(); setI(k); }}
-              className={`px-2 py-1.5 font-[family-name:var(--font-pixel)] text-[10px] tracking-widest border transition-colors ${
+              className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2 py-2 sm:py-1.5 font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest border transition-colors ${
                 k === i
                   ? "bg-[var(--accent)] text-[#1a0f33] border-[var(--accent)]"
                   : "border-white/30 text-white/60 hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -195,11 +193,11 @@ export function HeroRotator() {
             type="button"
             aria-label="Next model"
             onClick={() => { interact(); setI((i + 1) % SLIDES.length); }}
-            className="px-3 py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-[10px] tracking-widest transition-colors"
+            className="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-xs sm:text-[10px] tracking-widest transition-colors"
           >
             NEXT ▶
           </button>
-          <span className="font-sans text-[11px] text-white/50 ml-auto">
+          <span className="font-sans text-xs sm:text-[11px] text-white/50 ml-auto">
             {paused ? "Paused while you interact" : "Switches every 5 s"}
           </span>
         </div>
