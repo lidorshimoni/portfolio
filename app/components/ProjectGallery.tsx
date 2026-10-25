@@ -50,6 +50,9 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
             <div className="px-2 py-1.5 border-t border-white/10 text-[9px] md:text-[10px] tracking-wider text-white/50 group-hover:text-white/80 uppercase truncate transition-colors">
               {img.caption}
             </div>
+            {img.video && (
+              <div className="absolute bottom-8 left-1.5 text-[9px] text-white/80 border border-white/20 bg-black/60 px-1.5 py-0.5 tracking-widest">▶ VIDEO</div>
+            )}
             <div className="absolute top-1.5 right-1.5 text-[9px] text-white/40 border border-white/10 bg-black/60 px-1.5 py-0.5">
               {projectId}.{String(idx + 1).padStart(2, "0")}
             </div>
@@ -93,12 +96,25 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
               </button>
             </>
           )}
-          <img
-            src={images[active].src}
-            alt={images[active].caption}
-            className="max-w-full max-h-[80vh] object-contain border border-white/15"
-            onClick={(e) => e.stopPropagation()}
-          />
+          {images[active].video ? (
+            <video
+              key={images[active].video}
+              src={images[active].video}
+              poster={images[active].src}
+              controls
+              playsInline
+              preload="metadata"
+              className="max-w-full max-h-[80vh] border border-white/15"
+              onClick={(e) => e.stopPropagation()}
+            />
+          ) : (
+            <img
+              src={images[active].src}
+              alt={images[active].caption}
+              className="max-w-full max-h-[80vh] object-contain border border-white/15"
+              onClick={(e) => e.stopPropagation()}
+            />
+          )}
           <div className="mt-3 text-[10px] md:text-xs tracking-widest text-white/60 uppercase text-center">
             {images[active].caption}
           </div>

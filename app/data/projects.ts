@@ -7,6 +7,7 @@ export interface ProjectLink {
 export interface ProjectImage {
   src: string;
   caption: string;
+  video?: string; // optional mp4; src is then used as the poster frame
 }
 
 export interface ProjectSpec {
@@ -17,6 +18,7 @@ export interface ProjectSpec {
 export type ProjectCategory = 
   | "ALL"
   | "HARDWARE & FABRICATION"
+  | "TOOLS I BUILT"
   | "ROBOTICS & AEROSPACE"
   | "RF, EMBEDDED & SECURITY"
   | "SOFTWARE & SYSTEMS";
@@ -59,7 +61,8 @@ export type SchematicType =
   | "so101-arm"
   | "hdd"
   | "wings"
-  | "rover";
+  | "rover"
+  | "generic";
 
 export interface Project {
   id: string;
@@ -82,6 +85,7 @@ export interface Project {
 export const CATEGORIES: ProjectCategory[] = [
   "ALL",
   "HARDWARE & FABRICATION",
+  "TOOLS I BUILT",
   "ROBOTICS & AEROSPACE",
   "RF, EMBEDDED & SECURITY",
   "SOFTWARE & SYSTEMS"
@@ -127,14 +131,43 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_01/marble-front.jpg", caption: "ASSEMBLED PROTOTYPE, FRONT PROFILE" },
       { src: "/assets/projects/sys_01/marble-kneel.jpg", caption: "POSE ARTICULATION TEST" },
       { src: "/assets/projects/sys_01/witmotion-board.png", caption: "WITMOTION 16CH BLE SERVO DRIVER BOARD" },
-      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" }
+      { src: "/assets/projects/sys_01/pc-software.png", caption: "VENDOR PC UTILITY (REPLACED BY CUSTOM DRIVERS)" },
+      { src: "/assets/projects/sys_01/tt-hand-2.jpg", caption: "TINY TITAN, HAND-HELD - ALTERNATE VIEW" },
+      { src: "/assets/projects/sys_01/tt-hand-3.jpg", caption: "TINY TITAN, REAR VIEW ON PALM" },
+      { src: "/assets/projects/sys_01/tt-hand-4.jpg", caption: "TINY TITAN, SIDE VIEW ON PALM" },
+      { src: "/assets/projects/sys_01/orig-58.jpg", caption: "RED BIPED ROBOT - 01" },
+      { src: "/assets/projects/sys_01/orig-114.jpg", caption: "RED BIPED ROBOT - 02" },
+      { src: "/assets/projects/sys_01/orig-260.jpg", caption: "RED BIPED ROBOT - 03" },
+      { src: "/assets/projects/sys_01/orig-261.jpg", caption: "RED BIPED ROBOT - 04" },
+      { src: "/assets/projects/sys_01/orig-262.jpg", caption: "RED BIPED ROBOT - 05" },
+      { src: "/assets/projects/sys_01/orig-263.jpg", caption: "RED BIPED ROBOT - 06" },
+      { src: "/assets/projects/sys_01/orig-264.jpg", caption: "RED BIPED ROBOT - 07" },
+      { src: "/assets/projects/sys_01/orig-265.jpg", caption: "RED BIPED ROBOT - 08" },
+      { src: "/assets/projects/sys_01/orig-266.jpg", caption: "RED BIPED ROBOT - 09" },
+      { src: "/assets/projects/sys_01/orig-267.jpg", caption: "RED BIPED ROBOT - 10" },
+      { src: "/assets/projects/sys_01/orig-268.jpg", caption: "RED BIPED ROBOT - 11" },
+      { src: "/assets/projects/sys_01/orig-269.jpg", caption: "RED BIPED ROBOT - 12" },
+      { src: "/assets/projects/sys_01/orig-270.jpg", caption: "RED BIPED ROBOT - 13" },
+      { src: "/assets/projects/sys_01/orig-271.jpg", caption: "RED BIPED ROBOT - 14" },
+      { src: "/assets/projects/sys_01/orig-272.jpg", caption: "RED BIPED ROBOT - 15" },
+      { src: "/assets/projects/sys_01/orig-273.jpg", caption: "RED BIPED ROBOT - 16" },
+      { src: "/assets/projects/sys_01/orig-274.jpg", caption: "RED BIPED ROBOT - 17" },
+      { src: "/assets/projects/sys_01/orig-275.jpg", caption: "RED BIPED ROBOT - 18" },
+      { src: "/assets/projects/sys_01/orig-276.jpg", caption: "RED BIPED ROBOT - 19" },
+      { src: "/assets/projects/sys_01/orig-277.jpg", caption: "RED BIPED ROBOT - 20" },
+      { src: "/assets/projects/sys_01/orig-70.jpg", caption: "RED BIPED ROBOT - 070" },
+      { src: "/assets/projects/sys_01/orig-75.jpg", caption: "RED BIPED ROBOT - 075" },
+      { src: "/assets/projects/sys_01/orig-79.jpg", caption: "RED BIPED ROBOT - 079" },
+      { src: "/assets/projects/sys_01/orig-108.jpg", caption: "RED BIPED ROBOT - 108" },
+      { src: "/assets/projects/sys_01/orig-363.jpg", caption: "RED BIPED ROBOT - 363" },
+      { src: "/assets/projects/sys_01/orig-369.jpg", caption: "RED BIPED ROBOT - 369" }
     ]
   },
   {
     id: "SYS_02",
     title: "BENCHTOP CT SCANNER",
     subtitle: "EXPERIMENTAL IMAGING PROJECT",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["X-RAY", "TOMOGRAPHY"],
     year: "2023",
     status: "PROJECT",
@@ -156,7 +189,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_03",
     title: "DIFFUSION CLOUD CHAMBER",
     subtitle: "THERMOELECTRIC PARTICLE DETECTOR WITH ELECTROSTATIC SWEEP",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["PELTIER", "HIGH-VOLTAGE", "RADIATION-PHYSICS"],
     year: "2023",
     status: "OPERATIONAL",
@@ -178,14 +211,16 @@ export const PROJECTS: Project[] = [
     ],
         images: [
       { src: "/assets/projects/sys_03/img72.jpg", caption: "TEC1-12706 PELTIER STACK - COLD STAGE ASSEMBLY" },
-      { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" }
+      { src: "/assets/projects/sys_03/img82.jpg", caption: "PELTIER COLD-STAGE ICE-BATH CALIBRATION TEST" },
+      { src: "/assets/projects/sys_03/orig-159.jpg", caption: "PELTIER THERMOELECTRIC MODULES" },
+      { src: "/assets/projects/sys_03/orig-241.jpg", caption: "DRIVER IN CLEAR BOWL WITH ELECTRONICS" }
     ]
   },
   {
     id: "SYS_05",
     title: "MOT SPOT WELDER",
     subtitle: "MICROWAVE-TRANSFORMER BATTERY TAB WELDER",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["HIGH-CURRENT", "SPOT-WELDING"],
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
@@ -258,7 +293,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_08",
     title: "ELECTRIC FOUNDRY",
     subtitle: "RESISTANCE FURNACE FOR ALUMINUM & COPPER CASTING",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["FOUNDRY", "PID-CONTROLLER", "CASTING"],
     year: "2023",
     status: "OPERATIONAL",
@@ -277,17 +312,19 @@ export const PROJECTS: Project[] = [
         links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-        images: [
-      { src: "/assets/projects/sys_08/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
-      { src: "/assets/projects/sys_08/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
-      { src: "/assets/projects/sys_08/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" }
+    images: [
+      { src: "/assets/projects/sys_08/orig-38.jpg", caption: "BRICK STACK WITH TAPE MEASURE" },
+      { src: "/assets/projects/sys_08/orig-323.jpg", caption: "BRICK STACK - 01" },
+      { src: "/assets/projects/sys_08/orig-324.jpg", caption: "BRICK STACK - 02" },
+      { src: "/assets/projects/sys_08/orig-325.jpg", caption: "BRICK STACK - 03" },
+      { src: "/assets/projects/sys_08/orig-326.jpg", caption: "BRICK STACK - 04" }
     ]
   },
   {
     id: "SYS_09",
     title: "HIGH-VOLTAGE LICHTENBERG RIG",
     subtitle: "FRACTAL HIGH-VOLTAGE WOOD BURNING",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["HIGH-VOLTAGE", "FRACTAL-BURNING"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
@@ -308,7 +345,11 @@ export const PROJECTS: Project[] = [
         images: [
       { src: "/assets/projects/sys_09/img73.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 01" },
       { src: "/assets/projects/sys_09/img75.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 02" },
-      { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" }
+      { src: "/assets/projects/sys_09/img78.jpg", caption: "LICHTENBERG FRACTAL DISCHARGE IN WOOD - PANEL 03" },
+      { src: "/assets/projects/sys_09/orig-183.jpg", caption: "LICHTENBERG BURNS IN WOOD - PANEL" },
+      { src: "/assets/projects/sys_09/video-185.jpg", video: "/assets/projects/sys_09/video-185.mp4", caption: "VIDEO - HIGH-VOLTAGE WOOD BURNING" },
+      { src: "/assets/projects/sys_09/orig-187.jpg", caption: "MICROWAVE OVEN FOR THE HV RIG" },
+      { src: "/assets/projects/sys_09/orig-198.jpg", caption: "LICHTENBERG BURNS IN WOOD - OUTDOORS" }
     ]
   },
   {
@@ -338,7 +379,13 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_10/img66.jpg", caption: "CUSTOM PRINTER - GANTRY & HEATED BED" },
       { src: "/assets/projects/sys_10/img84.jpg", caption: "CUSTOM PRINTER - FULL FRAME, MID-PRINT" },
       { src: "/assets/projects/sys_10/img83.jpg", caption: "PRINT IN PROGRESS - GEAR SET ON THE BED" },
-      { src: "/assets/projects/sys_10/img67.jpg", caption: "CUSTOM PRINTER - FRAME & ELECTRONICS ASSEMBLY" }
+      { src: "/assets/projects/sys_10/img67.jpg", caption: "CUSTOM PRINTER - FRAME & ELECTRONICS ASSEMBLY" },
+      { src: "/assets/projects/sys_10/orig-278.jpg", caption: "3D PRINTER - 01" },
+      { src: "/assets/projects/sys_10/orig-291.jpg", caption: "3D PRINTER - 02" },
+      { src: "/assets/projects/sys_10/orig-321.jpg", caption: "3D PRINTER - 03" },
+      { src: "/assets/projects/sys_10/orig-334.jpg", caption: "3D PRINTER - 04" },
+      { src: "/assets/projects/sys_10/video-310.jpg", video: "/assets/projects/sys_10/video-310.mp4", caption: "VIDEO - 3D PRINTER RUNNING" },
+      { src: "/assets/projects/sys_10/orig-280.jpg", caption: "FIRST PRINTER BUILD - ANET A8" }
     ]
   },
   {
@@ -362,6 +409,12 @@ export const PROJECTS: Project[] = [
     schematicType: "cnc-laser",
         links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/GRBL-28byj-48", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_11/video-cnc-1.jpg", video: "/assets/projects/sys_11/video-cnc-1.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (1)" },
+      { src: "/assets/projects/sys_11/video-cnc-2.jpg", video: "/assets/projects/sys_11/video-cnc-2.mp4", caption: "VIDEO - 3D PRINTER AND CNC LASER IN WOODEN BOX (2)" },
+      { src: "/assets/projects/sys_11/orig-93.jpg", caption: "LASER ENGRAVING ON CLEAR SHEET - 093" },
+      { src: "/assets/projects/sys_11/video-309.jpg", video: "/assets/projects/sys_11/video-309.mp4", caption: "VIDEO - 3018 CNC LASER RUNNING" }
     ]
   },
   {
@@ -413,72 +466,78 @@ export const PROJECTS: Project[] = [
         links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-        images: [
-      { src: "/assets/projects/sys_13/img14.jpg", caption: "TWIN-MOTOR PRINTED WING - TOP PROFILE" },
-      { src: "/assets/projects/sys_13/img15.jpg", caption: "WING UNDERSIDE - TWIN MOTOR PODS & HATCH" },
-      { src: "/assets/projects/sys_13/img23.jpg", caption: "REAR VIEW - TWIN PUSHER MOTORS & WINGLETS" },
-      { src: "/assets/projects/sys_13/img25.jpg", caption: "LOW ANGLE - TWO-TONE PRINT FINISH" },
-      { src: "/assets/projects/sys_13/img95.jpg", caption: "3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" }
+    images: [
+      { src: "/assets/projects/sys_13/img95.jpg", caption: "3D-PRINTED AIRFRAME COMPONENTS, PRE-ASSEMBLY" },
+      { src: "/assets/projects/sys_13/video-dark-plane.jpg", video: "/assets/projects/sys_13/video-dark-plane.mp4", caption: "VIDEO - DARK PLANE FLYING OVER GREEN FIELD" },
+      { src: "/assets/projects/sys_13/video-takeoff.jpg", video: "/assets/projects/sys_13/video-takeoff.mp4", caption: "VIDEO - SMALL PLANE TAKING OFF FROM A ROAD" },
+      { src: "/assets/projects/sys_13/orig-69.jpg", caption: "DARK PLANE HELD OVERHEAD - 01" },
+      { src: "/assets/projects/sys_13/orig-90.jpg", caption: "DARK PLANE HELD OVERHEAD - 02" },
+      { src: "/assets/projects/sys_13/orig-333.jpg", caption: "BLACK 3D-PRINTED AIRFRAME PARTS ON BED - 03" },
+      { src: "/assets/projects/sys_13/orig-55.jpg", caption: "DARK PLANE HELD OVERHEAD - 055" },
+      { src: "/assets/projects/sys_13/orig-60.jpg", caption: "DARK PLANE HELD OVERHEAD - 060" },
+      { src: "/assets/projects/sys_13/orig-374.jpg", caption: "DARK PLANE HELD OVERHEAD - 374" },
+      { src: "/assets/projects/sys_13/orig-290.jpg", caption: "3D-PRINTED PLANE PARTS - 01" },
+      { src: "/assets/projects/sys_13/orig-375.jpg", caption: "3D-PRINTED PLANE PARTS - 02" }
     ]
   },
   {
     id: "SYS_14",
-    title: "HOT-WIRE CUT FOAM RC GLIDER",
-    subtitle: "AERODYNAMIC XPS WING CARVED WITH NICHROME BOW CUTTER",
+    title: "STORE-BOUGHT RC GLIDER PLANE",
+    subtitle: "GREY RC PLANE",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["HOT-WIRE", "NICHROME", "XPS-FOAM", "GLIDER", "AERODYNAMICS"],
+    tags: ["RC-PLANE", "GLIDER"],
     year: "2022",
     status: "FLIGHT_TESTED",
-    shortDescription: "Long-endurance RC thermal glider built with custom nichrome hot-wire bow cutter, high-density extruded polystyrene (XPS) foam airfoils, and fiberglass strapping reinforcement.",
-    detailedDescription: "Fabricated an efficient, high-aspect-ratio RC soaring glider utilizing custom thermal cutting tools. Constructed an adjustable tension wooden bow strung with 0.5mm nichrome resistance wire, powered by a variable DC bench power supply calibrated to the precise sublimation temperature of extruded polystyrene (XPS). Guided the wire along laser-cut aluminum airfoil templates (Clark-Y and Selig profiles) with tapered root-to-tip chord progression. Reinforced the foam wings with embedded carbon fiber strip spars and bi-directional fiberglass tape, producing an ultra-light, smooth wing with exceptional lift-to-drag ratio.",
+    shortDescription: "Store-bought grey RC plane.",
+    detailedDescription: "A store-bought grey RC plane. It is not a hot-wire foam build; the hot-wire foam flying wing is a separate project.",
     technicalSpecs: [
-      { label: "Wingspan", value: "1400 mm" },
-      { label: "Wing Loading", value: "18 g/dm² (ultra-low thermal soaring)" },
-      { label: "Core Material", value: "High-Density Extruded Polystyrene (XPS Insulation Foam)" },
-      { label: "Cutting Rig", value: "Custom Spring-Tensioned Nichrome Wire Bow (12V / 3.5A DC)" },
-      { label: "Airfoil Profile", value: "Clark-Y Root transitioning to Selig 3021 Tip" },
-      { label: "Reinforcement", value: "Unidirectional Carbon Strip + 3M Bi-directional Glass Tape" }
+      { label: "Source", value: "Store-bought" }
     ],
     highlights: [
-      "Engineered hand-crafted nichrome wire hot cutter with variable heat regulation.",
-      "Hand-shaped aerodynamic wing cores with smooth, clean skin surfaces.",
-      "Achieved 25+ minute unpowered thermal glide times in ridge soaring tests.",
-      "High crash resilience with flexible foam memory and easy CA/epoxy field repair."
+      "Store-bought plane, not a hot-wire build."
     ],
-    schematicType: "rc-hotwire",
+    schematicType: "generic",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/sys_14/img53.jpg", caption: "HOT-WIRE CUT GLIDER - COMPLETE AIRFRAME, TOP" },
-      { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & CARBON LANDING GEAR - FRONT DETAIL" },
-      { src: "/assets/projects/sys_14/img56.jpg", caption: "GLIDER OVERHEAD - WING & TAIL PLANFORM" },
-      { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" }
+      { src: "/assets/projects/sys_14/img53.jpg", caption: "GREY RC PLANE - COMPLETE AIRFRAME, TOP" },
+      { src: "/assets/projects/sys_14/img54.jpg", caption: "FUSELAGE & LANDING GEAR - FRONT DETAIL" },
+      { src: "/assets/projects/sys_14/img56.jpg", caption: "OVERHEAD - WING & TAIL PLANFORM" },
+      { src: "/assets/projects/sys_14/img61.jpg", caption: "TAIL SECTION & WING - OVERHEAD VIEW" },
+      { src: "/assets/projects/sys_14/orig-29.jpg", caption: "GREY RC PLANE - NOSE & LANDING GEAR" },
+      { src: "/assets/projects/sys_14/orig-30.jpg", caption: "GREY RC PLANE - FULL VIEW ON GRASS" },
+      { src: "/assets/projects/sys_14/orig-228.jpg", caption: "GREY RC GLIDER PLANE - 01" },
+      { src: "/assets/projects/sys_14/orig-229.jpg", caption: "GREY RC GLIDER PLANE - 02" },
+      { src: "/assets/projects/sys_14/orig-230.jpg", caption: "GREY RC GLIDER PLANE - 03" },
+      { src: "/assets/projects/sys_14/orig-231.jpg", caption: "GREY RC GLIDER PLANE - 04" },
+      { src: "/assets/projects/sys_14/orig-232.jpg", caption: "GREY RC GLIDER PLANE - 05" },
+      { src: "/assets/projects/sys_14/orig-233.jpg", caption: "GREY RC GLIDER PLANE - 06" },
+      { src: "/assets/projects/sys_14/orig-234.jpg", caption: "GREY RC GLIDER PLANE - 07" },
+      { src: "/assets/projects/sys_14/orig-62.jpg", caption: "GREY RC GLIDER PLANE - 062" },
+      { src: "/assets/projects/sys_14/orig-255.jpg", caption: "GREY RC GLIDER PLANE - 255" },
+      { src: "/assets/projects/sys_14/orig-256.jpg", caption: "GREY RC GLIDER PLANE - 256" },
+      { src: "/assets/projects/sys_14/orig-257.jpg", caption: "GREY RC GLIDER PLANE - 257" },
+      { src: "/assets/projects/sys_14/orig-258.jpg", caption: "GREY RC GLIDER PLANE - 258" }
     ]
   },
   {
     id: "SYS_15",
-    title: "SCRATCH-BUILT RC FLYING WINGS",
-    subtitle: "PUSHER DELTA WINGS - DESIGN, BUILD & FLIGHT",
+    title: "STORE-BOUGHT RC FLYING WING",
+    subtitle: "BOUGHT WING PLATFORM",
     category: "ROBOTICS & AEROSPACE",
-    tags: ["FOAM", "DELTA-WING", "PUSHER", "BRUSHLESS", "AGILE"],
+    tags: ["RC-WING", "PUSHER"],
     year: "2022",
     status: "FLIGHT_TESTED",
-    shortDescription: "Scratch-built RC flying wings with elevon control and a protected pusher motor, designed and flown for high-agility aerobatics and rapid iteration.",
-    detailedDescription: "Designed, built, and piloted high-agility RC flying wings. The flying-wing layout keeps the airframe simple and light, with dual elevons handling pitch and roll. A pusher motor configuration protects the motor and propeller during rough landings. Tuned for tight loops, fast rolls, and high-alpha slow flight, with airframes durable enough to survive repeated crash-and-repair cycles between iterations.",
+    shortDescription: "Store-bought RC flying wing.",
+    detailedDescription: "A store-bought RC flying wing, shown in several photos. It is not a hot-wire foam build; that is a separate project.",
     technicalSpecs: [
-      { label: "Airframe Configuration", value: "Delta Wing Pusher Configuration" },
-      { label: "Control Surfaces", value: "Dual Elevons, 2x 9g Micro Servos" },
-      { label: "Motor & ESC", value: "1806 2300KV Motor + 12A SimonK ESC + 5030 Prop" },
-      { label: "Flight Characteristics", value: "High-G aerobatics, high stall angle, extreme crash resilience" }
+      { label: "Source", value: "Store-bought" }
     ],
     highlights: [
-      "Rapid fabrication from raw materials to flight-ready in a single day.",
-      "Pusher motor configuration protects motor shaft and propeller during rough landings.",
-      "Excellent high-alpha slow flight capabilities and tight roll response.",
-      "Cost-effective platform for aggressive low-altitude maneuvers and pilot training."
+      "One store-bought wing platform shown across all photos."
     ],
-    schematicType: "rc-wing",
+    schematicType: "generic",
     links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
@@ -486,7 +545,86 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_15/img7.jpg", caption: "DELTA WING - TOP PROFILE" },
       { src: "/assets/projects/sys_15/img9.jpg", caption: "WING UNDERSIDE - SERVOS & MOTOR MOUNT" },
       { src: "/assets/projects/sys_15/img10.jpg", caption: "FLYING WING - FULL TOP VIEW" },
-      { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" }
+      { src: "/assets/projects/sys_15/img26.jpg", caption: "NOSE-ON VIEW - ELEVONS & WINGLETS" },
+      { src: "/assets/projects/sys_15/orig-13.jpg", caption: "ORANGE FLYING WING - VIEW 1" },
+      { src: "/assets/projects/sys_15/orig-14.jpg", caption: "ORANGE FLYING WING - VIEW 2" },
+      { src: "/assets/projects/sys_15/orig-15.jpg", caption: "ORANGE FLYING WING - VIEW 3" },
+      { src: "/assets/projects/sys_15/orig-16.jpg", caption: "ORANGE FLYING WING - VIEW 4" },
+      { src: "/assets/projects/sys_15/orig-23.jpg", caption: "WHITE WING - ELEVON TAPE ON GRASS" },
+      { src: "/assets/projects/sys_15/orig-09.jpg", caption: "ORANGE FLYING WING - HANDLED OUTDOORS" },
+      { src: "/assets/projects/sys_15/orig-05.jpg", caption: "WHITE FLYING WING - HELD OUTDOORS"},
+      { src: "/assets/projects/sys_15/orig-02.jpg", caption: "FIELD DAY - SELFIE ON A TRUCK" },
+      { src: "/assets/projects/sys_15/orig-04.jpg", caption: "FIELD DAY - FILMING THE SKY" },
+      { src: "/assets/projects/sys_15/orig-06.jpg", caption: "FIELD DAY - RED PLANE IN THE SKY" },
+      { src: "/assets/projects/sys_15/video-field.jpg", video: "/assets/projects/sys_15/video-field.mp4", caption: "VIDEO - FLIGHT OVER THE FIELD" },
+      { src: "/assets/projects/sys_15/orig-45.jpg", caption: "ORANGE FLYING WING - 01" },
+      { src: "/assets/projects/sys_15/orig-52.jpg", caption: "ORANGE FLYING WING - 02" },
+      { src: "/assets/projects/sys_15/orig-89.jpg", caption: "ORANGE FLYING WING - 03" },
+      { src: "/assets/projects/sys_15/orig-145.jpg", caption: "ORANGE FLYING WING - 04" },
+      { src: "/assets/projects/sys_15/orig-146.jpg", caption: "ORANGE FLYING WING - 05" },
+      { src: "/assets/projects/sys_15/orig-147.jpg", caption: "ORANGE FLYING WING - 06" },
+      { src: "/assets/projects/sys_15/orig-148.jpg", caption: "ORANGE FLYING WING - 07" },
+      { src: "/assets/projects/sys_15/orig-149.jpg", caption: "ORANGE FLYING WING - 08" },
+      { src: "/assets/projects/sys_15/orig-150.jpg", caption: "ORANGE FLYING WING - 09" },
+      { src: "/assets/projects/sys_15/orig-151.jpg", caption: "ORANGE FLYING WING - 10" },
+      { src: "/assets/projects/sys_15/orig-152.jpg", caption: "ORANGE FLYING WING - 11" },
+      { src: "/assets/projects/sys_15/orig-160.jpg", caption: "ORANGE FLYING WING - 12" },
+      { src: "/assets/projects/sys_15/orig-161.jpg", caption: "ORANGE FLYING WING - 13" },
+      { src: "/assets/projects/sys_15/orig-172.jpg", caption: "ORANGE FLYING WING - 14" },
+      { src: "/assets/projects/sys_15/orig-173.jpg", caption: "ORANGE FLYING WING - 15" },
+      { src: "/assets/projects/sys_15/orig-174.jpg", caption: "ORANGE FLYING WING - 16" },
+      { src: "/assets/projects/sys_15/orig-178.jpg", caption: "ORANGE FLYING WING - 17" },
+      { src: "/assets/projects/sys_15/orig-354.jpg", caption: "ORANGE FLYING WING - 18" },
+      { src: "/assets/projects/sys_15/orig-366.jpg", caption: "ORANGE FLYING WING - 19" },
+      { src: "/assets/projects/sys_15/orig-368.jpg", caption: "ORANGE FLYING WING - 20" },
+      { src: "/assets/projects/sys_15/orig-91.jpg", caption: "WHITE FLYING WING - 21" },
+      { src: "/assets/projects/sys_15/orig-106.jpg", caption: "WHITE FLYING WING - 22" },
+      { src: "/assets/projects/sys_15/orig-162.jpg", caption: "WHITE FLYING WING - 23" },
+      { src: "/assets/projects/sys_15/orig-163.jpg", caption: "WHITE FLYING WING - 24" },
+      { src: "/assets/projects/sys_15/orig-164.jpg", caption: "WHITE FLYING WING - 25" },
+      { src: "/assets/projects/sys_15/orig-175.jpg", caption: "WHITE FLYING WING - 26" },
+      { src: "/assets/projects/sys_15/orig-176.jpg", caption: "WHITE FLYING WING - 27" },
+      { src: "/assets/projects/sys_15/orig-177.jpg", caption: "WHITE FLYING WING - 28" },
+      { src: "/assets/projects/sys_15/orig-196.jpg", caption: "WHITE FLYING WING - 29" },
+      { src: "/assets/projects/sys_15/orig-199.jpg", caption: "WHITE FLYING WING - 30" },
+      { src: "/assets/projects/sys_15/orig-200.jpg", caption: "WHITE FLYING WING - 31" },
+      { src: "/assets/projects/sys_15/orig-358.jpg", caption: "WHITE FLYING WING - 32" },
+      { src: "/assets/projects/sys_15/orig-367.jpg", caption: "WHITE FLYING WING - 33" },
+      { src: "/assets/projects/sys_15/orig-383.jpg", caption: "WHITE FLYING WING - 34" },
+      { src: "/assets/projects/sys_15/orig-44.jpg", caption: "FIELD DAY - 35" },
+      { src: "/assets/projects/sys_15/orig-46.jpg", caption: "FIELD DAY - 36" },
+      { src: "/assets/projects/sys_15/orig-76.jpg", caption: "FIELD DAY - 37" },
+      { src: "/assets/projects/sys_15/orig-77.jpg", caption: "FIELD DAY - 38" },
+      { src: "/assets/projects/sys_15/orig-81.jpg", caption: "FIELD DAY - 41" },
+      { src: "/assets/projects/sys_15/orig-82.jpg", caption: "FIELD DAY - 42" },
+      { src: "/assets/projects/sys_15/orig-83.jpg", caption: "FIELD DAY - 43" },
+      { src: "/assets/projects/sys_15/orig-94.jpg", caption: "FIELD DAY - 44" },
+      { src: "/assets/projects/sys_15/orig-95.jpg", caption: "FIELD DAY - 45" },
+      { src: "/assets/projects/sys_15/orig-96.jpg", caption: "FIELD DAY - 46" },
+      { src: "/assets/projects/sys_15/orig-98.jpg", caption: "FIELD DAY - 47" },
+      { src: "/assets/projects/sys_15/orig-112.jpg", caption: "FIELD DAY - 50" },
+      { src: "/assets/projects/sys_15/orig-113.jpg", caption: "FIELD DAY - 51" },
+      { src: "/assets/projects/sys_15/orig-120.jpg", caption: "FIELD DAY - 53" },
+      { src: "/assets/projects/sys_15/orig-142.jpg", caption: "FIELD DAY - 54" },
+      { src: "/assets/projects/sys_15/orig-353.jpg", caption: "FIELD DAY - 55" },
+      { src: "/assets/projects/sys_15/orig-357.jpg", caption: "FIELD DAY - 56" },
+      { src: "/assets/projects/sys_15/orig-364.jpg", caption: "FIELD DAY - 57" },
+      { src: "/assets/projects/sys_15/orig-365.jpg", caption: "FIELD DAY - 58" },
+      { src: "/assets/projects/sys_15/orig-371.jpg", caption: "FIELD DAY - 59" },
+      { src: "/assets/projects/sys_15/orig-376.jpg", caption: "FIELD DAY - 60" },
+      { src: "/assets/projects/sys_15/orig-381.jpg", caption: "FIELD DAY - 62" },
+      { src: "/assets/projects/sys_15/orig-382.jpg", caption: "FIELD DAY - 63" },
+      { src: "/assets/projects/sys_15/orig-387.jpg", caption: "FIELD DAY - 64" },
+      { src: "/assets/projects/sys_15/video-78.jpg", video: "/assets/projects/sys_15/video-78.mp4", caption: "VIDEO - FIELD DAY, COACHING" },
+      { src: "/assets/projects/sys_15/video-80.jpg", video: "/assets/projects/sys_15/video-80.mp4", caption: "VIDEO - FIELD DAY, WHITE PLANE" },
+      { src: "/assets/projects/sys_15/video-117.jpg", video: "/assets/projects/sys_15/video-117.mp4", caption: "VIDEO - FIELD DAY AT SUNSET" },
+      { src: "/assets/projects/sys_15/video-379.jpg", video: "/assets/projects/sys_15/video-379.mp4", caption: "VIDEO - RED WING IN THE SKY" },
+      { src: "/assets/projects/sys_15/orig-63.jpg", caption: "FIELD DAY - 58" },
+      { src: "/assets/projects/sys_15/orig-73.jpg", caption: "FIELD DAY - 59" },
+      { src: "/assets/projects/sys_15/orig-378.jpg", caption: "FIELD DAY - 60" },
+      { src: "/assets/projects/sys_15/video-350.jpg", video: "/assets/projects/sys_15/video-350.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 01" },
+      { src: "/assets/projects/sys_15/video-351.jpg", video: "/assets/projects/sys_15/video-351.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 02" },
+      { src: "/assets/projects/sys_15/video-352.jpg", video: "/assets/projects/sys_15/video-352.mp4", caption: "VIDEO - FIELD DAY FLIGHT - 03" }
     ]
   },
   {
@@ -549,7 +687,64 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/img6.jpg", caption: "CUSTOM FPV FREESTYLE QUAD - CARBON FRAME" },
       { src: "/assets/projects/sys_17/img31.jpg", caption: "CINEWHOOP - DUCTED FPV QUAD, TOP VIEW" },
       { src: "/assets/projects/sys_17/img34.jpg", caption: "CINEWHOOP FPV - FRONT PROFILE WITH DUCTS" },
-      { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" }
+      { src: "/assets/projects/sys_17/img88.jpg", caption: "TS832 5.8GHZ VTX WIRING - BUILD IN PROGRESS" },
+      { src: "/assets/projects/sys_17/quad-5in-grass.jpg", caption: "5-INCH FPV QUAD ON GRASS" },
+      { src: "/assets/projects/sys_17/orig-41.jpg", caption: "PILOT WITH FPV GOGGLES AND TRANSMITTER" },
+      { src: "/assets/projects/sys_17/video-bench.jpg", video: "/assets/projects/sys_17/video-bench.mp4", caption: "VIDEO - SMALL OBJECT BY A PARK BENCH" },
+      { src: "/assets/projects/sys_17/orig-54.jpg", caption: "FPV QUAD - 01" },
+      { src: "/assets/projects/sys_17/orig-92.jpg", caption: "FPV QUAD - 02" },
+      { src: "/assets/projects/sys_17/orig-97.jpg", caption: "FPV QUAD - 03" },
+      { src: "/assets/projects/sys_17/orig-99.jpg", caption: "FPV QUAD - 04" },
+      { src: "/assets/projects/sys_17/orig-119.jpg", caption: "FPV QUAD - 06" },
+      { src: "/assets/projects/sys_17/orig-125.jpg", caption: "FPV QUAD - 07" },
+      { src: "/assets/projects/sys_17/orig-134.jpg", caption: "FPV QUAD - 09" },
+      { src: "/assets/projects/sys_17/orig-141.jpg", caption: "FPV QUAD - 10" },
+      { src: "/assets/projects/sys_17/orig-165.jpg", caption: "FPV QUAD - 11" },
+      { src: "/assets/projects/sys_17/orig-166.jpg", caption: "FPV QUAD - 12" },
+      { src: "/assets/projects/sys_17/orig-167.jpg", caption: "FPV QUAD - 13" },
+      { src: "/assets/projects/sys_17/orig-168.jpg", caption: "FPV QUAD - 14" },
+      { src: "/assets/projects/sys_17/orig-169.jpg", caption: "FPV QUAD - 15" },
+      { src: "/assets/projects/sys_17/orig-170.jpg", caption: "FPV QUAD - 16" },
+      { src: "/assets/projects/sys_17/orig-171.jpg", caption: "FPV QUAD - 17" },
+      { src: "/assets/projects/sys_17/orig-281.jpg", caption: "FPV QUAD - 18" },
+      { src: "/assets/projects/sys_17/orig-298.jpg", caption: "FPV QUAD - 19" },
+      { src: "/assets/projects/sys_17/orig-320.jpg", caption: "FPV QUAD - 20" },
+      { src: "/assets/projects/sys_17/orig-348.jpg", caption: "FPV QUAD - 21" },
+      { src: "/assets/projects/sys_17/orig-360.jpg", caption: "FPV QUAD - 22" },
+      { src: "/assets/projects/sys_17/orig-370.jpg", caption: "FPV QUAD - 23" },
+      { src: "/assets/projects/sys_17/orig-386.jpg", caption: "FPV QUAD - 24" },
+      { src: "/assets/projects/sys_17/orig-201.jpg", caption: "FPV GOGGLES & TRANSMITTER - 25" },
+      { src: "/assets/projects/sys_17/orig-202.jpg", caption: "FPV GOGGLES & TRANSMITTER - 26" },
+      { src: "/assets/projects/sys_17/orig-203.jpg", caption: "FPV GOGGLES & TRANSMITTER - 27" },
+      { src: "/assets/projects/sys_17/orig-204.jpg", caption: "FPV GOGGLES & TRANSMITTER - 28" },
+      { src: "/assets/projects/sys_17/orig-205.jpg", caption: "FPV GOGGLES & TRANSMITTER - 29" },
+      { src: "/assets/projects/sys_17/orig-206.jpg", caption: "FPV GOGGLES & TRANSMITTER - 30" },
+      { src: "/assets/projects/sys_17/orig-219.jpg", caption: "FPV GOGGLES & TRANSMITTER - 31" },
+      { src: "/assets/projects/sys_17/orig-220.jpg", caption: "FPV GOGGLES & TRANSMITTER - 32" },
+      { src: "/assets/projects/sys_17/orig-221.jpg", caption: "FPV GOGGLES & TRANSMITTER - 33" },
+      { src: "/assets/projects/sys_17/orig-315.jpg", caption: "FPV GOGGLES & TRANSMITTER - 34" },
+      { src: "/assets/projects/sys_17/orig-380.jpg", caption: "FPV GOGGLES & TRANSMITTER - 35" },
+      { src: "/assets/projects/sys_17/orig-360.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 36" },
+      { src: "/assets/projects/sys_17/orig-207.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 37" },
+      { src: "/assets/projects/sys_17/orig-208.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 38" },
+      { src: "/assets/projects/sys_17/orig-209.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 39" },
+      { src: "/assets/projects/sys_17/orig-210.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 40" },
+      { src: "/assets/projects/sys_17/orig-211.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 41" },
+      { src: "/assets/projects/sys_17/orig-212.jpg", caption: "DUCTED CINEWHOOP-STYLE QUAD - 42" },
+      { src: "/assets/projects/sys_17/video-47.jpg", video: "/assets/projects/sys_17/video-47.mp4", caption: "VIDEO - QUAD ON A ROAD" },
+      { src: "/assets/projects/sys_17/video-139.jpg", video: "/assets/projects/sys_17/video-139.mp4", caption: "VIDEO - FPV QUAD IN GRASS" },
+      { src: "/assets/projects/sys_17/video-140.jpg", video: "/assets/projects/sys_17/video-140.mp4", caption: "VIDEO - QUAD FLYING OVER GREEN FIELD" },
+      { src: "/assets/projects/sys_17/video-156.jpg", video: "/assets/projects/sys_17/video-156.mp4", caption: "VIDEO - QUAD IN GRASS FIELD" },
+      { src: "/assets/projects/sys_17/video-197.jpg", video: "/assets/projects/sys_17/video-197.mp4", caption: "VIDEO - QUAD IN A STREET" },
+      { src: "/assets/projects/sys_17/video-299.jpg", video: "/assets/projects/sys_17/video-299.mp4", caption: "VIDEO - QUAD FRAME CLOSE-UP" },
+      { src: "/assets/projects/sys_17/video-300.jpg", video: "/assets/projects/sys_17/video-300.mp4", caption: "VIDEO - QUAD CLOSE-UP" },
+      { src: "/assets/projects/sys_17/video-336.jpg", video: "/assets/projects/sys_17/video-336.mp4", caption: "VIDEO - PARK PATH" },
+      { src: "/assets/projects/sys_17/video-337.jpg", video: "/assets/projects/sys_17/video-337.mp4", caption: "VIDEO - PARK PATH" },
+      { src: "/assets/projects/sys_17/video-128.jpg", video: "/assets/projects/sys_17/video-128.mp4", caption: "VIDEO - QUAD PARTS ON PAVEMENT" },
+      { src: "/assets/projects/sys_17/orig-118.jpg", caption: "3D-PRINTED QUAD FRAME WITH ELECTRONICS" },
+      { src: "/assets/projects/sys_17/orig-133.jpg", caption: "QUAD WIRING HARNESS AND MOTORS" },
+      { src: "/assets/projects/sys_17/orig-316.jpg", caption: "BRUSHLESS MOTOR AND BUILD ELECTRONICS" },
+      { src: "/assets/projects/sys_17/orig-346.jpg", caption: "WIRES PREPARED FOR THE BUILD" }
     ]
   },
   {
@@ -574,8 +769,10 @@ export const PROJECTS: Project[] = [
         links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
-        images: [
-      { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" }
+    images: [
+      { src: "/assets/projects/sys_18/img1.jpg", caption: "ARDUCOPTER HEXACOPTER - FIELD ASSEMBLY" },
+      { src: "/assets/projects/sys_18/orig-100.jpg", caption: "HEXACOPTER ON GRASS" },
+      { src: "/assets/projects/sys_18/video-153.jpg", video: "/assets/projects/sys_18/video-153.mp4", caption: "VIDEO - HEXACOPTER BUILD ON THE BENCH" }
     ]
   },
   {
@@ -604,7 +801,21 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_19/img19.jpg", caption: "FS-I6 FACEPLATE & GIMBAL CONTROLS" },
       { src: "/assets/projects/sys_19/img20.jpg", caption: "MODDED FS-I6 PAIR WITH TRAINER LINK" },
       { src: "/assets/projects/sys_19/img21.jpg", caption: "DUAL MODDED TRANSMITTERS - FIELD SET" },
-      { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" }
+      { src: "/assets/projects/sys_19/img22.jpg", caption: "FS-I6 TRANSMITTER PAIR, TOP PROFILE" },
+      { src: "/assets/projects/sys_19/fsi6-grass-2.jpg", caption: "FS-I6 TRANSMITTER, TOP VIEW ON GRASS" },
+      { src: "/assets/projects/sys_19/orig-189.jpg", caption: "FLYSKY TRANSMITTER - 01" },
+      { src: "/assets/projects/sys_19/orig-190.jpg", caption: "FLYSKY TRANSMITTER - 02" },
+      { src: "/assets/projects/sys_19/orig-191.jpg", caption: "FLYSKY TRANSMITTER - 03" },
+      { src: "/assets/projects/sys_19/orig-192.jpg", caption: "FLYSKY TRANSMITTER - 04" },
+      { src: "/assets/projects/sys_19/orig-222.jpg", caption: "FLYSKY TRANSMITTER - 05" },
+      { src: "/assets/projects/sys_19/orig-223.jpg", caption: "FLYSKY TRANSMITTER - 06" },
+      { src: "/assets/projects/sys_19/orig-224.jpg", caption: "FLYSKY TRANSMITTER - 07" },
+      { src: "/assets/projects/sys_19/orig-225.jpg", caption: "FLYSKY TRANSMITTER - 08" },
+      { src: "/assets/projects/sys_19/orig-226.jpg", caption: "FLYSKY TRANSMITTER - 09" },
+      { src: "/assets/projects/sys_19/orig-227.jpg", caption: "FLYSKY TRANSMITTER - 10" },
+      { src: "/assets/projects/sys_19/orig-154.jpg", caption: "FLYSKY FS-IA6B RECEIVER" },
+      { src: "/assets/projects/sys_19/video-155.jpg", video: "/assets/projects/sys_19/video-155.mp4", caption: "VIDEO - FLYSKY TRANSMITTER OPENED" },
+      { src: "/assets/projects/sys_19/video-157.jpg", video: "/assets/projects/sys_19/video-157.mp4", caption: "VIDEO - FLYSKY TRANSMITTER AND RECEIVER BINDING" }
     ]
   },
   {
@@ -703,7 +914,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_24",
     title: "RESONANT AIR-CORE TESLA COIL",
     subtitle: "SPARK-GAP HIGH-FREQUENCY HIGH-VOLTAGE GENERATOR",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["TESLA-COIL", "HIGH-VOLTAGE"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
@@ -743,14 +954,15 @@ export const PROJECTS: Project[] = [
     ],
         images: [
       { src: "/assets/projects/sys_25/img103.jpg", caption: "NICKEL ELECTROPLATING BATH IN PROGRESS" },
-      { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" }
+      { src: "/assets/projects/sys_25/img71.jpg", caption: "ELECTROLYTIC RUST REMOVAL - ELECTROLYSIS BATH" },
+      { src: "/assets/projects/sys_25/orig-297.jpg", caption: "NICKEL PLATING BATH AND WIRING" }
     ]
   },
   {
     id: "SYS_26",
     title: "CUSTOM MULTI-RAIL BENCH LAB PSU",
     subtitle: "REGULATED HIGH-PRECISION CC/CV LABORATORY POWER SUPPLY",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["PSU", "ELECTRONICS", "BENCH"],
     year: "2022",
     status: "OPERATIONAL",
@@ -777,7 +989,7 @@ export const PROJECTS: Project[] = [
     id: "SYS_27",
     title: "CRT TV VECTOR OSCILLOSCOPE",
     subtitle: "MAGNETIC YOKE ANALOG X-Y VECTOR MONITOR",
-    category: "HARDWARE & FABRICATION",
+    category: "TOOLS I BUILT",
     tags: ["CRT", "ANALOG", "VECTOR-DISPLAY"],
     year: "2022",
     status: "SYSTEM_OPERATIONAL",
@@ -978,7 +1190,14 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_35/img4.jpg", caption: "MOON LAMP LIT FROM WITHIN" },
       { src: "/assets/projects/sys_35/img96.jpg", caption: "BACKLIT LITHOPHANE PANEL - PHOTO RELIEF" },
       { src: "/assets/projects/sys_35/img98.jpg", caption: "LITHOPHANE PANEL HELD TO LIGHT" },
-      { src: "/assets/projects/sys_35/img99.jpg", caption: "PHOTO LITHOPHANE PANEL - BACKLIT DETAIL" }
+      { src: "/assets/projects/sys_35/img99.jpg", caption: "PHOTO LITHOPHANE PANEL - BACKLIT DETAIL" },
+      { src: "/assets/projects/sys_35/orig-292.jpg", caption: "BACKLIT LITHOPHANE - 01" },
+      { src: "/assets/projects/sys_35/orig-293.jpg", caption: "BACKLIT LITHOPHANE - 02" },
+      { src: "/assets/projects/sys_35/orig-294.jpg", caption: "BACKLIT LITHOPHANE - 03" },
+      { src: "/assets/projects/sys_35/orig-296.jpg", caption: "BACKLIT LITHOPHANE - 04" },
+      { src: "/assets/projects/sys_35/orig-303.jpg", caption: "MOON LAMP, LIT - 05" },
+      { src: "/assets/projects/sys_35/orig-304.jpg", caption: "MOON LAMP, LIT - 06" },
+      { src: "/assets/projects/sys_35/orig-311.jpg", caption: "ENGRAVED WOODEN LAMP BASE - 07" }
     ]
   },
   {
@@ -1008,7 +1227,17 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_36/img62.jpg", caption: "WD 2TB USB DRIVE - LABEL & CONTROLLER BOARD" },
       { src: "/assets/projects/sys_36/img63.jpg", caption: "CONTROLLER PCB - UNDER-SHIELD INSPECTION" },
       { src: "/assets/projects/sys_36/img64.jpg", caption: "SOLDERED USB MICRO-B INTERFACE ON CONTROLLER PCB" },
-      { src: "/assets/projects/sys_36/img65.jpg", caption: "REPLACEMENT CONTROLLER PCB - COMPONENT INSPECTION" }
+      { src: "/assets/projects/sys_36/img65.jpg", caption: "REPLACEMENT CONTROLLER PCB - COMPONENT INSPECTION" },
+      { src: "/assets/projects/sys_36/orig-305.jpg", caption: "HDD HELD WITH BATTERY PACKS" },
+      { src: "/assets/projects/sys_36/orig-338.jpg", caption: "WD EXTERNAL DRIVE - 338" },
+      { src: "/assets/projects/sys_36/orig-339.jpg", caption: "HDD PCB - 339" },
+      { src: "/assets/projects/sys_36/orig-344.jpg", caption: "HDD PCB - 344" },
+      { src: "/assets/projects/sys_36/orig-345.jpg", caption: "HDD PCB - 345" },
+      { src: "/assets/projects/sys_36/orig-347.jpg", caption: "HDD PCB REPAIR - SOLDERED WIRES" },
+      { src: "/assets/projects/sys_36/orig-340.jpg", caption: "HDD PCB - 02" },
+      { src: "/assets/projects/sys_36/orig-341.jpg", caption: "HDD PCB - 03" },
+      { src: "/assets/projects/sys_36/orig-342.jpg", caption: "HDD PCB - 04" },
+      { src: "/assets/projects/sys_36/orig-343.jpg", caption: "HDD PCB - 05" }
     ]
   },
   {
@@ -1035,7 +1264,8 @@ export const PROJECTS: Project[] = [
         links: [],
         images: [
       { src: "/assets/projects/sys_37/img70.jpg", caption: "ARTICULATING FEATHER & BAT WING SETS - WEARABLE HARNESS" },
-      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" }
+      { src: "/assets/projects/sys_37/img69.jpg", caption: "FEATHER WINGS WORN - BUILD FIT TEST" },
+      { src: "/assets/projects/sys_37/orig-136.jpg", caption: "WHITE FEATHER WINGS SPREAD ON BED" }
     ]
   },
   {
@@ -1057,10 +1287,8 @@ export const PROJECTS: Project[] = [
       "Navigation and obstacle-avoidance experiments on an Arduino-class controller."
     ],
     schematicType: "rover",
-        links: [],
-        images: [
-      { src: "/assets/projects/sys_38/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
-    ]
+    links: [],
+    images: []
   },
   {
     id: "SYS_39",
@@ -1102,6 +1330,420 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_39/img5.jpg", caption: "SIM RENDER - SO-101 ARM WITH KIFKEF (CUBE) AND MUG (CYLINDER)" },
       { src: "/assets/projects/sys_39/img6.jpg", caption: "CAMERA VIEW - THE KIFKEF AND THE GINGERBREAD-MAN MUG" }
     ]
+  },
+  {
+    id: "SYS_40",
+    title: "ZVS DRIVER INDUCTION HEATER",
+    subtitle: "ZVS-DRIVER INDUCTION HEATING BUILD",
+    category: "TOOLS I BUILT",
+    tags: ["ZVS-DRIVER", "INDUCTION-HEATER"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Induction heater built around a ZVS driver.",
+    detailedDescription: "Induction heater built around a ZVS driver. This is a separate project from the electric foundry (SYS_08).",
+    technicalSpecs: [
+      { label: "Driver", value: "ZVS driver" }
+    ],
+    highlights: [
+      "Photos of the work coil, driver board, heatsinks, capacitor bank and toroid chokes."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_40/img89.jpg", caption: "ZVS INDUCTION HEATER - WORK COIL & DRIVER BOARD" },
+      { src: "/assets/projects/sys_40/img92.jpg", caption: "ZVS DRIVER - HEATSINKS, CAPACITOR BANK & TOROID CHOKES" },
+      { src: "/assets/projects/sys_40/img93.jpg", caption: "ZVS INDUCTION HEATER BUILD - OUTPUT STAGE" },
+      { src: "/assets/projects/sys_40/orig-282.jpg", caption: "INDUCTION WORK COIL & FAN - 01" },
+      { src: "/assets/projects/sys_40/orig-283.jpg", caption: "INDUCTION WORK COIL & FAN - 02" },
+      { src: "/assets/projects/sys_40/orig-240.jpg", caption: "WORK COIL & FAN ON BENCH - 03" },
+      { src: "/assets/projects/sys_40/orig-284.jpg", caption: "INDUCTION HEATER ASSEMBLY WITH PIPE - 04" },
+      { src: "/assets/projects/sys_40/orig-285.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 05" },
+      { src: "/assets/projects/sys_40/orig-286.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 06" },
+      { src: "/assets/projects/sys_40/orig-287.jpg", caption: "ZVS DRIVER CASE WITH FAN & BATTERIES - 07" }
+    ]
+  },
+  {
+    id: "SYS_41",
+    title: "STORE-BOUGHT TWIN-MOTOR RC PLANE",
+    subtitle: "TWO-MOTOR WING-STYLE PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC-PLANE", "TWIN-MOTOR"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Store-bought twin-motor RC plane.",
+    detailedDescription: "Store-bought twin-motor RC plane. It is not the 3D-printed plane on the 3D-printed RC plane page (SYS_13).",
+    technicalSpecs: [
+      { label: "Source", value: "Store-bought" }
+    ],
+    highlights: [
+      "Camo-painted and unpainted views of the same twin-motor plane."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_41/img14.jpg", caption: "TWIN-MOTOR PLANE - TOP PROFILE" },
+      { src: "/assets/projects/sys_41/img15.jpg", caption: "UNDERSIDE - TWIN MOTOR PODS & HATCH" },
+      { src: "/assets/projects/sys_41/img23.jpg", caption: "REAR VIEW - TWIN MOTORS & WINGLETS" },
+      { src: "/assets/projects/sys_41/img25.jpg", caption: "LOW ANGLE - CAMO FINISH" },
+      { src: "/assets/projects/sys_41/orig-22.jpg", caption: "TWIN-MOTOR PLANE - UNPAINTED, TAPED" },
+      { src: "/assets/projects/sys_41/video-servo.jpg", video: "/assets/projects/sys_41/video-servo.mp4", caption: "VIDEO - HANDS WORKING ON GREY FOAM TWIN-MOTOR WING" },
+      { src: "/assets/projects/sys_41/orig-179.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 01" },
+      { src: "/assets/projects/sys_41/orig-180.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 02" },
+      { src: "/assets/projects/sys_41/orig-181.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 03" },
+      { src: "/assets/projects/sys_41/orig-182.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 04" },
+      { src: "/assets/projects/sys_41/orig-184.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 05" },
+      { src: "/assets/projects/sys_41/orig-186.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 06" },
+      { src: "/assets/projects/sys_41/orig-188.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 07" },
+      { src: "/assets/projects/sys_41/orig-193.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 08" },
+      { src: "/assets/projects/sys_41/orig-194.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 09" },
+      { src: "/assets/projects/sys_41/orig-195.jpg", caption: "TWIN-MOTOR PLANE - CAMO FINISH, MOTORS MOUNTED - 10" }
+    ]
+  },
+  {
+    id: "SYS_42",
+    title: "ULTRASONIC TOF MAPPING & NAVIGATION",
+    subtitle: "MAPPING AND NAVIGATION USING AN ULTRASONIC TOF SENSOR ONLY",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["ULTRASONIC", "TOF", "MAPPING", "NAVIGATION"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Mapping and navigation based on an ultrasonic TOF sensor only.",
+    detailedDescription: "Mapping and navigation based on an ultrasonic TOF sensor only. This is not SLAM and is separate from the 2019 Arduino SLAM robot car (SYS_38).",
+    technicalSpecs: [
+      { label: "Sensing", value: "Ultrasonic TOF sensor only" }
+    ],
+    highlights: [
+      "Mapping and navigation from a single ultrasonic TOF sensor."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_42/img91.jpg", caption: "ARDUINO ROBOT CAR - MOTOR DRIVER & SENSOR WIRING" }
+    ]
+  },
+  {
+    id: "SYS_43",
+    title: "10$ RC PLANE",
+    subtitle: "PINK FOAM RC PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC-PLANE", "FOAM"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Pink foam RC plane with a propeller.",
+    detailedDescription: "Pink foam RC plane with a propeller, shown hand-held and with a transmitter.",
+    technicalSpecs: [
+      { label: "Airframe", value: "Pink foam RC plane" }
+    ],
+    highlights: [
+      "Photos of the plane hand-held and with its transmitter."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_43/orig-01.jpg", caption: "PINK FOAM RC PLANE - HAND-HELD" },
+      { src: "/assets/projects/sys_43/orig-10.jpg", caption: "PINK FOAM RC PLANE WITH TRANSMITTER" },
+      { src: "/assets/projects/sys_43/video-throw.jpg", video: "/assets/projects/sys_43/video-throw.mp4", caption: "VIDEO - PINK GLIDER THROWN BY HAND" },
+      { src: "/assets/projects/sys_43/orig-121.jpg", caption: "PINK FOAM RC PLANE - 02" },
+      { src: "/assets/projects/sys_43/orig-356.jpg", caption: "PINK FOAM RC PLANE - 04" },
+      { src: "/assets/projects/sys_43/orig-361.jpg", caption: "PINK FOAM RC PLANE - 05" },
+      { src: "/assets/projects/sys_43/orig-389.jpg", caption: "PINK FOAM RC PLANE - 06" },
+      { src: "/assets/projects/sys_43/video-102.jpg", video: "/assets/projects/sys_43/video-102.mp4", caption: "VIDEO - PINK FOAM PLANE HAND-HELD" },
+      { src: "/assets/projects/sys_43/video-122.jpg", video: "/assets/projects/sys_43/video-122.mp4", caption: "VIDEO - PINK PLANE OVER GRAVEL" },
+      { src: "/assets/projects/sys_43/orig-373.jpg", caption: "RED FOAM GLIDER - HAND-HELD" },
+      { src: "/assets/projects/sys_43/video-362.jpg", video: "/assets/projects/sys_43/video-362.mp4", caption: "VIDEO - RED FOAM GLIDER FIELD THROW" }
+    ]
+  },
+  {
+    id: "SYS_44",
+    title: "HOT-WIRE CUT FOAM WING",
+    subtitle: "FOAM WING SECTION CUT WITH A HOT WIRE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["FOAM", "HOT-WIRE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "White foam wing section cut with a hot wire.",
+    detailedDescription: "White foam wing section cut with a hot wire.",
+    technicalSpecs: [
+      { label: "Method", value: "Hot-wire foam cutting" }
+    ],
+    highlights: [
+      "Photo of the cut foam wing section on a table."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_44/orig-03.jpg", caption: "FOAM WING SECTION ON A TABLE" },
+      { src: "/assets/projects/sys_44/orig-57.jpg", caption: "CUT FOAM WING CORE - 01" },
+      { src: "/assets/projects/sys_44/orig-61.jpg", caption: "CUT FOAM WING CORE - 02" },
+      { src: "/assets/projects/sys_44/orig-116.jpg", caption: "CUT FOAM WING CORE - 03" },
+      { src: "/assets/projects/sys_44/orig-123.jpg", caption: "CUT FOAM WING CORE - 04" },
+      { src: "/assets/projects/sys_44/orig-130.jpg", caption: "CUT FOAM WING CORE - 05" },
+      { src: "/assets/projects/sys_44/orig-131.jpg", caption: "CUT FOAM WING CORE - 06" },
+      { src: "/assets/projects/sys_44/orig-109.jpg", caption: "FOAM BLOCK PLANE SKIDS - HOT-WIRE CUT" }
+    ]
+  },
+  {
+    id: "SYS_45",
+    title: "FOAM BOARD PLANES",
+    subtitle: "PLANES MADE FROM GLUED FOAM BOARD SHEETS",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["FOAM-BOARD", "RC-PLANE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Planes made from foam board sheets, glued together.",
+    detailedDescription: "Planes made from foam board sheets, glued together.",
+    technicalSpecs: [
+      { label: "Material", value: "Foam board sheets, glued" }
+    ],
+    highlights: [
+      "Photos of the assembled foam board airframes."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_45/orig-08.jpg", caption: "FOAM BOARD AIRFRAME - ASSEMBLY" },
+      { src: "/assets/projects/sys_45/orig-11.jpg", caption: "FOAM BOARD PLANE - ASSEMBLED" },
+      { src: "/assets/projects/sys_45/orig-33.jpg", caption: "WHITE FOAM JET WITH NAVY STRIPES, HAND-HELD" },
+      { src: "/assets/projects/sys_45/orig-48.jpg", caption: "FOAM BOARD PLANE BUILD - 01" },
+      { src: "/assets/projects/sys_45/orig-51.jpg", caption: "FOAM BOARD PLANE BUILD - 02" },
+      { src: "/assets/projects/sys_45/orig-56.jpg", caption: "FOAM BOARD PLANE BUILD - 03" },
+      { src: "/assets/projects/sys_45/orig-84.jpg", caption: "FOAM BOARD PLANE BUILD - 04" },
+      { src: "/assets/projects/sys_45/orig-85.jpg", caption: "FOAM BOARD PLANE BUILD - 05" },
+      { src: "/assets/projects/sys_45/orig-88.jpg", caption: "FOAM BOARD PLANE BUILD - 06" },
+      { src: "/assets/projects/sys_45/orig-101.jpg", caption: "FOAM BOARD PLANE BUILD - 07" },
+      { src: "/assets/projects/sys_45/orig-124.jpg", caption: "FOAM BOARD PLANE BUILD - 08" },
+      { src: "/assets/projects/sys_45/orig-126.jpg", caption: "FOAM BOARD PLANE BUILD - 09" },
+      { src: "/assets/projects/sys_45/orig-127.jpg", caption: "FOAM BOARD PLANE BUILD - 10" },
+      { src: "/assets/projects/sys_45/orig-129.jpg", caption: "FOAM BOARD PLANE BUILD - 11" },
+      { src: "/assets/projects/sys_45/orig-135.jpg", caption: "FOAM BOARD PLANE BUILD - 12" }
+    ]
+  },
+  {
+    id: "SYS_46",
+    title: "GPS DRONE",
+    subtitle: "DRONE WITH A GPS MODULE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["DRONE", "GPS"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Drone with a GPS module.",
+    detailedDescription: "Drone with a GPS module, shown on a cutting mat.",
+    technicalSpecs: [
+      { label: "Navigation", value: "GPS" }
+    ],
+    highlights: [
+      "Photo of the drone on a cutting mat."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_46/orig-39.jpg", caption: "GPS DRONE ON A CUTTING MAT" },
+      { src: "/assets/projects/sys_46/orig-328.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 01" },
+      { src: "/assets/projects/sys_46/orig-329.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 02" },
+      { src: "/assets/projects/sys_46/orig-330.jpg", caption: "RED/WHITE QUAD ON CUTTING MAT - 03" }
+    ]
+  },
+  {
+    id: "SYS_47",
+    title: "F-15 FOAM BOARD RC AIRPLANE",
+    subtitle: "FOAM BOARD RC AIRPLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "FOAM BOARD", "F-15"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Foam board RC airplane F-15.",
+    detailedDescription: "Foam board RC airplane F-15, photographed at the field and in flight at sunset.",
+    technicalSpecs: [
+      { label: "Model", value: "F-15" },
+      { label: "Airframe", value: "Foam board" }
+    ],
+    highlights: [
+      "Field and flight photos of the F-15."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_47/orig-242.jpg", caption: "F-15 FOAM BOARD PLANE - PREFLIGHT AT SUNSET" },
+      { src: "/assets/projects/sys_47/orig-243.jpg", caption: "F-15 FOAM BOARD PLANE ON GRAVEL" },
+      { src: "/assets/projects/sys_47/orig-244.jpg", caption: "F-15 FOAM BOARD PLANE - FRONT VIEW" },
+      { src: "/assets/projects/sys_47/orig-245.jpg", caption: "F-15 FOAM BOARD PLANE - HAND LAUNCH" },
+      { src: "/assets/projects/sys_47/orig-247.jpg", caption: "F-15 IN FLIGHT AT SUNSET" },
+      { src: "/assets/projects/sys_47/orig-248.jpg", caption: "HOLDING THE F-15 - 01" },
+      { src: "/assets/projects/sys_47/orig-249.jpg", caption: "HOLDING THE F-15 - 02" },
+      { src: "/assets/projects/sys_47/orig-250.jpg", caption: "HOLDING THE F-15 - 03" },
+      { src: "/assets/projects/sys_47/orig-251.jpg", caption: "F-15 IN FLIGHT" },
+      { src: "/assets/projects/sys_47/orig-254.jpg", caption: "F-15 FOAM BOARD PLANE ON A CAR" },
+      { src: "/assets/projects/sys_47/orig-359.jpg", caption: "F-15 FOAM BOARD PLANE HELD UP AT THE FIELD" }
+    ]
+  },
+  {
+    id: "SYS_48",
+    title: "SPITFIRE FOAM BOARD PLANE",
+    subtitle: "FOAM BOARD PLANE PROJECT",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "FOAM BOARD", "SPITFIRE"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Foamboard plane project - Spitfire.",
+    detailedDescription: "Foamboard Spitfire plane project, shown as foam board sheets prepared for the build.",
+    technicalSpecs: [
+      { label: "Model", value: "Spitfire" },
+      { label: "Airframe", value: "Foam board" }
+    ],
+    highlights: [
+      "Foam board sheets for the Spitfire build."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_48/orig-104.jpg", caption: "FOAM BOARD SHEETS FOR THE SPITFIRE BUILD" },
+      { src: "/assets/projects/sys_48/orig-68.jpg", caption: "SPITFIRE MODEL HELD UP" }
+    ]
+  },
+  {
+    id: "SYS_49",
+    title: "BOUGHT RC PLANE 185CM",
+    subtitle: "BOUGHT PLANE - 185CM WINGSPAN",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Bought RC plane with a 185cm wingspan.",
+    detailedDescription: "Bought RC plane with a 185cm wingspan, shown as parts during assembly.",
+    technicalSpecs: [
+      { label: "Wingspan", value: "185cm" }
+    ],
+    highlights: [
+      "Assembly parts of the 185cm plane."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_49/orig-110.jpg", caption: "185CM PLANE - PARTS - 01" },
+      { src: "/assets/projects/sys_49/orig-132.jpg", caption: "185CM PLANE - PARTS - 02" }
+    ]
+  },
+  {
+    id: "SYS_50",
+    title: "EACHINE MIRAGE E500 VTOL",
+    subtitle: "BOUGHT VTOL PLANE",
+    category: "ROBOTICS & AEROSPACE",
+    tags: ["RC", "VTOL"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Bought VTOL plane - Eachine Mirage E500.",
+    detailedDescription: "Bought Eachine Mirage E500 VTOL plane, shown during assembly on a cutting mat.",
+    technicalSpecs: [
+      { label: "Model", value: "Eachine Mirage E500" },
+      { label: "Type", value: "VTOL" }
+    ],
+    highlights: [
+      "Assembly video of the Eachine Mirage E500."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_50/video-138.jpg", video: "/assets/projects/sys_50/video-138.mp4", caption: "VIDEO - EACHINE MIRAGE E500 ASSEMBLY" }
+    ]
+  },
+  {
+    id: "SYS_51",
+    title: "ELECTROLYTIC RUST REMOVAL",
+    subtitle: "RUST REMOVAL BY ELECTROLYSIS",
+    category: "HARDWARE & FABRICATION",
+    tags: ["ELECTROLYSIS", "RESTORATION"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Rust removal by electrolysis.",
+    detailedDescription: "Rust removal by electrolysis, shown with the electrolysis container and wiring.",
+    technicalSpecs: [
+      { label: "Process", value: "Electrolysis" }
+    ],
+    highlights: [
+      "Electrolysis container and wiring for rust removal."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_51/orig-158.jpg", caption: "ELECTROLYSIS RUST-REMOVAL SETUP" }
+    ]
+  },
+  {
+    id: "SYS_52",
+    title: "DIY LAB BENCH POWER SUPPLY",
+    subtitle: "EARLY BENCH PSU BUILDS",
+    category: "TOOLS I BUILT",
+    tags: ["POWER", "PSU"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Early attempts at building a custom lab bench power supply.",
+    detailedDescription: "Childhood attempts (8th grade) to build a custom lab bench power supply: a portable unit delivering up to 60V 5A, and a fixed-voltage supply converted from a computer PSU.",
+    technicalSpecs: [
+      { label: "Portable Unit", value: "Up to 60V / 5A" },
+      { label: "Second Unit", value: "Converted computer PSU, fixed voltage" }
+    ],
+    highlights: [
+      "Portable 60V 5A supply built in 8th grade.",
+      "Fixed supply converted from a computer PSU."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_52/orig-235.jpg", caption: "PORTABLE 60V 5A PSU BUILD - 01" },
+      { src: "/assets/projects/sys_52/orig-236.jpg", caption: "PORTABLE 60V 5A PSU BUILD - 02" },
+      { src: "/assets/projects/sys_52/orig-237.jpg", caption: "CONVERTED COMPUTER PSU - FIXED VOLTAGE" }
+    ]
+  },
+  {
+    id: "SYS_53",
+    title: "DSO138 HANDHELD OSCILLOSCOPE",
+    subtitle: "DIY KIT BUILD",
+    category: "TOOLS I BUILT",
+    tags: ["OSCILLOSCOPE", "DIY"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "DIY build of a DSO138 handheld oscilloscope.",
+    detailedDescription: "DIY project to build a DSO138 handheld oscilloscope, which later became a bench tool.",
+    technicalSpecs: [
+      { label: "Model", value: "DSO138" }
+    ],
+    highlights: [
+      "Handheld DSO138 scope assembled and running."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_53/video-288.jpg", video: "/assets/projects/sys_53/video-288.mp4", caption: "VIDEO - DSO138 BOOT AND WAVEFORM" },
+      { src: "/assets/projects/sys_53/video-289.jpg", video: "/assets/projects/sys_53/video-289.mp4", caption: "VIDEO - DSO138 IN HAND" }
+    ]
+  },
+  {
+    id: "SYS_54",
+    title: "OPEN-SOURCE SDR HANDHELD",
+    subtitle: "PORTABLE SDR TRANSCEIVER",
+    category: "RF, EMBEDDED & SECURITY",
+    tags: ["SDR", "RF", "SECURITY"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "Open-source SDR handheld for replay attacks and satellite work.",
+    detailedDescription: "Open-source SDR handheld used for replay attacks, communicating with NOAA satellites, and similar RF work.",
+    technicalSpecs: [
+      { label: "Device", value: "Open-source SDR handheld" }
+    ],
+    highlights: [
+      "Replay attacks and NOAA satellite communication."
+    ],
+    schematicType: "generic",
+    links: [],
+    images: [
+      { src: "/assets/projects/sys_54/orig-327.jpg", caption: "OPEN-SOURCE SDR HANDHELD" }
+    ]
   }
 ];
+
+
+
+
+
+
 

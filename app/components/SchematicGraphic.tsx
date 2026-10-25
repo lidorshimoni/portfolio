@@ -37,6 +37,13 @@ export function SchematicGraphic({ type, className = "" }: Props) {
 
 function renderBlueprint(type: SchematicType) {
   switch (type) {
+    case "generic":
+      return (
+        <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
+          <rect x="120" y="70" width="160" height="100" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.6" />
+          <text x="200" y="125" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.7">PHOTO ARCHIVE</text>
+        </svg>
+      );
     case "robot-titan":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
@@ -539,16 +546,16 @@ function renderBlueprint(type: SchematicType) {
           <line x1="142" y1="138" x2="95" y2="155" stroke="currentColor" strokeWidth="0.8" />
           <rect x="251" y="120" width="14" height="18" fill="none" stroke="currentColor" strokeWidth="1" />
           <line x1="258" y1="138" x2="305" y2="155" stroke="currentColor" strokeWidth="0.8" />
-          <text x="200" y="140" textAnchor="middle" fontSize="5.5" fill="currentColor">MICRO SERVOS</text>
+          <text x="200" y="140" textAnchor="middle" fontSize="5.5" fill="currentColor">ELEVON SERVOS</text>
 
           {/* Pusher Motor Mount */}
           <circle cx="200" cy="120" r="8" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <line x1="185" y1="120" x2="215" y2="120" stroke="currentColor" strokeWidth="1.5" />
-          <text x="200" y="105" textAnchor="middle" fontSize="5.5" fill="currentColor">BRUSHLESS MOTOR</text>
+          <text x="200" y="105" textAnchor="middle" fontSize="5.5" fill="currentColor">PUSHER MOTOR</text>
 
           {/* Wing Callouts */}
-          <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">RC FLYING WING // ELEVON CONTROL</text>
-          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ELEVON SERVOS + PUSHER MOTOR</text>
+          <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">PUSHER DELTA WING // ELEVON CONTROL</text>
+          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ELEVON SERVOS + BRUSHLESS PUSHER</text>
         </svg>
       );
 
