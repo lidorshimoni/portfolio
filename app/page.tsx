@@ -1,12 +1,13 @@
 "use client";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
-import dynamic from "next/dynamic";
+
 import { useState, useMemo } from "react";
 import { PROJECTS, CATEGORIES, Project } from "./data/projects";
 import { SITE, BIO, TIMELINE, PRESS } from "./data/site";
 import { ContactForm } from "./components/ContactForm";
 
-const HeroScene = dynamic(() => import("./components/HeroScene"), { ssr: false });
+import { HeadlineRotator } from "./components/HeadlineRotator";
+import { HeroRotator } from "./components/HeroRotator";
 import { SchematicGraphic } from "./components/SchematicGraphic";
 import { ProjectModal } from "./components/ProjectModal";
 import { RegistryExplorer } from "./components/RegistryExplorer";
@@ -255,9 +256,7 @@ export default function Home() {
                 </span>
               </div>
 
-              <h1 className="hero-title font-[family-name:var(--font-pixel)] text-[clamp(2.8rem,6.4vw,5.5rem)] leading-[1.02] mb-8">
-                Build what<br />doesn&apos;t exist<br /><span className="hero-yet">yet.</span>
-              </h1>
+              <HeadlineRotator />
 
               <p className="max-w-xl text-base md:text-lg text-white/80 leading-relaxed">
                 Circuits, code and metal. Robots, radio, vision and hardware, built and tested by Lidor Shimoni.
@@ -294,20 +293,14 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Framed real SO-101 render (official CAD + URDF) */}
+            {/* Framed rotating model viewer (approved facelift behavior) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="hero-frame border-4 border-[#fff6e0] bg-[#26164a]"
             >
-              <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-[11px] tracking-widest flex justify-between">
-                <span>SO101_ARM.EXE</span>
-                <span>OFFICIAL CAD + URDF</span>
-              </div>
-              <div className="relative h-[320px] sm:h-[420px] lg:h-[560px]">
-                <HeroScene className="absolute inset-0 w-full h-full select-none" />
-              </div>
+              <HeroRotator />
             </motion.div>
           </div>
 
