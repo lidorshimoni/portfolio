@@ -1,10 +1,22 @@
 import { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Silkscreen, Rubik_Spray_Paint } from "next/font/google";
 import { SITE } from "./data/site";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+const spray = Rubik_Spray_Paint({
+  variable: "--font-spray",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -53,7 +65,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${geistMono.variable} antialiased bg-black text-white`}>
+      <body className={`${inter.variable} ${geistMono.variable} ${silkscreen.variable} ${spray.variable} antialiased bg-black text-white`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
