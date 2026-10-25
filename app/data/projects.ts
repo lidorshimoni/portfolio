@@ -1423,7 +1423,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_43",
-    title: "10$ RC PLANE",
+    title: "PINK FOAM RC PLANE",
     subtitle: "PINK FOAM RC PLANE",
     category: "ROBOTICS & AEROSPACE",
     tags: ["RC-PLANE", "FOAM"],
