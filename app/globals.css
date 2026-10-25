@@ -163,3 +163,17 @@ section[id] {
 .cta-primary { box-shadow: 6px 6px 0 var(--accent2); }
 h1:not(.hero-title) { text-shadow: 3px 3px 0 var(--accent2); }
 .text-meta { font-family: var(--font-silkscreen), var(--font-geist-mono), monospace; letter-spacing: 0.12em; }
+
+/* Headline glitch transition (approved facelift preview behavior) */
+@keyframes glitch-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-2px, -1px); }
+  80% { transform: translate(3px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+.glitching { animation: glitch-shift 0.1s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .glitching { animation: none; }
+}
