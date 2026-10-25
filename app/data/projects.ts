@@ -124,7 +124,9 @@ export const PROJECTS: Project[] = [
       { label: "HACKSTER_ARTICLE", url: "https://www.hackster.io/news/lidor-shimoni-s-tiny-titan-was-the-world-s-smallest-humanoid-robot-for-a-brief-while-at-least-f0d7d16466ed", type: "hackster" },
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/TinyTitan", type: "github" },
       { label: "PYPI_WITMOTION", url: "https://pypi.org/project/Witmotion16chServoDriverV2/", type: "pypi" },
-      { label: "PYPI_NORDIC_UART", url: "https://pypi.org/project/NordicUARTSerialDriver/", type: "pypi" }
+      { label: "PYPI_NORDIC_UART", url: "https://pypi.org/project/NordicUARTSerialDriver/", type: "pypi" },
+      { label: "GITHUB_WITMOTION_DRIVER", url: "https://github.com/lidorshimoni/Witmotion16chServoDriverV2", type: "github" },
+      { label: "GITHUB_NORDIC_UART_DRIVER", url: "https://github.com/lidorshimoni/NordicUARTSerialDriver", type: "github" }
     ],
         images: [
       { src: "/assets/projects/sys_01/hero-handheld.jpg", caption: "95MM TINY TITAN, HAND-HELD FOR SCALE" },
@@ -1047,7 +1049,7 @@ export const PROJECTS: Project[] = [
     year: "2020",
     status: "COMPLETED",
     shortDescription: "An Icy Tower clone built in PyGame, with a bot trained using the NEAT neuroevolution algorithm - play, train and test modes.",
-    detailedDescription: "A clone of the Icy Tower game built in PyGame, written as a platform for developing an AI bot: the bot is trained with NEAT (NeuroEvolution of Augmenting Topologies), and the game has play, train-bot and test-bot modes.",
+    detailedDescription: "A clone of the Icy Tower game built in PyGame, written as a platform for developing an AI bot: the bot is trained with NEAT (NeuroEvolution of Augmenting Topologies), and the game has play, train-bot and test-bot modes. A second iteration of the same game retrains the agent with Deep Q-learning (DQN) instead of NEAT (work in progress).",
     technicalSpecs: [
       { label: "Game", value: "PyGame Icy Tower Clone" },
       { label: "AI", value: "NEAT (python-neat)" },
@@ -1058,7 +1060,8 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "icy-tower-neat",
         links: [
-      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Icy-Tower_NEAT_AI", type: "github" }
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Icy-Tower_NEAT_AI", type: "github" },
+      { label: "GITHUB_DQN_VERSION", url: "https://github.com/lidorshimoni/Icy-Tower-DQN-", type: "github" }
     ],
         images: [
       { src: "/assets/projects/sys_29/gameplay.png", caption: "NEAT AGENT POPULATION TRAINING RUN" }
@@ -1114,7 +1117,8 @@ export const PROJECTS: Project[] = [
         links: [
       { label: "GITHUB_KERNEL_CHEAT", url: "https://github.com/lidorshimoni/KernelCheat", type: "github" },
       { label: "GITHUB_AC_HACK", url: "https://github.com/lidorshimoni/AC-hack", type: "github" },
-      { label: "GITHUB_HEAPLAB", url: "https://github.com/lidorshimoni/HeapLab", type: "github" }
+      { label: "GITHUB_HEAPLAB", url: "https://github.com/lidorshimoni/HeapLab", type: "github" },
+      { label: "GITHUB_PWNABLE_WRITEUPS", url: "https://github.com/lidorshimoni/PwnableWriteups", type: "github" }
     ]
   },
   {
@@ -1739,11 +1743,198 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_54/orig-327.jpg", caption: "OPEN-SOURCE SDR HANDHELD" }
     ]
   }
+  ,
+  {
+    id: "SYS_55",
+    title: "VAE-CELEBA",
+    subtitle: "VARIATIONAL AUTOENCODER FOR FACE GENERATION",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["PYTORCH", "VAE", "GENERATIVE-MODELS", "CELEBA", "PYTHON"],
+    year: "—",
+    status: "DOCUMENTED",
+    shortDescription: "A Variational Autoencoder in PyTorch trained on CelebA faces and an anime-faces dataset, with 64x64 generation examples.",
+    detailedDescription: "Implementation of a Variational Autoencoder (VAE) in PyTorch. Trained on the CelebA celebrity-faces dataset and on an anime-faces dataset, generating 64x64 samples. The repository includes the model definition (VAe.py), a dataset loader (dataset.py), and example outputs after 100 epochs on CelebA and 60 epochs on the anime dataset.",
+    technicalSpecs: [
+      { label: "Framework", value: "PyTorch" },
+      { label: "Model", value: "Variational Autoencoder (VAE)" },
+      { label: "Datasets", value: "CelebA, anime faces" },
+      { label: "Output", value: "64x64 generated samples" }
+    ],
+    highlights: [
+      "Generated CelebA faces after 100 epochs of training.",
+      "Generated anime faces after 60 epochs of training.",
+      "Separate dataset loader module (dataset.py)."
+    ],
+    schematicType: "generic",
+    links: [
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/VAE-CelebA", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_55/faces-vae.jpg", caption: "GENERATED CELEBA FACES (100 EPOCHS)" },
+      { src: "/assets/projects/sys_55/anime-vae.jpg", caption: "GENERATED ANIME FACES (60 EPOCHS)" },
+      { src: "/assets/projects/sys_55/model-architecture.png", caption: "VAE MODEL ARCHITECTURE" }
+    ]
+  },
+  {
+    id: "SYS_56",
+    title: "2PASM",
+    subtitle: "TWO-PASS ASSEMBLER",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["C", "ASSEMBLER", "COMPILERS", "MAKEFILE"],
+    year: "—",
+    status: "COMPLETED",
+    shortDescription: "A two-pass assembler written in C that assembles assembly source into object, entry and extern files.",
+    detailedDescription: "A two-pass assembler written in C, built as a programming lab course project. The first pass builds the symbol table; the second pass encodes instructions and emits the output files: .ob (object), .ent (entries) and .ext (externals). Organized into modules (assembler.c, parser, symbol table and more), built with a Makefile, and shipped with tests.",
+    technicalSpecs: [
+      { label: "Language", value: "C" },
+      { label: "Design", value: "Two-pass: symbol table, then encoding" },
+      { label: "Outputs", value: ".ob, .ent, .ext files" },
+      { label: "Build", value: "Makefile, includes tests" }
+    ],
+    highlights: [
+      "First pass builds the symbol table; second pass encodes and emits output files.",
+      "Modular C codebase: parser, symbol table and assembler core.",
+      "Written as a programming lab course project."
+    ],
+    schematicType: "generic",
+    links: []
+  },
+  {
+    id: "SYS_57",
+    title: "BLENDER 3D-PRINT PREPROCESSING",
+    subtitle: "HEADLESS BPY PIPELINE FOR PRINT-READY MESHES",
+    category: "TOOLS I BUILT",
+    tags: ["BLENDER", "BPY", "3D-PRINTING", "AUTOMATION", "PYTHON"],
+    year: "—",
+    status: "COMPLETED",
+    shortDescription: "A headless Blender (bpy) pipeline that takes a raw mesh and outputs a print-ready model: retopology, resizing, cleanup and hollowing.",
+    detailedDescription: "A headless Blender pipeline (bpy, Blender 4.2.16 LTS) that prepares meshes for 3D printing. Steps include retopology (Quadriflow / decimate), resizing to exact millimeter dimensions, mesh cleanup with the Print3D-Toolbox add-on, and hollowing with configurable wall thickness. Configured through a YAML file and run via a Makefile.",
+    technicalSpecs: [
+      { label: "Environment", value: "Blender 4.2.16 LTS, headless bpy" },
+      { label: "Retopology", value: "Quadriflow / decimate" },
+      { label: "Cleanup", value: "Print3D-Toolbox add-on" },
+      { label: "Config", value: "YAML config file, Makefile runner" }
+    ],
+    highlights: [
+      "Fully headless: no GUI required, runs from the command line.",
+      "Hollowing with configurable wall thickness for resin-style prints.",
+      "Resize to exact millimeter dimensions before export."
+    ],
+    schematicType: "generic",
+    links: []
+  },
+  {
+    id: "SYS_58",
+    title: "CHESS GAME",
+    subtitle: "CLIENT-SERVER CHESS IN C++",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["C++", "CLIENT-SERVER", "VISUAL-STUDIO", "GAME"],
+    year: "—",
+    status: "COMPLETED",
+    shortDescription: "A chess game in C++ with a client-server architecture, built as a Visual Studio solution.",
+    detailedDescription: "A chess game written in C++ using a client-server architecture. The repository contains a Visual Studio solution with the game client and the server components.",
+    technicalSpecs: [
+      { label: "Language", value: "C++" },
+      { label: "Architecture", value: "Client-server" },
+      { label: "Environment", value: "Visual Studio solution" }
+    ],
+    highlights: [
+      "Full chess game over a client-server split.",
+      "Visual Studio solution layout."
+    ],
+    schematicType: "generic",
+    links: [
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Chess-Game", type: "github" }
+    ]
+  },
+  {
+    id: "SYS_59",
+    title: "MNIST FROM SCRATCH",
+    subtitle: "NEURAL NETWORK USING ONLY NUMPY",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["PYTHON", "NUMPY", "NEURAL-NETWORK", "MNIST", "FROM-SCRATCH"],
+    year: "—",
+    status: "COMPLETED",
+    shortDescription: "A neural network for MNIST handwritten-digit recognition implemented from scratch using only NumPy - no ML frameworks.",
+    detailedDescription: "A neural network that recognizes MNIST handwritten digits, implemented from scratch in a single script (mnist.py) using only NumPy: forward pass, backpropagation and training are all written by hand, without any machine-learning framework.",
+    technicalSpecs: [
+      { label: "Language", value: "Python" },
+      { label: "Dependencies", value: "NumPy only" },
+      { label: "Dataset", value: "MNIST handwritten digits" }
+    ],
+    highlights: [
+      "Forward pass and backpropagation written by hand.",
+      "No TensorFlow, PyTorch or any ML framework - NumPy only.",
+      "Single-file implementation (mnist.py)."
+    ],
+    schematicType: "generic",
+    links: []
+  },
+  {
+    id: "SYS_60",
+    title: "CHANGELANG",
+    subtitle: "BROWSER EXTENSION FOR LANGUAGE SWITCHING",
+    category: "TOOLS I BUILT",
+    tags: ["BROWSER-EXTENSION", "JAVASCRIPT", "PRODUCTIVITY"],
+    year: "—",
+    status: "COMPLETED",
+    shortDescription: "A browser extension that fixes text typed in the wrong keyboard language.",
+    detailedDescription: "A browser extension that converts text typed in the wrong keyboard layout. The repository contains the extension's background script (background.js), content logic (changelang.js), manifest (manifest.json) and icon.",
+    technicalSpecs: [
+      { label: "Type", value: "Browser extension" },
+      { label: "Language", value: "JavaScript" },
+      { label: "Files", value: "background.js, changelang.js, manifest.json" }
+    ],
+    highlights: [
+      "Converts text typed in the wrong keyboard layout."
+    ],
+    schematicType: "generic",
+    links: [
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/ChangeLang", type: "github" }
+    ]
+  },
+  {
+    id: "SYS_61",
+    title: "LUDUM DARE 46",
+    subtitle: "GAME-JAM ENTRY BUILT IN UNITY",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["UNITY", "GAME-JAM", "LUDUM-DARE", "C#"],
+    year: "2020",
+    status: "COMPLETED",
+    shortDescription: "Our first Ludum Dare game, built in Unity for the Ludum Dare 46 game jam.",
+    detailedDescription: "A game built in Unity for the Ludum Dare 46 game jam - our first Ludum Dare game. The repository contains the full Unity project (Assets, Packages and ProjectSettings).",
+    technicalSpecs: [
+      { label: "Engine", value: "Unity" },
+      { label: "Event", value: "Ludum Dare 46 game jam" }
+    ],
+    highlights: [
+      "Our first Ludum Dare game, built under game-jam time constraints."
+    ],
+    schematicType: "generic",
+    links: [
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Ludum-Dare-46", type: "github" }
+    ]
+  },
+  {
+    id: "SYS_62",
+    title: "GITART",
+    subtitle: "COMMIT-HISTORY PIXEL ART ON YOUR GITHUB GRAPH",
+    category: "TOOLS I BUILT",
+    tags: ["NEXT.JS", "TAILWIND", "NEXTAUTH", "GITHUB-OAUTH", "WEB-APP"],
+    year: "—",
+    status: "OPERATIONAL",
+    shortDescription: "A Next.js web app that draws pixel art onto your GitHub contribution graph by generating commits on the right dates.",
+    detailedDescription: "A Next.js + Tailwind web app that draws pixel art onto the 52x7 GitHub contribution graph. It signs in with GitHub OAuth (NextAuth), renders a 52x7 grid the user paints on, and a commit engine (lib/commit-engine.ts with an apply route) generates the commits on the matching dates to produce the drawing.",
+    technicalSpecs: [
+      { label: "Stack", value: "Next.js + Tailwind" },
+      { label: "Auth", value: "NextAuth with GitHub OAuth" },
+      { label: "Canvas", value: "52x7 contribution grid" }
+    ],
+    highlights: [
+      "Paints onto the real GitHub contribution graph by back-dating generated commits.",
+      "GitHub OAuth sign-in via NextAuth."
+    ],
+    schematicType: "generic",
+    links: []
+  }
 ];
-
-
-
-
-
-
-
