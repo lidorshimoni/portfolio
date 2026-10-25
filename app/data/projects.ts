@@ -40,6 +40,7 @@ export type SchematicType =
   | "rc-hotwire"
   | "rc-wing"
   | "face-dcgan"
+  | "vae"
   | "fpv"
   | "drone"
   | "flysky"
@@ -1750,7 +1751,7 @@ export const PROJECTS: Project[] = [
     subtitle: "VARIATIONAL AUTOENCODER FOR FACE GENERATION",
     category: "SOFTWARE & SYSTEMS",
     tags: ["PYTORCH", "VAE", "GENERATIVE-MODELS", "CELEBA", "PYTHON"],
-    year: "—",
+    year: "2020",
     status: "DOCUMENTED",
     shortDescription: "A Variational Autoencoder in PyTorch trained on CelebA faces and an anime-faces dataset, with 64x64 generation examples.",
     detailedDescription: "Implementation of a Variational Autoencoder (VAE) in PyTorch. Trained on the CelebA celebrity-faces dataset and on an anime-faces dataset, generating 64x64 samples. The repository includes the model definition (VAe.py), a dataset loader (dataset.py), and example outputs after 100 epochs on CelebA and 60 epochs on the anime dataset.",
@@ -1765,7 +1766,7 @@ export const PROJECTS: Project[] = [
       "Generated anime faces after 60 epochs of training.",
       "Separate dataset loader module (dataset.py)."
     ],
-    schematicType: "generic",
+    schematicType: "vae",
     links: [
       { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/VAE-CelebA", type: "github" }
     ],
@@ -1781,7 +1782,7 @@ export const PROJECTS: Project[] = [
     subtitle: "TWO-PASS ASSEMBLER",
     category: "SOFTWARE & SYSTEMS",
     tags: ["C", "ASSEMBLER", "COMPILERS", "MAKEFILE"],
-    year: "—",
+    year: "2025",
     status: "COMPLETED",
     shortDescription: "A two-pass assembler written in C that assembles assembly source into object, entry and extern files.",
     detailedDescription: "A two-pass assembler written in C, built as a programming lab course project. The first pass builds the symbol table; the second pass encodes instructions and emits the output files: .ob (object), .ent (entries) and .ext (externals). Organized into modules (assembler.c, parser, symbol table and more), built with a Makefile, and shipped with tests.",
@@ -1805,7 +1806,7 @@ export const PROJECTS: Project[] = [
     subtitle: "HEADLESS BPY PIPELINE FOR PRINT-READY MESHES",
     category: "TOOLS I BUILT",
     tags: ["BLENDER", "BPY", "3D-PRINTING", "AUTOMATION", "PYTHON"],
-    year: "—",
+    year: "2025",
     status: "COMPLETED",
     shortDescription: "A headless Blender (bpy) pipeline that takes a raw mesh and outputs a print-ready model: retopology, resizing, cleanup and hollowing.",
     detailedDescription: "A headless Blender pipeline (bpy, Blender 4.2.16 LTS) that prepares meshes for 3D printing. Steps include retopology (Quadriflow / decimate), resizing to exact millimeter dimensions, mesh cleanup with the Print3D-Toolbox add-on, and hollowing with configurable wall thickness. Configured through a YAML file and run via a Makefile.",
@@ -1829,7 +1830,7 @@ export const PROJECTS: Project[] = [
     subtitle: "CLIENT-SERVER CHESS IN C++",
     category: "SOFTWARE & SYSTEMS",
     tags: ["C++", "CLIENT-SERVER", "VISUAL-STUDIO", "GAME"],
-    year: "—",
+    year: "2019",
     status: "COMPLETED",
     shortDescription: "A chess game in C++ with a client-server architecture, built as a Visual Studio solution.",
     detailedDescription: "A chess game written in C++ using a client-server architecture. The repository contains a Visual Studio solution with the game client and the server components.",
@@ -1853,7 +1854,7 @@ export const PROJECTS: Project[] = [
     subtitle: "NEURAL NETWORK USING ONLY NUMPY",
     category: "SOFTWARE & SYSTEMS",
     tags: ["PYTHON", "NUMPY", "NEURAL-NETWORK", "MNIST", "FROM-SCRATCH"],
-    year: "—",
+    year: "2019",
     status: "COMPLETED",
     shortDescription: "A neural network for MNIST handwritten-digit recognition implemented from scratch using only NumPy - no ML frameworks.",
     detailedDescription: "A neural network that recognizes MNIST handwritten digits, implemented from scratch in a single script (mnist.py) using only NumPy: forward pass, backpropagation and training are all written by hand, without any machine-learning framework.",
@@ -1876,7 +1877,7 @@ export const PROJECTS: Project[] = [
     subtitle: "BROWSER EXTENSION FOR LANGUAGE SWITCHING",
     category: "TOOLS I BUILT",
     tags: ["BROWSER-EXTENSION", "JAVASCRIPT", "PRODUCTIVITY"],
-    year: "—",
+    year: "2020",
     status: "COMPLETED",
     shortDescription: "A browser extension that fixes text typed in the wrong keyboard language.",
     detailedDescription: "A browser extension that converts text typed in the wrong keyboard layout. The repository contains the extension's background script (background.js), content logic (changelang.js), manifest (manifest.json) and icon.",
@@ -1921,7 +1922,7 @@ export const PROJECTS: Project[] = [
     subtitle: "COMMIT-HISTORY PIXEL ART ON YOUR GITHUB GRAPH",
     category: "TOOLS I BUILT",
     tags: ["NEXT.JS", "TAILWIND", "NEXTAUTH", "GITHUB-OAUTH", "WEB-APP"],
-    year: "—",
+    year: "2026",
     status: "OPERATIONAL",
     shortDescription: "A Next.js web app that draws pixel art onto your GitHub contribution graph by generating commits on the right dates.",
     detailedDescription: "A Next.js + Tailwind web app that draws pixel art onto the 52x7 GitHub contribution graph. It signs in with GitHub OAuth (NextAuth), renders a 52x7 grid the user paints on, and a commit engine (lib/commit-engine.ts with an apply route) generates the commits on the matching dates to produce the drawing.",

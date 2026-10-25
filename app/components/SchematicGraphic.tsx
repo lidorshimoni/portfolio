@@ -559,6 +559,60 @@ function renderBlueprint(type: SchematicType) {
         </svg>
       );
 
+    case "vae":
+      return (
+        <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
+          {/* Input Image */}
+          <rect x="20" y="85" width="46" height="60" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="43" cy="106" r="12" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="38" cy="103" r="1.8" fill="currentColor" />
+          <circle cx="48" cy="103" r="1.8" fill="currentColor" />
+          <path d="M 37,112 Q 43,117 49,112" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <text x="43" y="158" textAnchor="middle" fontSize="5" fill="currentColor">64x64 INPUT</text>
+
+          {/* Arrow */}
+          <line x1="66" y1="115" x2="88" y2="115" stroke="currentColor" strokeWidth="1" />
+
+          {/* Encoder Pyramid */}
+          <polygon points="88,70 152,92 152,138 88,160" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <text x="118" y="110" textAnchor="middle" fontSize="6.5" fill="currentColor">ENCODER</text>
+          <text x="118" y="122" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">CONV + RELU</text>
+
+          {/* Latent params */}
+          <line x1="152" y1="100" x2="180" y2="100" stroke="currentColor" strokeWidth="1" />
+          <line x1="152" y1="130" x2="180" y2="130" stroke="currentColor" strokeWidth="1" />
+          <text x="196" y="103" textAnchor="middle" fontSize="6" fill="currentColor">μ</text>
+          <text x="196" y="133" textAnchor="middle" fontSize="6" fill="currentColor">σ</text>
+
+          {/* Reparameterization */}
+          <rect x="212" y="95" width="34" height="40" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <text x="229" y="112" textAnchor="middle" fontSize="6" fill="currentColor">z = μ +</text>
+          <text x="229" y="124" textAnchor="middle" fontSize="6" fill="currentColor">σ·ε</text>
+          <line x1="212" y1="100" x2="207" y2="100" stroke="currentColor" strokeWidth="1" />
+          <line x1="212" y1="130" x2="207" y2="130" stroke="currentColor" strokeWidth="1" />
+
+          {/* Arrow */}
+          <line x1="246" y1="115" x2="268" y2="115" stroke="currentColor" strokeWidth="1" />
+
+          {/* Decoder Pyramid */}
+          <polygon points="268,92 332,70 332,160 268,138" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <text x="302" y="110" textAnchor="middle" fontSize="6.5" fill="currentColor">DECODER</text>
+          <text x="302" y="122" textAnchor="middle" fontSize="5" fill="currentColor" opacity="0.6">CONV2D_TRANSPOSE</text>
+
+          {/* Output Image */}
+          <line x1="332" y1="115" x2="348" y2="115" stroke="currentColor" strokeWidth="1" />
+          <rect x="348" y="85" width="40" height="52" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="368" cy="103" r="10" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="364" cy="100" r="1.5" fill="currentColor" />
+          <circle cx="372" cy="100" r="1.5" fill="currentColor" />
+          <path d="M 363,108 Q 368,112 373,108" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <text x="368" y="146" textAnchor="middle" fontSize="5" fill="currentColor">SAMPLE</text>
+
+          <text x="200" y="202" textAnchor="middle" fontSize="6.5" fill="currentColor">VARIATIONAL AUTOENCODER (PYTORCH) // CELEBA + ANIME FACE SYNTHESIS</text>
+          <text x="200" y="215" textAnchor="middle" fontSize="5.5" fill="currentColor" opacity="0.6">ELBO: E[log p(x|z)] - KL(q(z|x) || p(z))</text>
+        </svg>
+      );
+
     case "face-dcgan":
       return (
         <svg viewBox="0 0 400 240" className="w-full h-full p-4 text-white">
