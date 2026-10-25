@@ -274,116 +274,82 @@ export default function Home() {
           </a>
         </div>
 
-        {/* SECTION 1: Hero */}
+        {/* SECTION 1: Hero (dark cyberpunk makeover) */}
         <section
           id="home"
-          className="min-h-screen border-b border-white/10 p-6 md:p-12 lg:p-16 flex flex-col justify-center relative overflow-hidden"
+          className="min-h-screen border-b border-white/10 px-6 pt-20 pb-24 md:px-12 lg:px-16 lg:pt-16 flex flex-col justify-center relative overflow-hidden"
         >
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center relative z-10">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="text-meta mb-6 flex flex-wrap items-center gap-3">
+                <span className="px-2 py-0.5 border border-[var(--accent3)]/60 text-[var(--accent3)] text-[10px] tracking-widest">
+                  {SITE.headline.toUpperCase()}
+                </span>
+              </div>
 
-          {/* Interactive wireframe robot-arm backdrop */}
-          <HeroScene className="absolute inset-y-0 right-0 w-full lg:w-[58%] opacity-30 lg:opacity-60 pointer-events-none select-none" />
+              <h1 className="hero-title font-[family-name:var(--font-pixel)] text-[clamp(2.8rem,6.4vw,5.5rem)] leading-[1.02] mb-8">
+                Build what<br />doesn&apos;t exist<br /><span className="hero-yet">yet.</span>
+              </h1>
 
-          {/* Readability dim over the render (keeps the arm visible, lifts text contrast) */}
-          <div className="absolute inset-y-0 right-0 w-full lg:w-[58%] max-lg:hidden lg:bg-[linear-gradient(to_right,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.15)_45%,transparent_78%)] pointer-events-none" aria-hidden="true"></div>
+              <p className="max-w-xl text-base md:text-lg text-white/80 leading-relaxed">
+                Circuits, code and metal. Robots, radio, vision and hardware, built and tested by Lidor Shimoni.
+              </p>
 
-          {/* Slow scanline sweep */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-            <div className="scanline absolute left-0 right-0 h-24 bg-gradient-to-b from-transparent via-white/[0.04] to-transparent"></div>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a
+                  href="#archive"
+                  className="cta-primary px-6 py-4 bg-[var(--accent)] text-[#1a0f33] font-[family-name:var(--font-pixel)] font-bold text-sm tracking-widest uppercase flex items-center gap-2"
+                >
+                  <span>OPEN THE REGISTRY ({PROJECTS.length})</span>
+                  <span>→</span>
+                </a>
+                <a
+                  href="#spotlight"
+                  className="px-6 py-4 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-sm tracking-widest uppercase transition-colors flex items-center gap-2"
+                >
+                  <span>SPOTLIGHT</span>
+                  <span>↓</span>
+                </a>
+              </div>
+
+              <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 font-[family-name:var(--font-pixel)]">
+                {[
+                  ["50+", "projects"],
+                  ["10+", "years making"],
+                  ["12.7M", "minutes on Earth"],
+                ].map(([n, l]) => (
+                  <div key={l}>
+                    <div className="text-2xl md:text-3xl text-[var(--accent)]">{n}</div>
+                    <div className="font-sans text-xs text-white/60 mt-1 normal-case tracking-normal">{l}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Framed real SO-101 render (official CAD + URDF) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="hero-frame border-4 border-[#fff6e0] bg-[#26164a]"
+            >
+              <div className="px-3 py-2 bg-[#fff6e0] text-[#1a0f33] font-[family-name:var(--font-pixel)] text-[11px] tracking-widest flex justify-between">
+                <span>SO101_ARM.EXE</span>
+                <span>OFFICIAL CAD + URDF</span>
+              </div>
+              <div className="relative h-[320px] sm:h-[420px] lg:h-[560px]">
+                <HeroScene className="absolute inset-0 w-full h-full select-none" />
+              </div>
+            </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-5xl relative z-10"
-          >
-            <motion.div
-              className="text-meta mb-4 flex items-center gap-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <span className="px-2 py-0.5 border border-white/30 text-[10px] tracking-widest bg-white/[0.03]">
-                {SITE.headline.toUpperCase()}
-              </span>
-              <span className="text-white/30">//</span>
-              <span className="text-white/60">PROJECT LEAD • AI ADOPTION LEAD</span>
-            </motion.div>
-
-            <h1 className="text-[clamp(3.2rem,14vw,12.5rem)] leading-[0.85] mb-8 md:mb-12 tracking-tighter">
-              BEYOND<br />CODE
-            </h1>
-
-            <motion.p
-              className="max-w-2xl text-sm md:text-base opacity-90 font-mono leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] bg-black/45 backdrop-blur-[2px] p-3 -m-3 lg:bg-transparent lg:backdrop-blur-none lg:p-0 lg:m-0"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.9, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Documenting the physical and digital engineering works of Lidor Shimoni. From a 95mm humanoid robot and a benchtop CT scanner to cloud-chamber particle tracks and a robot arm trained for autonomous pick-and-place.
-            </motion.p>
-
-            {/* Quick Metrics Bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl border-t border-b border-white/10 py-4 font-mono bg-black/40 backdrop-blur-[3px] lg:bg-transparent lg:backdrop-blur-none"
-            >
-              <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">{PROJECTS.length}</div>
-                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  PROJECTS
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">95mm</div>
-                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  HUMANOID ROBOT (GWR ATTEMPT)
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">5,895m</div>
-                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  KILIMANJARO SUMMIT
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold tracking-tight">2</div>
-                <div className="text-[10px] md:text-[10px] text-white/50 tracking-wider uppercase mt-0.5">
-                  PYPI PACKAGES PUBLISHED
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Quick Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="mt-10 flex flex-wrap gap-4"
-            >
-              <a
-                href="#spotlight"
-                className="px-6 py-3 border border-white bg-white text-black font-mono text-xs tracking-widest uppercase hover:bg-neutral-200 transition-colors flex items-center gap-2"
-              >
-                <span>EXPLORE_SPOTLIGHT_SYSTEMS</span>
-                <span>↓</span>
-              </a>
-              <a
-                href="#archive"
-                className="px-6 py-3 border border-white/20 hover:border-white font-mono text-xs tracking-widest uppercase transition-colors flex items-center gap-2"
-              >
-                <span>VIEW_COMPLETE_REGISTRY ({PROJECTS.length})</span>
-                <span>→</span>
-              </a>
-            </motion.div>
-          </motion.div>
-
           {/* Telemetry marquee */}
-          <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black/60 backdrop-blur-sm overflow-hidden py-2 pointer-events-none" aria-hidden="true">
-            <div className="marquee flex whitespace-nowrap font-mono text-[10px] tracking-[0.2em] uppercase text-white/35">
+          <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black/60 overflow-hidden py-2 pointer-events-none" aria-hidden="true">
+            <div className="marquee flex whitespace-nowrap font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">
               {[0, 1].map((n) => (
                 <span key={n} className="shrink-0 pr-8">
                   SYS.34 MICROARM-35 // GWR APPLICATION FILED OCT 2026 - WORK IN PROGRESS /// SYS.01 TINY TITAN 95MM HUMANOID // ATTEMPT CONCLUDED /// SYS.02 BENCHTOP CT SCANNER /// {PROJECTS.length} SYSTEMS IN REGISTRY /// HACKADAY + HACKSTER.IO COVERAGE /// KILIMANJARO 5895M SUMMITED ///
