@@ -540,8 +540,8 @@ export default function Home() {
                 <div className="bg-white p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/assets/headshot.jpg"
-                    alt="Portrait of Lidor Shimoni"
+                    src="/assets/portrait-beach.jpg"
+                    alt="Lidor Shimoni, full-body portrait on the beach"
                     className="w-full h-auto block"
                   />
                 </div>
