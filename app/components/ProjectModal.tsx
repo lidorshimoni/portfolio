@@ -82,7 +82,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <img
                   src={project.images[0].src}
                   alt={project.images[0].caption}
-                  className="absolute inset-0 w-full h-full object-cover grayscale opacity-90"
+                  className="absolute inset-0 w-full h-full object-cover opacity-90"
                 />
               ) : (
                 <SchematicGraphic type={project.schematicType} />
