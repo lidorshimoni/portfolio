@@ -44,7 +44,7 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
                 src={img.src}
                 alt={img.caption}
                 loading="lazy"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </div>
             <div className="px-2 py-1.5 border-t border-white/10 text-[9px] md:text-[10px] tracking-wider text-white/50 group-hover:text-white/80 uppercase truncate transition-colors">
