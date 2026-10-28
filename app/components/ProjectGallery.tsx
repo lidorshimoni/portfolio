@@ -53,7 +53,7 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
             {img.video && (
               <div className="absolute bottom-8 left-1.5 text-[9px] text-white/80 border border-white/20 bg-black/60 px-1.5 py-0.5 tracking-widest">▶ VIDEO</div>
             )}
-            
+
           </button>
         ))}
       </div>
