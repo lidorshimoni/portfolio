@@ -175,8 +175,6 @@ export function RegistryExplorer({
                 {/* Card Top Metadata Bar */}
                 <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-[10px] text-white/50 bg-black/60">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-white/80">{project.id}</span>
-                    <span className="text-white/20">|</span>
                     <span>{project.year}</span>
                   </div>
                   <span className="text-[10px] border border-white/15 px-1.5 py-0.5 uppercase tracking-wider text-white/70">
@@ -184,7 +182,7 @@ export function RegistryExplorer({
                   </span>
                 </div>
 
-                {/* Verified project media or labeled conceptual cover */}
+                {/* Verified project media, otherwise a typographic project cover */}
                 <div className="h-44 bg-neutral-950 border-b border-white/10 relative overflow-hidden group-hover:bg-neutral-900/60 transition-colors">
                   <ProjectVisual project={project} />
                   <div className="absolute top-2 left-2 text-[7px] text-white/30 uppercase tracking-widest">

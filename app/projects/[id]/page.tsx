@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${project.title} | ${SITE.name}`,
     description: project.shortDescription,
     alternates: { canonical: `/projects/${project.id.toLowerCase()}/` },
-    openGraph: { title: `${project.title} | ${SITE.name}`, description: project.shortDescription, images: [{url:cover.src, alt:cover.caption}] },
-    twitter: { card: "summary_large_image", title: `${project.title} | ${SITE.name}`, description: project.shortDescription, images: [cover.src] },
+    openGraph: { title: `${project.title} | ${SITE.name}`, description: project.shortDescription, ...(cover ? {images: [{url:cover.src, alt:cover.caption}]} : {}) },
+    twitter: { card: "summary_large_image", title: `${project.title} | ${SITE.name}`, description: project.shortDescription, ...(cover ? {images: [cover.src]} : {}) },
   };
 }
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     <main id="project-content" className="project-container">
       <a className="project-back" href="/projects/">← All projects</a>
       <article>
-        <section className="project-hero" aria-labelledby="project-title">
+        <section className={`project-hero ${projectCover(project) ? "" : "project-hero-text-only"}`} aria-labelledby="project-title">
           <div className="project-hero-copy">
             <div className="project-eyebrow">{project.category}</div>
             <h1 id="project-title">{project.title.split(" ").slice(0,-1).join(" ")} <span>{project.title.split(" ").at(-1)}</span></h1>
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </dl>
             <div className="project-hero-actions"><a className="project-primary" href="#build-story">Explore the build ↓</a>{project.links[0] && <a className="project-text-link" href={project.links[0].url} target="_blank" rel="noopener noreferrer">{project.links[0].label.replace(/_/g," ").toLowerCase()} ↗</a>}</div>
           </div>
-          <div className="project-hero-media"><ProjectVisual project={project} hero /><p className="project-photo-caption">{projectCover(project).caption}</p></div>
+          {projectCover(project) && <div className="project-hero-media"><ProjectVisual project={project} hero /><p className="project-photo-caption">{projectCover(project)?.caption}</p></div>}
         </section>
         <div className="project-summary-band"><p>{project.subtitle}</p><div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
         <section className="project-section project-story" id="build-story" aria-labelledby="story-title"><div><div className="project-eyebrow">01 / The build</div><h2 id="story-title">Behind the project.</h2></div><div className="project-prose">{project.detailedDescription.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div></section>

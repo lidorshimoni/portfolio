@@ -1,17 +1,14 @@
 import type { Project } from "../data/projects";
 
-/** Real project media always wins. Never present generated artwork as a build photo. */
+/** Prefer verified project media. Do not replace missing media with a fictitious build. */
 export function projectCover(project: Project) {
-  const media = project.images?.find(image => !/architecture|schematic|telemetry|training|runpod|model summary|layers|diagram/i.test(image.caption));
-  if (media) return { ...media, illustrative: false };
-  const art = project.category === "SOFTWARE & SYSTEMS" ? "software" : project.category === "RF, EMBEDDED & SECURITY" ? "electronics" : project.category === "ROBOTICS & AEROSPACE" ? "robotics" : "fabrication";
-  return { src: `/assets/project-covers/${art}.jpg`, caption: "AI-generated category illustration, not a photograph of this project", illustrative: true };
+  return project.images?.find(image => !/architecture|schematic|diagram|model summary|layers/i.test(image.caption));
 }
 
 export function ProjectVisual({ project, hero = false }: { project: Project; hero?: boolean }) {
   const cover = projectCover(project);
+  if (!cover) return <div className="project-type-cover" aria-hidden="true"><span>{project.category}</span><strong>{project.title}</strong><span className="project-type-arrow">↗</span></div>;
   return <figure className={`project-visual ${hero ? "project-visual-hero" : ""}`}>
     <img src={cover.src} alt={cover.caption} loading={hero ? "eager" : "lazy"} />
-    {cover.illustrative && <figcaption className="project-art-label">Illustrative cover · AI generated</figcaption>}
   </figure>;
 }

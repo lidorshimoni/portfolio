@@ -338,12 +338,9 @@ export default function Home() {
                 className="group border border-white/15 bg-neutral-950/40 p-1 border-technical hover:border-white/40 hover:shadow-[0_0_60px_rgba(255,255,255,0.07)] transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
-                  {/* Verified project media or labeled conceptual cover */}
+                  {/* Verified project media, otherwise a typographic project cover */}
                   <div className="project-spotlight-visual lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[300px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
                     <ProjectVisual project={project} />
-                    <div className="absolute top-3 left-3 text-[10px] font-mono text-white/70 bg-black/80 px-2 py-0.5 border border-white/10">
-                      SYS_IDENT: {project.id} // {project.category}
-                    </div>
                   </div>
 
                   {/* Specification Quick-Read Sidebar */}
