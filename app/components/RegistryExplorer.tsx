@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { PROJECTS, CATEGORIES, ProjectCategory, Project } from "../data/projects";
-import { SchematicGraphic } from "./SchematicGraphic";
-import { ProjectModal } from "./ProjectModal";
+import { PROJECTS, CATEGORIES, ProjectCategory } from "../data/projects";
+import { ProjectVisual } from "./ProjectVisual";
 
 interface RegistryExplorerProps {
   /**
@@ -21,7 +20,6 @@ export function RegistryExplorer({
 }: RegistryExplorerProps) {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Category counts computation
   const categoryCounts = useMemo(() => {
@@ -186,9 +184,9 @@ export function RegistryExplorer({
                   </span>
                 </div>
 
-                {/* Schematic Mini-Viewport */}
+                {/* Verified project media or labeled conceptual cover */}
                 <div className="h-44 bg-neutral-950 border-b border-white/10 relative overflow-hidden group-hover:bg-neutral-900/60 transition-colors">
-                  <SchematicGraphic type={project.schematicType} />
+                  <ProjectVisual project={project} />
                   <div className="absolute top-2 left-2 text-[7px] text-white/30 uppercase tracking-widest">
                     {project.category}
                   </div>
@@ -245,13 +243,13 @@ export function RegistryExplorer({
 
               {/* Card Action Footer */}
               <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2">
-                <button
-                  onClick={() => setSelectedProject(project)}
+                <a
+                  href={`/projects/${project.id.toLowerCase()}/`}
                   className="px-3.5 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-colors text-[10px] tracking-widest uppercase flex items-center gap-1.5 font-semibold"
                 >
-                  <span>SYSTEM_SPEC</span>
+                  <span>VIEW PROJECT</span>
                   <span>→</span>
-                </button>
+                </a>
 
                 {project.links.length > 0 && (
                   <a
@@ -283,12 +281,6 @@ export function RegistryExplorer({
           </a>
         </div>
       )}
-
-      {/* Detail Modal Component */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </div>
   );
 }

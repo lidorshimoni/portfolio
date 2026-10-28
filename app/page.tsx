@@ -2,19 +2,17 @@
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 
 import { useState, useMemo } from "react";
-import { PROJECTS, CATEGORIES, Project } from "./data/projects";
+import { PROJECTS, CATEGORIES } from "./data/projects";
 import { SITE, BIO, TIMELINE, PRESS } from "./data/site";
 import { ContactForm } from "./components/ContactForm";
 
 import { HeadlineRotator } from "./components/HeadlineRotator";
 import { HeroRotator } from "./components/HeroRotator";
-import { SchematicGraphic } from "./components/SchematicGraphic";
-import { ProjectModal } from "./components/ProjectModal";
+import { ProjectVisual } from "./components/ProjectVisual";
 import { RegistryExplorer } from "./components/RegistryExplorer";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Category counts computation (sidebar quick-domain badges)
   const categoryCounts = useMemo(() => {
@@ -340,10 +338,10 @@ export default function Home() {
                 className="group border border-white/15 bg-neutral-950/40 p-1 border-technical hover:border-white/40 hover:shadow-[0_0_60px_rgba(255,255,255,0.07)] transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
-                  {/* Schematic Blueprint Canvas */}
-                  <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[300px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
-                    <SchematicGraphic type={project.schematicType} />
-                    <div className="absolute bottom-3 left-3 text-[10px] font-mono text-white/40 bg-black/70 px-2 py-0.5 border border-white/10">
+                  {/* Verified project media or labeled conceptual cover */}
+                  <div className="project-spotlight-visual lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[300px] bg-neutral-950 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
+                    <ProjectVisual project={project} />
+                    <div className="absolute top-3 left-3 text-[10px] font-mono text-white/70 bg-black/80 px-2 py-0.5 border border-white/10">
                       SYS_IDENT: {project.id} // {project.category}
                     </div>
                   </div>
@@ -380,12 +378,12 @@ export default function Home() {
                     </div>
 
                     <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-                      <button
-                        onClick={() => setSelectedProject(project)}
+                      <a
+                        href={`/projects/${project.id.toLowerCase()}/`}
                         className="flex-1 min-h-[44px] px-5 py-3 border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-xs sm:text-[10px] tracking-widest uppercase font-bold text-center whitespace-nowrap"
                       >
-                        FULL_SPECIFICATION →
-                      </button>
+                        VIEW PROJECT →
+                      </a>
                       {project.links.length > 0 && (
                         <a
                           href={project.links[0].url}
@@ -748,12 +746,6 @@ export default function Home() {
           </div>
         </footer>
       </main>
-
-      {/* Detail Modal Component */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </div>
     </MotionConfig>
   );

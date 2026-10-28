@@ -2,143 +2,66 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROJECTS, Project } from "../../data/projects";
 import { SITE } from "../../data/site";
-import { SchematicGraphic } from "../../components/SchematicGraphic";
 import { ProjectGallery } from "../../components/ProjectGallery";
-import { SubpageNav } from "../../components/SubpageNav";
+import { ProjectVisual, projectCover } from "../../components/ProjectVisual";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id.toLowerCase() }));
 }
-
 function findProject(id: string): Project | undefined {
   return PROJECTS.find((p) => p.id.toLowerCase() === id.toLowerCase());
 }
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const project = findProject(id);
   if (!project) return {};
+  const cover = projectCover(project);
   return {
     title: `${project.title} | ${SITE.name}`,
     description: project.shortDescription,
     alternates: { canonical: `/projects/${project.id.toLowerCase()}/` },
-    openGraph: {
-      title: `${project.title} | ${SITE.name}`,
-      description: project.shortDescription,
-    },
+    openGraph: { title: `${project.title} | ${SITE.name}`, description: project.shortDescription, images: [{url:cover.src, alt:cover.caption}] },
+    twitter: { card: "summary_large_image", title: `${project.title} | ${SITE.name}`, description: project.shortDescription, images: [cover.src] },
   };
 }
-
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const project = findProject(id);
   if (!project) notFound();
-
-  return (
-    <div className="min-h-screen bg-black text-white technical-grid font-mono">
-      <main className="max-w-4xl mx-auto p-6 md:p-12 space-y-10">
-        <header className="space-y-6">
-          <SubpageNav current="projects" />
-          <div className="flex items-center gap-3 text-[10px] text-white/50 tracking-widest uppercase">
-            <span>{project.id}</span>
-            <span className="text-white/20">|</span>
-            <span>{project.category}</span>
-            <span className="px-2 py-0.5 border border-emerald-500/40 text-emerald-400">{project.status}</span>
-            <span>YEAR: {project.year}</span>
+  const index = PROJECTS.findIndex(p => p.id === project.id);
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const previous = PROJECTS[(index + PROJECTS.length - 1) % PROJECTS.length];
+  return <div className="project-page">
+    <a href="#project-content" className="project-skip">Skip to project</a>
+    <header className="project-nav">
+      <a href="/" className="project-brand">LIDOR<span>.</span></a>
+      <nav aria-label="Site"><a href="/projects/" aria-current="page">Projects</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+    </header>
+    <main id="project-content" className="project-container">
+      <a className="project-back" href="/projects/">← All projects</a>
+      <article>
+        <section className="project-hero" aria-labelledby="project-title">
+          <div className="project-hero-copy">
+            <div className="project-eyebrow">{project.category}</div>
+            <h1 id="project-title">{project.title.split(" ").slice(0,-1).join(" ")} <span>{project.title.split(" ").at(-1)}</span></h1>
+            <p className="project-intro">{project.shortDescription}</p>
+            <div className="project-status">{project.status.replace(/_/g, " ").toLowerCase()}</div>
+            <dl className="project-quick-facts">
+              {project.year !== "—" && project.year !== "N/A" && <div><dt>Year</dt><dd>{project.year}</dd></div>}
+              {project.technicalSpecs.slice(0,1).map(spec=><div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
+            </dl>
+            <div className="project-hero-actions"><a className="project-primary" href="#build-story">Explore the build ↓</a>{project.links[0] && <a className="project-text-link" href={project.links[0].url} target="_blank" rel="noopener noreferrer">{project.links[0].label.replace(/_/g," ").toLowerCase()} ↗</a>}</div>
           </div>
-          <div>
-            <h1 className="text-3xl md:text-5xl heading-bold italic tracking-tighter">{project.title}</h1>
-            <div className="text-xs md:text-sm text-white/50 tracking-widest uppercase mt-2">{project.subtitle}</div>
-          </div>
-        </header>
-
-        <div className="relative aspect-[21/9] bg-neutral-950/60 overflow-hidden border border-white/10">
-          <SchematicGraphic type={project.schematicType} />
-        </div>
-
-        {project.images && project.images.length > 0 && (
-          <section className="space-y-4">
-            <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
-              // FIELD_EVIDENCE & MEDIA
-            </div>
-            <ProjectGallery images={project.images} projectId={project.id} />
-          </section>
-        )}
-
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span key={tag} className="text-[10px] border border-white/20 px-2 py-0.5 uppercase tracking-wider text-white/80 bg-white/[0.02]">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <p className="text-sm md:text-base text-white/90 leading-relaxed font-light border-l-2 border-white/40 pl-4 py-1 italic">
-          {project.shortDescription}
-        </p>
-
-        <section className="space-y-4">
-          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
-            // HARDWARE & ARCHITECTURE SPECIFICATIONS
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-            {project.technicalSpecs.map((spec, idx) => (
-              <div key={idx} className="flex flex-col border-b border-white/5 pb-2">
-                <span className="text-[10px] tracking-wider uppercase text-white/40">{spec.label}</span>
-                <span className="text-xs text-white/90 mt-0.5">{spec.value}</span>
-              </div>
-            ))}
-          </div>
+          <div className="project-hero-media"><ProjectVisual project={project} hero /><p className="project-photo-caption">{projectCover(project).caption}</p></div>
         </section>
-
-        <section className="space-y-3">
-          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
-            // ENGINEERING_NOTES & IMPLEMENTATION
-          </div>
-          <div className="text-xs md:text-sm text-white/75 leading-relaxed font-sans font-light whitespace-pre-line">
-            {project.detailedDescription}
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <div className="text-meta text-[10px] tracking-widest text-white/70 border-b border-white/10 pb-2">
-            // KEY_INNOVATIONS & BENCHMARKS
-          </div>
-          <ul className="space-y-2.5">
-            {project.highlights.map((h, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-xs md:text-sm text-white/80">
-                <span className="text-white/40 mt-0.5 select-none">›</span>
-                <span className="leading-snug">{h}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {project.links.length > 0 && (
-          <section className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-6">
-            {project.links.map((link, idx) => (
-              <a
-                key={idx}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 border border-white/20 hover:border-white hover:bg-white hover:text-black transition-all text-[10px] tracking-widest uppercase inline-flex items-center gap-1.5"
-              >
-                <span>{link.label}</span>
-                <span className="text-xs">↗</span>
-              </a>
-            ))}
-          </section>
-        )}
-      </main>
-    </div>
-  );
+        <div className="project-summary-band"><p>{project.subtitle}</p><div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+        <section className="project-section project-story" id="build-story" aria-labelledby="story-title"><div><div className="project-eyebrow">01 / The build</div><h2 id="story-title">Behind the project.</h2></div><div className="project-prose">{project.detailedDescription.split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div></section>
+        {project.images && project.images.length > 0 && <section className="project-section project-media-section" aria-labelledby="media-title"><div className="project-section-heading"><div><div className="project-eyebrow">02 / In the workshop</div><h2 id="media-title">Project media.</h2></div><p>{project.images.length} photos & media · Tap to expand</p></div><ProjectGallery images={project.images} projectId={project.id}/></section>}
+        <section className="project-section project-spec-section" aria-labelledby="spec-title"><div><div className="project-eyebrow">Technical details</div><h2 id="spec-title">Under the hood.</h2></div><dl className="project-specs">{project.technicalSpecs.map((spec,i)=><div key={i}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl></section>
+        {project.highlights.length > 0 && <section className="project-section project-highlight-section" aria-labelledby="highlights-title"><div><div className="project-eyebrow">Notes & outcomes</div><h2 id="highlights-title">What came out of it.</h2></div><ul>{project.highlights.map((h,i)=><li key={i}>{h}</li>)}</ul></section>}
+        {project.links.length > 0 && <section className="project-section project-resource-section" aria-labelledby="resources-title"><div><div className="project-eyebrow">Keep exploring</div><h2 id="resources-title">Code & resources.</h2></div><div className="project-resources">{project.links.map((link,i)=><a key={i} href={link.url} target="_blank" rel="noopener noreferrer">{link.label.replace(/_/g," ")} <span>↗</span></a>)}</div></section>}
+      </article>
+      <footer className="project-footer"><a href={`/projects/${previous.id.toLowerCase()}/`}>← Previous project<span>{previous.title}</span></a><a href="/projects/">All projects ↑</a><a href={`/projects/${next.id.toLowerCase()}/`}>Next project →<span>{next.title}</span></a></footer>
+    </main>
+  </div>;
 }
