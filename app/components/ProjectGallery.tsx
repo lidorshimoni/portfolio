@@ -53,9 +53,7 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
             {img.video && (
               <div className="absolute bottom-8 left-1.5 text-[9px] text-white/80 border border-white/20 bg-black/60 px-1.5 py-0.5 tracking-widest">▶ VIDEO</div>
             )}
-            <div className="absolute top-1.5 right-1.5 text-[9px] text-white/40 border border-white/10 bg-black/60 px-1.5 py-0.5">
-              {projectId}.{String(idx + 1).padStart(2, "0")}
-            </div>
+
           </button>
         ))}
       </div>
@@ -69,7 +67,7 @@ export function ProjectGallery({ images, projectId }: { images: ProjectImage[]; 
           aria-label={images[active].caption}
         >
           <div className="absolute top-4 left-4 text-[10px] tracking-widest text-white/50 uppercase">
-            {projectId} // MEDIA_{String(active + 1).padStart(2, "0")}_OF_{String(images.length).padStart(2, "0")}
+            Media {active + 1} of {images.length}
           </div>
           <button
             onClick={close}
