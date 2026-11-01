@@ -26,9 +26,8 @@ export default function SourcesPage() {
               <span className="text-meta text-[10px] opacity-40">// VERIFIED_SOURCES</span>
             </div>
             <p className="font-sans text-sm md:text-base text-white/70 mt-3 leading-relaxed max-w-2xl">
-              {SOURCE_CHANNEL_COUNT} channels I actually watch and recommend,
-              arranged as the stations of my workbench. Pick a station to open
-              its drawer.
+              {SOURCE_CHANNEL_COUNT} channels I recommend, arranged as the
+              stations of my workbench. Pick a station to open its drawer.
             </p>
           </div>
         </header>
