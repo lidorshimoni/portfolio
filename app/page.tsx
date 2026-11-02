@@ -263,14 +263,14 @@ export default function Home() {
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
                   href="#archive"
-                  className="cta-primary px-6 py-4 bg-[var(--accent)] text-[#1a0f33] font-[family-name:var(--font-pixel)] font-bold text-sm tracking-widest uppercase flex items-center gap-2"
+                  className="cta-primary w-full sm:w-auto justify-center px-6 py-4 bg-[var(--accent)] text-[#1a0f33] font-[family-name:var(--font-pixel)] font-bold text-sm tracking-widest uppercase flex items-center gap-2"
                 >
                   <span>OPEN THE REGISTRY ({PROJECTS.length})</span>
                   <span>→</span>
                 </a>
                 <a
                   href="#spotlight"
-                  className="px-6 py-4 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-sm tracking-widest uppercase transition-colors flex items-center gap-2"
+                  className="w-full sm:w-auto justify-center px-6 py-4 border border-white/40 hover:border-[var(--accent)] hover:text-[var(--accent)] font-[family-name:var(--font-pixel)] text-sm tracking-widest uppercase transition-colors flex items-center gap-2"
                 >
                   <span>SPOTLIGHT</span>
                   <span>↓</span>
@@ -279,7 +279,7 @@ export default function Home() {
                   href={SITE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 border border-[var(--accent2)]/60 text-[var(--accent2)] hover:bg-[var(--accent2)] hover:text-[#1a0f33] font-[family-name:var(--font-pixel)] text-sm tracking-widest uppercase transition-colors flex items-center gap-2"
+                  className="w-full sm:w-auto justify-center px-6 py-4 border border-[var(--accent2)]/60 text-[var(--accent2)] hover:bg-[var(--accent2)] hover:text-[#1a0f33] font-[family-name:var(--font-pixel)] text-sm tracking-widest uppercase transition-colors flex items-center gap-2"
                 >
                   <span>SAY HI ON LINKEDIN</span>
                   <span>↗</span>
