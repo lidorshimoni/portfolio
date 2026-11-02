@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 
 import { useState, useMemo } from "react";
 import { PROJECTS, CATEGORIES } from "./data/projects";
-import { SITE, BIO, TIMELINE, PRESS, LINKEDIN_POSTS } from "./data/site";
+import { SITE, BIO, TIMELINE, PRESS } from "./data/site";
 import { ContactForm } from "./components/ContactForm";
 
 import { HeadlineRotator } from "./components/HeadlineRotator";
@@ -127,20 +127,12 @@ export default function Home() {
                   <span>/ 06_PRESS</span>
                 </a>
                 <a
-                  href="#writing"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
-                >
-                  <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
-                  <span>/ 07_WRITING</span>
-                </a>
-                <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-white transition-colors cursor-pointer py-1.5 flex items-center gap-3 group"
                 >
                   <span className="w-1.5 h-1.5 border border-white/40 group-hover:bg-white transition-colors"></span>
-                  <span>/ 08_CONTACT</span>
+                  <span>/ 07_CONTACT</span>
                 </a>
               </div>
 
@@ -237,15 +229,9 @@ export default function Home() {
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
-          <a href="#writing" className="flex items-center gap-3 group text-right">
-            <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
-              07_WRITING
-            </span>
-            <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
-          </a>
           <a href="#contact" className="flex items-center gap-3 group text-right">
             <span className="text-meta text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
-              08_CONTACT
+              07_CONTACT
             </span>
             <div className="w-3 h-[1px] bg-white/50 group-hover:bg-white transition-colors"></div>
           </a>
@@ -648,59 +634,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SECTION 7: Writing */}
-        <section
-          id="writing"
-          className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
-        >
-          <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-white/10 pb-4 mb-8 md:mb-12 gap-2">
-            <div className="flex items-center gap-4">
-              <h2 className="text-3xl md:text-4xl italic">WRITING</h2>
-              <span className="text-meta text-[10px] opacity-40">// ON_LINKEDIN</span>
-            </div>
-            <span className="text-meta">INDEX/07</span>
-          </div>
-
-          <div className="space-y-px bg-white/10 border border-white/10 font-mono">
-            {LINKEDIN_POSTS.map((post, i) => (
-              <a
-                key={i}
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col md:flex-row justify-between p-6 md:p-8 bg-black hover:bg-neutral-900 transition-all duration-300 group gap-3"
-              >
-                <div className="space-y-2 max-w-3xl">
-                  <div className="flex items-center gap-4">
-                    <span className="text-meta opacity-30 group-hover:opacity-100 min-w-[20px]">
-                      0{i + 1}
-                    </span>
-                    <span
-                      dir={post.lang === "he" ? "rtl" : "ltr"}
-                      className="text-base md:text-lg heading-bold italic tracking-tight group-hover:text-white font-sans"
-                    >
-                      {post.title}
-                    </span>
-                  </div>
-                  <div dir={post.lang === "he" ? "rtl" : "ltr"} className="text-xs text-white/50 pl-9 font-sans font-light">
-                    {post.note}
-                  </div>
-                </div>
-                <div className="flex flex-row md:flex-col md:items-end justify-between gap-1 pl-9 md:pl-0 shrink-0">
-                  <span className="text-xs md:text-sm opacity-60 font-mono uppercase tracking-widest">
-                    LINKEDIN
-                  </span>
-                  <span className="text-meta">{post.date} ↗</span>
-                </div>
-              </a>
-            ))}
-          </div>
-          <p className="text-meta text-[10px] opacity-40 mt-4">
-            // LINKS AND DATES AS INDEXED ON LINKEDIN, NOV 1 2026
-          </p>
-        </section>
-
-        {/* SECTION 8: Contact */}
+        {/* SECTION 7: Contact */}
         <section
           id="contact"
           className="p-6 md:p-12 lg:p-16 border-t border-white/10 bg-black relative"
@@ -710,7 +644,7 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl italic">CONTACT</h2>
               <span className="text-meta text-[10px] opacity-40">// OPEN_CHANNEL</span>
             </div>
-            <span className="text-meta">INDEX/08</span>
+            <span className="text-meta">INDEX/07</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14">
