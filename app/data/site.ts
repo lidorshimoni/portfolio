@@ -183,7 +183,7 @@ export const EDUCATION: Achievement[] = [
   {
     title: "MECHANICAL ENGINEERING (YOUTH PROGRAM)",
     date: "2017 - 2020",
-    desc: "Ben-Gurion University, excellence track.",
+    desc: "Ben-Gurion University, excellence track (physics, math, robotics).",
   },
   {
     title: "MAGSHIMIM CYBER EXCELLENCE PROGRAM",
