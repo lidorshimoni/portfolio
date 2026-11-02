@@ -387,6 +387,7 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_10/orig-291.jpg", caption: "3D PRINTER - 02" },
       { src: "/assets/projects/sys_10/orig-321.jpg", caption: "3D PRINTER - 03" },
       { src: "/assets/projects/sys_10/orig-334.jpg", caption: "3D PRINTER - 04" },
+      { src: "/assets/projects/sys_10/orig-301.jpg", caption: "ANET A8 - CONTROL LAPTOP" },
       { src: "/assets/projects/sys_10/video-310.jpg", video: "/assets/projects/sys_10/video-310.mp4", caption: "VIDEO - 3D PRINTER RUNNING" },
       { src: "/assets/projects/sys_10/orig-280.jpg", caption: "FIRST PRINTER BUILD - ANET A8" }
     ]
@@ -747,7 +748,8 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_17/orig-118.jpg", caption: "3D-PRINTED QUAD FRAME WITH ELECTRONICS" },
       { src: "/assets/projects/sys_17/orig-133.jpg", caption: "QUAD WIRING HARNESS AND MOTORS" },
       { src: "/assets/projects/sys_17/orig-316.jpg", caption: "BRUSHLESS MOTOR AND BUILD ELECTRONICS" },
-      { src: "/assets/projects/sys_17/orig-346.jpg", caption: "WIRES PREPARED FOR THE BUILD" }
+      { src: "/assets/projects/sys_17/orig-346.jpg", caption: "WIRES PREPARED FOR THE BUILD" },
+      { src: "/assets/projects/sys_17/video-301.jpg", video: "/assets/projects/sys_17/video-301.mp4", caption: "VIDEO - DIATONE CINEWHOOP CLOSE-UP" }
     ]
   },
   {
