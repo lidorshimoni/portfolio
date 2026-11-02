@@ -3,7 +3,7 @@
  * without walking back through pages. Added per Lidor's design-fix round
  * (Oct 25, item 3).
  */
-export function SubpageNav({ current }: { current?: "projects" | "credits" | "achievements" }) {
+export function SubpageNav({ current }: { current?: "projects" | "credits" | "achievements" | "sources" }) {
   const link =
     "inline-flex items-center min-h-[44px] px-3 py-1.5 border transition-colors text-[11px] sm:text-xs tracking-widest";
   const idle = "border-white/20 text-white/70 hover:border-white hover:text-white";

@@ -112,6 +112,39 @@ export const PRESS: PressItem[] = [
   },
 ];
 
+
+export interface WritingPost {
+  title: string;
+  date: string;
+  url: string;
+  note: string;
+  lang?: "he" | "en";
+}
+
+export const LINKEDIN_POSTS: WritingPost[] = [
+  {
+    title: "In a world where most new AI companies' MOATs are their system prompts and skills, what is the secret sauce?",
+    date: "JUL 2026",
+    url: "https://www.linkedin.com/posts/lidorshimoni_in-a-world-where-most-new-ai-companies-moats-activity-7482328030305046529-43Lw",
+    note: "Context leaks, skills, and what actually compounds.",
+    lang: "en",
+  },
+  {
+    title: "שלום לך! אני משתמש ב-WhatsApp. הנה דליפת המידע הכי גדולה בהיסטוריה",
+    date: "NOV 2025",
+    url: "https://www.linkedin.com/posts/lidorshimoni_%D7%A9%D7%9C%D7%95%D7%9D-%D7%9C%D7%9A-%D7%90%D7%A0%D7%99-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9-%D7%91-whatsapp-%D7%94%D7%A0%D7%94-%D7%93%D7%9C%D7%99%D7%A4%D7%AA-activity-7397752843232854016-uuEq",
+    note: "על המחקר שמיפה כמעט 3.5 מיליארד חשבונות WhatsApp.",
+    lang: "he",
+  },
+  {
+    title: "המאמר הזה מציע דרך למדוד AGI - וכרגע GPT-5 עומד על 57%",
+    date: "NOV 2025",
+    url: "https://www.linkedin.com/posts/lidorshimoni_%D7%94%D7%9E%D7%90%D7%9E%D7%A8-%D7%94%D7%96%D7%94-%D7%9E%D7%A6%D7%99%D7%A2-%D7%93%D7%A8%D7%9A-%D7%9C%D7%9E%D7%93%D7%95%D7%93-agi-%D7%95%D7%9B%D7%A8%D7%92%D7%A2-gpt-activity-7391346724902031360-jE2Z",
+    note: "הגדרה כמותית ל-AGI, ומה המדד אומר בפועל.",
+    lang: "he",
+  },
+];
+
 export interface Achievement {
   title: string;
   date: string;
