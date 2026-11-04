@@ -362,6 +362,7 @@ export const PROJECTS: Project[] = [
     category: "HARDWARE & FABRICATION",
     tags: ["FDM", "MODS", "UPGRADES", "PROTOTYPING"],
     year: "2023",
+    featured: true,
     status: "SYSTEM_OPERATIONAL",
     shortDescription: "3D printers built, rebuilt and heavily upgraded over the years, with printed brackets and custom mods - the manufacturing engine behind the robotics, drone and RC projects here.",
     detailedDescription: "A series of FDM printers built and upgraded over the years: printed brackets and structural mods, motion and wiring work, and heated-bed tuning. They serve as the rapid-manufacturing engine behind the robotics, drone and RC projects on this site.",
@@ -671,6 +672,7 @@ export const PROJECTS: Project[] = [
     category: "ROBOTICS & AEROSPACE",
     tags: ["FPV", "DRONE", "BETAFLIGHT"],
     year: "2023",
+    featured: true,
     status: "FLIGHT_VERIFIED",
     shortDescription: "Custom-built FPV racing and freestyle quadcopters, assembled from individual components and tuned in Betaflight.",
     detailedDescription: "Built and flew custom FPV quadcopters: frame, motors, ESCs, flight controller, video transmitter and FPV camera assembled from individual components, wired, and tuned in Betaflight for freestyle and racing.",
@@ -1939,5 +1941,39 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "generic",
     links: []
+  },
+  {
+    id: "SYS_63",
+    title: "SHELFIE",
+    subtitle: "PHOTO-TO-3D-PRINTED FIGURINE PLATFORM",
+    category: "SOFTWARE & SYSTEMS",
+    tags: ["PYTHON", "TYPESCRIPT", "GOOGLE CLOUD", "GEMINI API", "3D-PRINTING", "N8N"],
+    year: "2025",
+    status: "LIVE_IN_PRODUCTION",
+    featured: true,
+    shortDescription: "B2C web platform that turns a personal photo into a custom 3D-printed figurine. Upload a photo, an AI pipeline generates a stylized 3D character, the customer approves a preview, and the figurine is printed and delivered. Built with a partner; live at shelfie.space.",
+    detailedDescription: "End-to-end B2C product: a customer uploads a personal photo, a generative-AI pipeline (Gemini API) restyles it into a 3D character, a 3D model is generated and shown as a preview the customer approves before ordering, and approved figurines are 3D-printed in full color and delivered. Python backend services and a TypeScript storefront run on Google Cloud with separate dev, staging and production environments. Operations include an internal order-management admin panel, Sentry production monitoring, n8n marketing automations and a Meta ads funnel.",
+    technicalSpecs: [
+      { label: "Pipeline", value: "Photo -> AI 3D character -> print-ready model -> full-color print" },
+      { label: "Backend", value: "Python services on Google Cloud (dev/staging/prod)" },
+      { label: "Frontend", value: "TypeScript web storefront" },
+      { label: "Generation", value: "Gemini API + 3D model generation" },
+      { label: "Ops", value: "Admin panel, Sentry, n8n, Meta Ads" }
+    ],
+    highlights: [
+      "Turns a single personal photo into a physical full-color 3D-printed figurine.",
+      "Customers review and approve a preview before anything is printed.",
+      "Production infrastructure on Google Cloud with an order-management admin panel and monitoring.",
+      "Live in production at shelfie.space."
+    ],
+    schematicType: "shelfie",
+    links: [
+      { label: "SHELFIE.SPACE", url: "https://shelfie.space", type: "live" }
+    ],
+    images: [
+      { src: "/assets/projects/sys_63/hero-print-kayak.jpg", caption: "FINISHED FULL-COLOR 3D-PRINTED FIGURINE, HAND-HELD FOR SCALE" },
+      { src: "/assets/projects/sys_63/ui-home-live.jpg", caption: "LIVE STOREFRONT AT SHELFIE.SPACE" },
+      { src: "/assets/projects/sys_63/ui-how-it-works.jpg", caption: "UPLOAD -> PREVIEW -> RECEIVE: THE CUSTOMER FLOW" }
+    ]
   }
 ];
