@@ -20,6 +20,7 @@ type Slide = {
   exe: string;
   label: string;
   src: string;
+  poster: string;
   projectHref: string;
   projectLinkLabel: string;
   alt: string;
@@ -29,6 +30,7 @@ const SLIDES: Slide[] = [
   {
     id: "arm", exe: "SO101_ARM.EXE", label: "SO-101 ARM",
     src: "/assets/models/so101-loop.webp",
+    poster: "/assets/models/posters/so101.webp",
     projectHref: "/projects/sys_39/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "SO-101 robot arm pick and place loop",
@@ -36,6 +38,7 @@ const SLIDES: Slide[] = [
   {
     id: "plane", exe: "SPITFIRE.EXE", label: "RC PLANE (SPITFIRE)",
     src: "/assets/models/plane-loop.webp",
+    poster: "/assets/models/posters/plane.webp",
     projectHref: "/projects/sys_48/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "Spitfire fighter turntable",
@@ -43,6 +46,7 @@ const SLIDES: Slide[] = [
   {
     id: "printer", exe: "ENDER3PRO.EXE", label: "3D PRINTER",
     src: "/assets/models/printer-loop.webp",
+    poster: "/assets/models/posters/printer.webp",
     projectHref: "/projects/sys_10/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "Creality Ender 3 Pro 3D printer turntable",
@@ -50,6 +54,7 @@ const SLIDES: Slide[] = [
   {
     id: "engine", exe: "V8_ENGINE.EXE", label: "V8 ENGINE",
     src: "/assets/models/engine-loop.webp",
+    poster: "/assets/models/posters/engine.webp",
     projectHref: "/projects/",
     projectLinkLabel: "VIEW_ALL_PROJECTS",
     alt: "V8 engine with moving parts, turntable",
@@ -57,6 +62,7 @@ const SLIDES: Slide[] = [
   {
     id: "scope", exe: "TELESCOPE.EXE", label: "TELESCOPE",
     src: "/assets/models/scope-loop.webp",
+    poster: "/assets/models/posters/scope.webp",
     projectHref: "/projects/sys_06/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "Reflector telescope on a tripod turntable",
@@ -64,6 +70,7 @@ const SLIDES: Slide[] = [
   {
     id: "tesla", exe: "TESLA_COIL.EXE", label: "TESLA COIL",
     src: "/assets/models/tesla-loop.webp",
+    poster: "/assets/models/posters/tesla.webp",
     projectHref: "/projects/sys_24/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "Tesla coil with animated arcs turntable",
@@ -71,6 +78,7 @@ const SLIDES: Slide[] = [
   {
     id: "crt", exe: "CRT_SCOPE.EXE", label: "CRT VECTOR SCOPE",
     src: "/assets/models/crt-loop.webp",
+    poster: "/assets/models/posters/crt.webp",
     projectHref: "/projects/sys_27/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "CRT TV showing a green vector trace turntable",
@@ -78,6 +86,7 @@ const SLIDES: Slide[] = [
   {
     id: "hackrf", exe: "HACKRF.EXE", label: "HACKRF + HELICAL",
     src: "/assets/models/hackrf-loop.webp",
+    poster: "/assets/models/posters/hackrf.webp",
     projectHref: "/projects/sys_07/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "HackRF One with a helical antenna turntable",
@@ -85,6 +94,7 @@ const SLIDES: Slide[] = [
   {
     id: "drone", exe: "FPV_DRONE.EXE", label: "FPV DRONE",
     src: "/assets/models/drone-loop.webp",
+    poster: "/assets/models/posters/drone.webp",
     projectHref: "/projects/sys_17/",
     projectLinkLabel: "VIEW_PROJECT",
     alt: "FPV racing drone turntable",
@@ -98,6 +108,9 @@ export function HeroRotator() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [shown, setShown] = useState(SLIDES[0].id);
+  // Multi-MB animated loops wait for window load; the tiny static poster
+  // (first frame, ~30KB) paints immediately and is the LCP candidate.
+  const [animReady, setAnimReady] = useState(false);
   const hover = useRef(false);
   const resume = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reduced = useRef(false);
@@ -108,12 +121,29 @@ export function HeroRotator() {
     resume.current = setTimeout(() => { if (!hover.current) setPaused(false); }, RESUME_MS);
   }, []);
 
-  // Preload the next loop so switches are instant; the rest load on idle.
   useEffect(() => {
+    const done = () => setAnimReady(true);
+    if (document.readyState === "complete") { done(); return; }
+    window.addEventListener("load", done, { once: true });
+    const fallback = setTimeout(done, 4000); // never hold the animation hostage
+    return () => { window.removeEventListener("load", done); clearTimeout(fallback); };
+  }, []);
+
+  // Preload the next loop so switches are instant - but only once the current
+  // slide's animation is already showing, and only when the browser is idle,
+  // so preload never competes with the LCP paint.
+  useEffect(() => {
+    if (!animReady || shown !== SLIDES[i].id) return;
     const next = SLIDES[(i + 1) % SLIDES.length];
-    const im = new Image();
-    im.src = next.src;
-  }, [i]);
+    const load = () => { const im = new Image(); im.src = next.src; };
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: object) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback && w.cancelIdleCallback) {
+      const id = w.requestIdleCallback(load, { timeout: 3000 });
+      return () => w.cancelIdleCallback!(id);
+    }
+    const t = setTimeout(load, 1500);
+    return () => clearTimeout(t);
+  }, [i, shown, animReady]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -126,7 +156,6 @@ export function HeroRotator() {
   }, [i, paused, shown]);
 
   const s = SLIDES[i];
-  const prev = SLIDES.find((x) => x.id === shown);
 
   return (
     <div
@@ -141,17 +170,25 @@ export function HeroRotator() {
       </div>
 
       <div className="relative h-[320px] sm:h-[420px] lg:h-[560px] bg-[#1a0b3a] overflow-hidden">
-        {shown !== s.id && prev ? (
-          <img src={prev.src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-contain" />
-        ) : null}
         <img
-          key={s.id}
-          src={s.src}
+          key={`poster-${s.id}`}
+          src={s.poster}
           alt={s.alt}
-          onLoad={() => setShown(s.id)}
-          className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
-          style={{ opacity: shown === s.id ? 1 : 0 }}
+          fetchPriority={i === 0 ? "high" : "low"}
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-contain"
         />
+        {animReady ? (
+          <img
+            key={s.id}
+            src={s.src}
+            alt=""
+            aria-hidden="true"
+            onLoad={() => setShown(s.id)}
+            className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
+            style={{ opacity: shown === s.id ? 1 : 0 }}
+          />
+        ) : null}
       </div>
 
       <div className="border-t-4 border-[#fff6e0] px-3 py-2">

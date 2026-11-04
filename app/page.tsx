@@ -537,8 +537,12 @@ export default function Home() {
                 <div className="bg-white p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/assets/portrait-beach.jpg"
+                    src="/assets/portrait-beach-800.webp"
                     alt="Lidor Shimoni, full-body portrait on the beach"
+                    width={800}
+                    height={1067}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto block"
                   />
                 </div>
