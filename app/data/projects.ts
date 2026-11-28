@@ -1982,8 +1982,8 @@ export const PROJECTS: Project[] = [
     subtitle: "DIAGNOSIS AND REPAIR WRITE-UP: 2013 TOYOTA AURIS HYBRID",
     category: "HARDWARE & FABRICATION",
     tags: ["TOYOTA HYBRID", "OBD-II", "DIAGNOSTICS", "PCB REWORK", "NI-MH"],
-    year: "2026",
-    status: "WRITE-UP_PUBLISHED",
+    year: "—",
+    status: "WRITEUP_AVAILABLE",
     shortDescription: "A mechanic condemned the high-voltage battery pack on my 2013 Toyota Auris Hybrid after fault code P0B47-123. A dead scrapyard replacement pack forced a load-test and waveform investigation that traced the fault to one corroded pin on Battery Smart Unit board 175131-7230.",
     detailedDescription: "My 2013 Toyota Auris Hybrid (ZWE186) lit up with \"Check Hybrid System\" and logged fault code P0B47-123 (Hybrid Battery Voltage Sensor \"C\" Circuit Low). A mechanic read the code, told me the battery cells were dead, and recommended replacing the entire high-voltage battery pack. We installed a used replacement pack from a scrapyard, which arrived completely dead (P308A, 0 V across all blocks). That failed swap forced me to diagnose my existing pack instead of throwing it away. Testing the pack under real electrical load cleared the cells, and opening the battery's monitoring board exposed a single metal pin corroded all the way through.",
     technicalSpecs: [
