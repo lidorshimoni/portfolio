@@ -1975,5 +1975,34 @@ export const PROJECTS: Project[] = [
       { src: "/assets/projects/sys_63/ui-home-live.jpg", caption: "LIVE STOREFRONT AT SHELFIE.SPACE" },
       { src: "/assets/projects/sys_63/ui-how-it-works.jpg", caption: "UPLOAD -> PREVIEW -> RECEIVE: THE CUSTOMER FLOW" }
     ]
+  },
+  {
+    id: "SYS_64",
+    title: "AURIS HYBRID P0B47-123",
+    subtitle: "DIAGNOSIS AND REPAIR WRITE-UP: 2013 TOYOTA AURIS HYBRID",
+    category: "HARDWARE & FABRICATION",
+    tags: ["TOYOTA HYBRID", "OBD-II", "DIAGNOSTICS", "PCB REWORK", "NI-MH"],
+    year: "2026",
+    status: "WRITE-UP_PUBLISHED",
+    shortDescription: "A mechanic condemned the high-voltage battery pack on my 2013 Toyota Auris Hybrid after fault code P0B47-123. A dead scrapyard replacement pack forced a load-test and waveform investigation that traced the fault to one corroded pin on Battery Smart Unit board 175131-7230.",
+    detailedDescription: "My 2013 Toyota Auris Hybrid (ZWE186) lit up with \"Check Hybrid System\" and logged fault code P0B47-123 (Hybrid Battery Voltage Sensor \"C\" Circuit Low). A mechanic read the code, told me the battery cells were dead, and recommended replacing the entire high-voltage battery pack. We installed a used replacement pack from a scrapyard, which arrived completely dead (P308A, 0 V across all blocks). That failed swap forced me to diagnose my existing pack instead of throwing it away. Testing the pack under real electrical load cleared the cells, and opening the battery's monitoring board exposed a single metal pin corroded all the way through.",
+    technicalSpecs: [
+      { label: "Vehicle", value: "2013 Toyota Auris Hybrid (E180 / ZWE186)" },
+      { label: "Primary DTC (Fault Code)", value: "P0B47-123 - Hybrid Battery Voltage Sensor \"C\" Circuit Low (Pending, Current, History)" },
+      { label: "BSU PCB Marking", value: "175131-7230 with orange >PA66-GF15< voltage-sense header" },
+      { label: "Diagnostic Tools", value: "Autel OBD-II scanner (live data, freeze frame, Graph Merge), digital multimeter" },
+      { label: "Rework Tools", value: "Soldering iron, insulated hookup wire" }
+    ],
+    highlights: [],
+    schematicType: "generic",
+    links: [
+      { label: "FULL WRITE-UP", url: "/projects/auris-p0b47/" },
+      { label: "GITHUB REPOSITORY", url: "https://github.com/lidorshimoni/toyota-auris-p0b47-fix", type: "github" }
+    ],
+    images: [
+      { src: "/assets/projects/auris-p0b47/00-auris-hybrid-exterior.jpg", caption: "The 2013 Toyota Auris Hybrid (ZWE186) that threw P0B47-123." },
+      { src: "/assets/projects/auris-p0b47/16-opened-pack-cells-candid.jpg", caption: "Inside the pack: 28 Ni-MH modules bolted together with copper busbars, with the orange voltage-sense harness running along the front and the second battery pack in the background." },
+      { src: "/assets/projects/auris-p0b47/06-bsu-pin-corrosion-macro.png", caption: "Macro view of the corroded header pin on BSU board 175131-7230 next to resistor R845" }
+    ]
   }
 ];

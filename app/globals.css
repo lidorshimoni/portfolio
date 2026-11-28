@@ -215,3 +215,19 @@ h1:not(.hero-title) { text-shadow: 3px 3px 0 var(--accent2); }
 .project-hero-text-only{grid-template-columns:1fr;max-width:880px;padding-top:32px}.project-hero-text-only h1{max-width:18ch}.project-hero-text-only .project-quick-facts{max-width:640px}.project-type-cover{height:100%;width:100%;background:#21123c;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;overflow:hidden}.project-type-cover>span:first-child{font-size:10px;line-height:16px;letter-spacing:.08em;color:var(--accent3)}.project-type-cover strong{font-family:var(--font-geist-mono),monospace;font-size:24px;line-height:28px;letter-spacing:-.04em;color:#fff6e0;max-width:24ch;overflow-wrap:anywhere}.project-type-arrow{position:absolute;bottom:12px;right:16px;color:var(--accent2);font-size:30px}.project-spotlight-visual .project-type-cover{position:absolute;inset:0;padding:40px}.project-spotlight-visual .project-type-cover strong{font-size:36px;line-height:40px}
 
 .project-concept-caption{position:absolute;bottom:8px;right:10px;padding:3px 7px;border-radius:4px;background:#160d2bcc;color:#eee4f7;font-size:9px;line-height:14px;letter-spacing:.02em}.project-visual-illustration img{object-fit:contain}.project-visual-illustration.project-visual-hero img{max-height:none;object-fit:contain}
+
+/* Auris write-up (rendered from README markdown) */
+.writeup{max-width:860px;margin:0 auto;padding-bottom:48px;color:#d3c5e1;font-size:16px;line-height:28px}
+.writeup h1{font-size:clamp(2rem,4.5vw,3.25rem)}
+.writeup h2,.writeup h3{margin:40px 0 16px;color:#fff6e0}
+.writeup h3{font-size:22px;line-height:30px;font-family:ProjectManrope,var(--font-inter),sans-serif;font-weight:700;letter-spacing:-.02em}
+.writeup p,.writeup li{overflow-wrap:anywhere}
+.writeup code{font-family:var(--font-geist-mono),monospace;font-size:.9em;background:#ffffff14;padding:1px 5px;border-radius:3px}
+.writeup img{max-width:100%;height:auto;border-radius:4px;display:block;margin:24px 0 8px}
+.writeup table{display:block;overflow-x:auto;border-collapse:collapse;margin:24px 0;font-size:14px;line-height:22px}
+.writeup th,.writeup td{border:1px solid #ffffff26;padding:8px 12px;text-align:left;vertical-align:top}
+.writeup th{background:#ffffff14;color:#fff6e0}
+.writeup hr{border:0;border-top:1px solid #ffffff26;margin:40px 0}
+.writeup a{color:var(--accent2)}
+.writeup-source{max-width:860px;margin:0 auto 48px;font-size:14px}
+.writeup p{margin:0 0 20px}.writeup ul,.writeup ol{margin:0 0 20px;padding-left:24px}.writeup li{margin:0 0 8px;list-style:revert}.writeup h2,.writeup h3{text-transform:none}.writeup h1{margin-bottom:24px}
