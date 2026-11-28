@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { marked } from "marked";
 import { SITE } from "../../data/site";
 
-const TITLE = "Diagnosing Toyota Auris Hybrid P0B47-123: Healthy Cells, Corroded BSU Pin";
+const TITLE = "Resurrecting a \"Dead\" Toyota Hybrid Battery";
 const REPO = "https://github.com/lidorshimoni/toyota-auris-p0b47-fix";
 
 export const metadata: Metadata = {

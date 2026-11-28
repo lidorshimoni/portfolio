@@ -1978,7 +1978,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "SYS_64",
-    title: "AURIS HYBRID P0B47-123",
+    title: "RESURRECTING A \"DEAD\" TOYOTA HYBRID BATTERY",
     subtitle: "DIAGNOSIS AND REPAIR WRITE-UP: 2013 TOYOTA AURIS HYBRID",
     category: "HARDWARE & FABRICATION",
     tags: ["TOYOTA HYBRID", "OBD-II", "DIAGNOSTICS", "PCB REWORK", "NI-MH"],
@@ -2000,8 +2000,8 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB REPOSITORY", url: "https://github.com/lidorshimoni/toyota-auris-p0b47-fix", type: "github" }
     ],
     images: [
-      { src: "/assets/projects/auris-p0b47/00-auris-hybrid-exterior.jpg", caption: "The 2013 Toyota Auris Hybrid (ZWE186) that threw P0B47-123." },
       { src: "/assets/projects/auris-p0b47/16-opened-pack-cells-candid.jpg", caption: "Inside the pack: 28 Ni-MH modules bolted together with copper busbars, with the orange voltage-sense harness running along the front and the second battery pack in the background." },
+      { src: "/assets/projects/auris-p0b47/00-auris-hybrid-exterior.jpg", caption: "The 2013 Toyota Auris Hybrid (ZWE186) that threw P0B47-123." },
       { src: "/assets/projects/auris-p0b47/06-bsu-pin-corrosion-macro.png", caption: "Macro view of the corroded header pin on BSU board 175131-7230 next to resistor R845" }
     ]
   }

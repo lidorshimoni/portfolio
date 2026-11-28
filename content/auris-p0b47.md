@@ -1,4 +1,4 @@
-# Diagnosing Toyota Auris Hybrid P0B47-123: Healthy Cells, Corroded BSU Pin
+# Resurrecting a "Dead" Toyota Hybrid Battery
 
 *A mechanic condemned the high-voltage battery pack on my 2013 Toyota Auris Hybrid after fault code `P0B47-123`. A dead scrapyard replacement pack forced a load-test and waveform investigation that traced the fault to one corroded pin on Battery Smart Unit board `175131-7230`.*
 
