@@ -1,7 +1,7 @@
 export interface ProjectLink {
   label: string;
   url: string;
-  type?: "github" | "hackaday" | "hackster" | "pypi" | "live" | "docs";
+  type?: "github" | "hackaday" | "hackster" | "pypi" | "live" | "docs" | "huggingface";
 }
 
 export interface ProjectImage {
@@ -1037,7 +1037,8 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "fire-cnn",
         links: [
-      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Real-Time-Fire-Detection-CNN", type: "github" }
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Real-Time-Fire-Detection-CNN", type: "github" },
+      { label: "HUGGING_FACE_MODEL", url: "https://huggingface.co/LidorShimoni/fire-detection-vgg16-cnn", type: "huggingface" }
     ],
         images: [
       { src: "/assets/projects/sys_28/model-architecture.png", caption: "CNN ARCHITECTURE (KERAS PLOT)" },
@@ -1094,7 +1095,8 @@ export const PROJECTS: Project[] = [
     ],
     schematicType: "pneumonia-xray",
         links: [
-      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Pneomonia-Detector", type: "github" }
+      { label: "GITHUB_REPO", url: "https://github.com/lidorshimoni/Pneomonia-Detector", type: "github" },
+      { label: "HUGGING_FACE_MODEL", url: "https://huggingface.co/LidorShimoni/pneumonia-detector-vgg16-150px", type: "huggingface" }
     ]
   },
   {
