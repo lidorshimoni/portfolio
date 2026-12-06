@@ -228,19 +228,23 @@ export const PROJECTS: Project[] = [
     year: "2023",
     status: "SYSTEM_OPERATIONAL",
     shortDescription: "Battery tab spot welder built around a salvaged microwave oven transformer.",
-    detailedDescription: "Built a battery tab spot welder around a microwave oven transformer.",
+    detailedDescription: "Built a battery tab spot welder around a microwave oven transformer. The transformer sits in a welded, powder-coated black steel box with a foam-grip carry handle, and two hinged electrode arms reach out to squeeze and weld the tab.",
     technicalSpecs: [
       { label: "Core", value: "Salvaged Microwave Oven Transformer" },
       { label: "Use", value: "Battery Tab Welding" }
     ],
     highlights: [
-      "Built around a salvaged microwave oven transformer."
+      "Built around a salvaged microwave oven transformer.",
+      "Welded and painted steel enclosure with a carry handle.",
+      "Hinged two-arm electrode."
     ],
     schematicType: "spot-welder",
         links: [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
         images: [
+      { src: "/assets/projects/sys_05/5-spot-welder-1.jpg", caption: "THE FINISHED WELDER - ELECTRODE ARMS EXTENDED" },
+      { src: "/assets/projects/sys_05/8-spot-welder-2.jpg", caption: "TOP VIEW - HANDLE, HINGE AND POWER CABLE" },
       { src: "/assets/projects/sys_05/img74.jpg", caption: "DONOR MICROWAVE - MOT TRANSFORMER HARVEST" }
     ]
   },
@@ -316,6 +320,10 @@ export const PROJECTS: Project[] = [
       { label: "GITHUB_PROFILE", url: "https://github.com/lidorshimoni", type: "github" }
     ],
     images: [
+      { src: "/assets/projects/sys_08/16-furnace-4.jpg", caption: "FINISHED FURNACE - BRICK WALLS ON A STEEL STAND, SOLID-STATE RELAYS AT THE BASE" },
+      { src: "/assets/projects/sys_08/15-furnace-3.jpg", caption: "INSIDE THE CHAMBER - COILED HEATING ELEMENT ALONG THE WALLS" },
+      { src: "/assets/projects/sys_08/13-furnace-2.jpg", caption: "EMPTY BRICK CHAMBER WITH CERAMIC-INSULATED LEAD" },
+      { src: "/assets/projects/sys_08/7-furnace-1.jpg", caption: "INSULATING BRICK LID OVER THE STEEL FRAME" },
       { src: "/assets/projects/sys_08/orig-38.jpg", caption: "BRICK STACK WITH TAPE MEASURE" },
       { src: "/assets/projects/sys_08/orig-323.jpg", caption: "BRICK STACK - 01" },
       { src: "/assets/projects/sys_08/orig-324.jpg", caption: "BRICK STACK - 02" },
